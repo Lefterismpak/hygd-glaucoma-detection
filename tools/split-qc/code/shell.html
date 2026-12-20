@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '__HASH__'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>HYGD Split QC | Έλεγχος διαχωρισμού εικόνων</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><b>HYGD</b> Split QC <span class="version">2.0</span></div>
+<nav aria-label="Προβολή">
+<button data-go="evidence" aria-pressed="true">Εύρημα HYGD</button>
+<button data-go="demo" aria-pressed="false">Παράδειγμα</button>
+<button data-go="local" aria-pressed="false">Έλεγχος αρχείων</button>
+<button data-go="log" aria-pressed="false">Καταγραφή</button>
+<button data-go="study" aria-pressed="false">Σύγκριση</button>
+</nav>
+<div class="offline">Χωρίς αποστολή αρχείων</div>
+</div></header>
+<noscript>Η επίδειξη χρειάζεται ενεργή JavaScript. Ανοίξτε το αρχείο από τον υπολογιστή σας σε σύγχρονο πρόγραμμα περιήγησης.</noscript>
+<main class="wrap">
+<section data-view="evidence" aria-labelledby="e-title">
+<div class="tagline"><span class="eyebrow">Φοιτητικό έργο &nbsp; / &nbsp; Hillel Yaffe Glaucoma Dataset 1.1.0</span><span class="stamp">Αποθηκευμένα αποτελέσματα &nbsp; 20.12.2026</span></div>
+<div class="opening"><div><h1 id="e-title">Αρκεί ο διαχωρισμός ανά κωδικό ασθενούς;</h1>
+<p>Στην ανακατασκευή του αρχικού διαχωρισμού του φοιτητικού έργου, κανένας κωδικός δεν ήταν κοινός μεταξύ εκπαίδευσης και τεστ.</p></div>
+<div class="number"><div><strong id="hit"></strong> <span>από <b id="denom"></b></span></div><p>εικόνες του τεστ υπήρχαν αυτούσιες στην εκπαίδευση με διαφορετικούς κωδικούς.</p></div>
+</div>
+<div id="scopeStory"></div>
+<div class="actions hidePrint">
+<button class="primary" data-next="demo">Δείτε τη σύνδεση σε 4 αρχεία <span aria-hidden="true">→</span></button>
+<button class="secondary" data-next="local">Έλεγχος νέας κατανομής</button>
+<button class="textLink" id="saveEvidence">Λήψη συγκεντρωτικών αποτελεσμάτων</button>
+</div>
+<div id="story"></div>
+
+<details class="info"><summary>Πώς έγινε ο έλεγχος και ποια είναι τα όριά του;</summary>
+<p>Το αρχικό υλικό έχει 747 αρχεία, 288 κωδικούς και 737 διαφορετικά περιεχόμενα. Έξι από τα δέκα ζεύγη πανομοιότυπων αρχείων αφορούν διαφορετικούς κωδικούς. Οι κωδικοί που συνδέονται άμεσα ή έμμεσα μέσω ίδιων αρχείων μένουν μαζί. Έτσι προκύπτουν 283 ομάδες για τον διαχωρισμό. Το πλήθος των διαφορετικών ανθρώπων δεν προκύπτει από τον έλεγχο.</p>
+<p>Στη στήλη «Κοινά περιεχόμενα» κάθε διακριτό περιεχόμενο μετρά μία φορά, ακόμη κι αν υπάρχουν περισσότερα αντίγραφα. Οι υπολογισμοί αφορούν το φοιτητικό έργο και τη συγκεκριμένη έκδοση του HYGD. Ανακατασκευάσαμε τον αρχικό διαχωρισμό με την τιμή 42 για την τυχαία επιλογή. Δεν διαθέτουμε το αρχικό αρχείο ανάθεσης της ιστορικής εκτέλεσης. Δεν εξετάσαμε τον διαχωρισμό άλλης ερευνητικής ομάδας.</p>
+<p>Το εργαλείο συγκρίνει αποτυπώματα SHA-256, δηλαδή τιμές που υπολογίζει από τα ακριβή bytes των αρχείων. Η αλλαγή συμπίεσης μπορεί να περάσει απαρατήρητη ως αντίγραφο. Η βάση δεν αναφέρει πλευρά ματιού ανά εικόνα. Ο έλεγχος δεν εκτιμά επίδραση στην απόδοση μοντέλου.</p>
+</details>
+</section>
+<section data-view="demo" hidden aria-labelledby="d-title">
+<div class="tagline"><span class="eyebrow">Συνθετικό παράδειγμα &nbsp; / &nbsp; 4 αρχεία</span><span class="stamp">Υπολογισμός στον υπολογιστή σας</span></div>
+<h1 id="d-title">Τι κρύβει ένα αντίγραφο που εξαιρέσαμε;</h1>
+<p class="intro">Οι κωδικοί Α και Β έχουν από ένα αντίγραφο του ίδιου αρχείου Χ. Επιλέξτε βήμα για να δείτε ποια σύνδεση απομένει.</p>
+<div class="steps" role="group" aria-label="Βήμα επίδειξης">
+<button data-demo="0" aria-pressed="true">1. Διαχωρισμός ανά κωδικό</button>
+<button data-demo="1" aria-pressed="false">2. Εξαίρεση ενός αντιγράφου</button>
+<button data-demo="2" aria-pressed="false">3. Διαχωρισμός ανά ομάδα</button>
+</div>
+<div id="demoOutput" aria-live="polite"></div>
+<div id="demoSources" hidden class="panel">
+<h2>Τι θα έδειχνε το αρχείο λήψεων;</h2>
+<p class="intro">Κρατήστε ίδια τα αρχεία. Αλλάξτε μόνο την ανεξάρτητη πληροφορία. Τα τέσσερα σενάρια είναι επινοημένα.</p>
+<div id="cases" role="group" class="choices hidePrint" aria-label="Συνθετικό ιστορικό"></div>
+<div id="caseResult" aria-live="polite"></div></div>
+<div class="actions hidePrint"><button class="primary" id="nextDemo">Επόμενο βήμα</button><button data-next="evidence" class="secondary">Αποτελέσματα στο HYGD</button><button class="textLink" data-next="local">Τοπικός έλεγχος</button></div>
+<details class="info" id="safetyDemo"><summary>Πώς αλλάζει το τεστ ενώ ο έλεγχος δίνει CLEAR;</summary>
+<p>Δύο συνθετικές κατανομές περνούν χωριστά τους ελέγχους. Ελέγξτε αν διατηρούν το ίδιο τεστ και αν η επανάληψη της πρώτης συνιστά έγκυρο σχέδιο δύο διαμερίσεων.</p>
+<div class="actions hidePrint"><button class="secondary" id="controlDemo">Σύγκριση κατανομών και διαμερίσεων</button></div><div id="controlOutput" aria-live="polite"></div></details>
+<details class="info" id="reExport"><summary>Πότε μπορεί να διαφύγει μια δεύτερη εξαγωγή της ίδιας φωτογραφίας;</summary><p>Ένα καινούργιο αρχείο με αλλαγμένη συμπίεση έχει συνήθως διαφορετικό αποτύπωμα. Σε διαφορετικό κωδικό, χωρίς άλλη σύνδεση, μπορεί να διαφύγει. Μια γνήσια δεύτερη λήψη μπορεί επίσης να είναι πολύ παρόμοια. Για να ξεχωρίσουμε τις δύο περιπτώσεις χρειαζόμαστε την αρχική καταγραφή της λήψης.</p><p><b>Δοκιμή ορίου.</b> Κρατάμε ακριβώς το ίδιο εικονοστοιχείο στο Χ και προσθέτουμε μια μικρή σημείωση μόνο στα μεταδεδομένα του δεύτερου αρχείου. Οι κωδικοί παραμένουν διαφορετικοί. Θα εντοπίσει το εργαλείο την επικάλυψη;</p><div class="actions hidePrint"><button class="secondary" id="metadataDemo">Εκτέλεση με αλλαγή μεταδεδομένων</button></div><div id="limitResult" aria-live="polite"></div><p>Τα αρχεία της επίδειξης είναι τεχνητές εικόνες PNG ενός εικονοστοιχείου. Η εφαρμογή υπολογίζει τα αποτυπώματά τους με τον ίδιο κώδικα που χρησιμοποιεί στον τοπικό έλεγχο.</p></details>
+</section>
+<section data-view="local" hidden aria-labelledby="l-title">
+<div class="tagline"><span class="eyebrow">Νέος υπολογισμός &nbsp; / &nbsp; Τοπικά αρχεία</span><button class="textLink" id="reset">Καθαρισμός</button></div>
+<h1 id="l-title">Έλεγχος δικού σας διαχωρισμού</h1>
+<p class="intro">Επιλέξτε τον αρχικό φάκελο πριν από την αφαίρεση αντιγράφων. Όλα τα αρχεία παραμένουν στον υπολογιστή σας. Το εργαλείο δεν τροποποιεί εικόνες ή πίνακες.</p>
+<div class="steps hidePrint" role="group" aria-label="Σχεδιασμός">
+<button type="button" data-mode="single" aria-pressed="true">Μία κατανομή ή απογραφή</button>
+<button type="button" data-mode="folds" aria-pressed="false">Πολλαπλές διαμερίσεις</button></div>
+<div class="inputs hidePrint">
+<div>
+<label class="flabel" for="dataDir">1. Φάκελος δεδομένων</label>
+<p>Περιέχει το <code>Labels.csv</code> και τον υποφάκελο <code>Images</code> με όλες τις εικόνες.</p>
+<input id="dataDir" type="file" webkitdirectory multiple>
+<div id="selection" class="small" role="status"></div>
+</div>
+<div id="oneFile">
+<label class="flabel" for="splitFile">2. Νέα κατανομή <span class="optional">προαιρετικό</span></label>
+<p>Δύο στήλες, <code>Image Name,Split</code>. Επιλέξτε πρώτα τον φάκελο. Χωρίς CSV διαχωρισμού γίνεται μόνο απογραφή.</p>
+<input id="splitFile" type="file" accept=".csv,text/csv" disabled>
+<button id="removeSplit" class="textLink" hidden>Αφαίρεση διαχωρισμού</button>
+</div>
+<div id="foldFile" hidden>
+<label class="flabel" for="folds">2. Όλες οι διαμερίσεις</label>
+<p>Επιλέξτε μαζί 2 έως 20 CSV. Κάθε ενεργή ομάδα και κάθε ενεργό αρχείο πρέπει να εμφανίζονται μία φορά στο τεστ. Οι εξαιρέσεις μένουν σταθερές.</p>
+<input id="folds" type="file" multiple accept=".csv,text/csv" disabled>
+</div>
+</div>
+<details id="extras" class="supplements hidePrint"><summary>Προαιρετικά στοιχεία για τον έλεγχο της νέας κατανομής</summary>
+<div class="inputs">
+<div><label class="flabel" for="baseline">Αρχική κατανομή</label>
+<p>Αρχείο <code>Image Name,Split</code>. Ελέγχουμε αν μεταβλήθηκαν το τεστ ή η επικύρωση, ακόμη και αν τα πλήθη είναι ίδια.</p>
+<input id="baseline" type="file" accept=".csv,text/csv" disabled>
+<label class="flabel locklabel" for="lock">Αποτύπωμα αρχικής κατανομής <span class="optional">προαιρετικά</span></label>
+<p>Το μικρό αρχείο JSON που αποθηκεύτηκε κατά τον αρχικό έλεγχο. Επαληθεύει ότι δεν άλλαξαν τα δεδομένα και η αρχική ανάθεση.</p>
+<input id="lock" type="file" accept=".json,application/json" disabled></div>
+<div><label class="flabel" for="reference">Ανεξάρτητη καταγραφή προέλευσης</label>
+<p>Μόνο αν υπάρχει άδεια. Αρχείο <code>Image Name,Subject,Capture</code>. Χρησιμοποιήστε τοπικούς ψευδωνυμοποιημένους κωδικούς προσώπου και λήψης για όλες τις εγγραφές. Αφήστε τα άγνωστα πεδία κενά.</p>
+<input id="reference" type="file" accept=".csv,text/csv" disabled></div>
+</div>
+<button id="clearExtras" class="textLink" type="button">Αφαίρεση προαιρετικών αρχείων</button>
+<p class="under">Απαιτείται νέα κατανομή για αυτές τις συγκρίσεις. Χρησιμοποιήστε μία κοινή, ανέπαφη απογραφή. Η εφαρμογή δεν ελέγχει την ανεξαρτησία της πηγής.</p></details>
+<div id="extraStatus" class="small hidePrint" aria-live="polite"></div>
+<div class="hidePrint"><label class="check"><input type="checkbox" id="strict" checked>Απαίτηση πλήρους αντιστοιχίας με τα 747 αρχεία εικόνων και το Labels.csv του HYGD 1.1.0</label>
+<div class="actions"><button id="run" class="primary" disabled>Έναρξη ελέγχου</button><button class="secondary" id="sampleSplit">Υπόδειγμα CSV με συνθετικά ονόματα</button></div>
+<progress id="progress" hidden max="1" value="0"></progress>
+</div>
+<div id="notice" role="status" aria-live="polite"></div>
+<div id="computed"></div>
+<div id="exports" class="actions hidePrint" hidden>
+<button class="primary" id="saveLocal">Συγκεντρωτική αναφορά JSON</button>
+<button class="secondary" id="print">Εκτύπωση αναφοράς</button>
+<button class="secondary" id="verify" hidden>Αναπαραγωγή παραδείγματος HYGD</button>
+</div>
+<div id="verified"></div>
+<details id="private" hidden class="info hidePrint">
+<summary>Μόνο για εσωτερικό έλεγχο στο εργαστήριο</summary>
+<p><strong>Οι αναλυτικές εγγραφές περιέχουν ονόματα εικόνων που μπορεί να αποκαλύπτουν κωδικούς.</strong> Φυλάξτε τις μόνο σε εγκεκριμένο ιδιωτικό φάκελο. Η εξαγωγή αναφέρει την έκδοση, τα αποτυπώματα της απογραφής και των αναθέσεων και τις αλλαγές, όπου υπάρχουν.</p>
+<label class="check"><input id="confirmLocal" type="checkbox">Επιτρέπεται η τοπική προβολή και αποθήκευση ονομάτων αρχείων.</label>
+<div class="actions"><button class="secondary" disabled id="emptySplit">Κενό CSV για τις επιλεγμένες εικόνες</button><button class="secondary" disabled id="savePrivate">Ιδιωτική αναφορά JSON</button>
+<button type="button" id="emptyReference" disabled class="secondary">Κενό CSV προέλευσης</button></div>
+<div id="privateBlock" hidden><div id="localPaths"></div>
+<div id="armButtons" hidden><h3>Αποτύπωμα για μελλοντική σύγκριση</h3>
+<p>Αφορά την κατανομή που ελέγξατε τώρα και την πλήρη απογραφή. Φυλάξτε το ιδιωτικά μαζί με το αρχικό CSV. Δεν τεκμηριώνει έγκριση, χρόνο ή ταυτότητα συντάκτη.</p>
+<button class="secondary" id="makeLock">Αποθήκευση αποτυπώματος JSON</button>
+<h3>Χωριστά αρχεία για τους αξιολογητές</h3><p>Δώστε στον καθένα μόνο το αρχείο της μεθόδου που του ανατέθηκε. Η συνήθης διαδικασία του εργαστηρίου εφαρμόζεται χωριστά. Οι λίστες δίνουν τοπικές μονάδες σύνδεσης για κάθε όριο, χωρίς αποτελέσματα του μητρώου. Δύο εγγραφές συνδέονται αν έχουν την ίδια μονάδα ή, στον άμεσο έλεγχο, αν οι δύο μονάδες ανήκουν σε ένα κοινό σύνολο του πεδίου sameFileSets. Δεν ενώνουμε διαδοχικά σύνολα στον άμεσο έλεγχο.</p>
+<div class="actions"><button id="directList" class="secondary">Άμεσες συνδέσεις</button><button id="fullList" class="secondary">Πλήρεις ομάδες</button></div></div></div>
+<p class="small">Το CSV περιέχει κενή στήλη Split. Στο JSON, το representative σημαίνει το πρώτο όνομα σε λεξικογραφική σειρά ανά περιεχόμενο. Η ένδειξη αυτή δεν αποτελεί οδηγία διαγραφής.</p>
+</details>
+<details class="info hidePrint" id="how">
+<summary>Δομή αρχείων, έλεγχοι και ερμηνεία</summary>
+<p>Χρησιμοποιήστε τοπικό φάκελο με το πρωτότυπο <code>Labels.csv</code> και τον υποφάκελο <code>Images</code>, χωρίς βαθύτερους φακέλους εικόνων. Τα υπόλοιπα αρχεία εκτός Images αγνοούνται. Ο browser μπορεί να εμφανίσει τη λέξη «μεταφόρτωση» για να διαβάσει η τοπική σελίδα τον φάκελο. Δεν εκτελείται μεταφορά σε διακομιστή.</p>
+<p>Κείμενο UTF-8 με κόμμα. Η επικεφαλίδα είναι <code>Image Name,Patient,Label</code> με προαιρετική τέταρτη στήλη <code>Quality Score</code>. Για συλλογή χωρίς διάγνωση χρησιμοποιήστε μόνο <code>Image Name,Patient</code>. Δεν ελέγχονται ετικέτες σε αυτή την περίπτωση. Η τελευταία κενή στήλη του HYGD επιτρέπεται. Αν υπάρχει βαθμολογία, χρειάζεται αριθμός από 1 έως 10, με τελεία για τα δεκαδικά. Οι τιμές διάγνωσης είναι <code>GON+</code> ή <code>GON-</code>, οι αρχικές ετικέτες για γλαυκωματική οπτική νευροπάθεια. Οι κωδικοί διαβάζονται ως κείμενο. Κρατήστε τα αρχικά μηδενικά.</p>
+<p>Στο αρχείο διαχωρισμού κάθε αρχικό όνομα πρέπει να υπάρχει ακριβώς μία φορά. Χρειάζονται <code>train</code> και <code>test</code>. Επιτρέπονται <code>validation</code> ή <code>val</code> για επικύρωση και <code>excluded</code> για εξαιρέσεις. Οι εξαιρέσεις διατηρούν τις συνδέσεις του αρχικού πίνακα. Για να ελέγξετε πολλές διαμερίσεις, χρησιμοποιήστε ένα αρχείο ανά διαμέριση.</p>
+<p>Η αυστηρή αντιστοίχιση χρησιμοποιεί τα ακριβή bytes του Labels.csv και τα ονόματα και αποτυπώματα των 747 εικόνων. Μια νέα αποθήκευση του πίνακα μπορεί να αλλάξει τα bytes. Απενεργοποιήστε αυτή την επιλογή μόνο για άλλες συμβατές συλλογές ή δοκιμαστικά δεδομένα. Ο έλεγχος χωρίς την αρχική βάση περιορίζεται στο υλικό που δόθηκε. Η αλλαγή καρτέλας στην εφαρμογή καθαρίζει τα τοπικά αρχεία από τη φόρμα.</p>
+<p>Όρια ανά έλεγχο έως 10.000 αρχεία, 64 MiB ανά εικόνα, 8 GiB στο σύνολο και 4 MiB ανά πίνακα. Αναγνώριση JPEG και PNG από την κεφαλίδα, χωρίς αξιολόγηση της οπτικής ποιότητας. Το πρόγραμμα διακόπτει για κοινές ομάδες μεταξύ ενεργών συνόλων, αντικρουόμενες ετικέτες στο ίδιο αρχείο ή άγνωστη κεφαλίδα. Εσωτερικά αντίγραφα ή διαφορετικές ετικέτες σε διαφορετικές εικόνες της ίδιας ομάδας χρειάζονται επανέλεγχο.</p>
+</details>
+</section>
+<section data-view="log" hidden aria-labelledby="log-title" class="hidePrint">
+<div class="tagline"><span class="eyebrow">Αξιολογητής &nbsp; / &nbsp; Ιδιωτική καταγραφή</span><span class="stamp">Δεν γίνεται αυτόματη αποθήκευση</span></div>
+<h1 id="log-title">Τι θα αποφασίζατε για τον διαχωρισμό;</h1>
+<p class="intro">Ανοίξτε σε ξεχωριστό παράθυρο το υλικό που σας έδωσε ο συντονιστής. Εδώ καταγράφετε μία κρίση και τον χρόνο μέχρι την απόφαση. Η φόρμα δεν επιβάλλει την τυφλή αξιολόγηση.</p>
+<div id="logHost"></div></section>
+<section data-view="study" hidden aria-labelledby="study-title">
+<div class="tagline"><span class="eyebrow">Συντονιστής &nbsp; / &nbsp; Αποτίμηση αποφάσεων</span><button class="textLink" id="studyClear">Καθαρισμός</button></div>
+<h1 id="study-title">Πότε άλλαξε σωστά η απόφαση;</h1>
+<p class="intro">Μία γραμμή ανά ανεξάρτητο διαχωρισμό. Χρησιμοποιήστε την οριστική κρίση του ανεξάρτητου αξιολογητή. Οι διαμερίσεις και οι παραλλαγές του ίδιου δείγματος δεν μετρώνται ως χωριστές περιπτώσεις.</p>
+<div class="steps hidePrint" role="group" aria-label="Πηγή αποφάσεων"><button data-source="csv" aria-pressed="true">Πίνακας αποφάσεων</button><button data-source="logs" aria-pressed="false">Αρχεία χειριστών</button></div>
+<div id="csvStudy" class="inputs hidePrint">
+<div><label for="decisions" class="flabel">1. Αποφάσεις</label><p><code>Case,Reference,Usual,Direct,Full</code></p><p>Κωδικός, κρίση αναφοράς και τρεις αποφάσεις. Η σειρά είναι συνήθης έλεγχος, άμεσες συνδέσεις και πλήρεις ομάδες.</p><input type="file" id="decisions" accept=".csv,text/csv"></div>
+<div><label for="times" class="flabel">2. Χρόνοι <span class="optional">προαιρετικά</span></label><p><code>Case,Usual,Direct,Full</code></p><p>Οι ίδιοι κωδικοί μία φορά ο καθένας. Δευτερόλεπτα με δεκαδική τελεία. Κενό πεδίο για άγνωστο χρόνο.</p><input type="file" id="times" accept=".csv,text/csv"></div>
+</div>
+<div id="logStudy" class="inputs hidePrint" hidden>
+<div><label for="reviews" class="flabel">1. Ιδιωτικές καταγραφές</label><p>Επιλέξτε μαζί τρία αρχεία JSON ανά διαχωρισμό. Απαιτείται διαφορετικός χειριστής για κάθε μέθοδο στον ίδιο διαχωρισμό.</p><input type="file" id="reviews" multiple accept=".json,application/json"></div>
+<div><label for="caseTruth" class="flabel">2. Ανεξάρτητες κρίσεις</label><p><code>Case,Reference</code> με μία γραμμή ανά διαχωρισμό. Ο συντονιστής ορίζει την κρίση πριν ανοίξει τις καταγραφές.</p><input type="file" id="caseTruth" accept=".csv,text/csv"></div>
+</div>
+<p class="under hidePrint">Αναφορά <code>accept</code>, <code>reject</code> ή <code>unknown</code>. Απόφαση χειριστή <code>accept</code>, <code>reject</code> ή <code>pending</code>. Η εκκρεμότητα δεν βαθμολογείται ως επιτυχία.</p>
+<div class="actions hidePrint"><button class="primary" id="runStudy" disabled>Υπολογισμός</button><button class="secondary" id="tryStudy">Συνθετικό παράδειγμα</button><button id="downloadDecisions" class="textLink">Υπόδειγμα αποφάσεων</button><button id="downloadTimes" class="textLink">Υπόδειγμα χρόνων</button></div>
+<p class="msg caution"><strong>Μόνο για εσωτερική χρήση.</strong> Σε μικρό δείγμα, ακόμη και η σύνοψη μπορεί να αποκαλύπτει την απόφαση και τον χρόνο κάθε χειριστή.</p>
+<div id="studyNotice" role="status"></div><div id="pairedOutput"></div>
+<div class="actions hidePrint"><button class="secondary" id="saveStudy" hidden>Λήψη ιδιωτικής σύνοψης</button></div>
+</section>
+<footer>
+<p><b>HYGD Split QC 2.0</b> &nbsp; Ερευνητικό εργαλείο για τον έλεγχο δεδομένων. Η ανάπτυξη του λογισμικού έγινε με εργαλεία τεχνητής νοημοσύνης.</p>
+<p>Τα παραδείγματα περιέχουν πληροφορίες από το <a href="https://physionet.org/content/hillel-yaffe-glaucoma-dataset/1.1.0/" target="_blank" rel="noopener noreferrer">Hillel Yaffe Glaucoma Dataset 1.1.0</a> που διατίθεται με <a href="https://physionet.org/content/hillel-yaffe-glaucoma-dataset/view-license/1.1.0/" target="_blank" rel="noopener noreferrer">ODC Attribution License 1.0</a>.</p>
+<p>Πηγές &nbsp; <a href="https://doi.org/10.13026/m92s-0z95" target="_blank" rel="noopener noreferrer">Abramovich et al., HYGD</a> &nbsp; <a href="https://doi.org/10.1109/TBME.2025.3576688" target="_blank" rel="noopener noreferrer">GONet</a> &nbsp; <a href="https://doi.org/10.1038/s44360-026-00096-z" target="_blank" rel="noopener noreferrer">Pollard et al., PhysioNet</a> &nbsp; <a href="https://github.com/Lefterismpak/hygd-glaucoma-detection/tree/47efde5d0dea4daf7c0564a2af6dcd4d7ea01bf2" target="_blank" rel="noopener noreferrer">Αρχικό φοιτητικό έργο</a></p>
+</footer></main>
+<script>__CODE__</script>
+</body></html>

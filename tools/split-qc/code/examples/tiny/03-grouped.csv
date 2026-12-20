@@ -1,0 +1,5 @@
+Image Name,Split
+a.png,train
+b.png,excluded
+c.png,train
+d.png,test
