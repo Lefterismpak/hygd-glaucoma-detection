@@ -1,0 +1,2959 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-D0cXb8mU1hGsRWjOwqqM3KLbAjzPdVO1+P7RVrZJkRQ='; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>HYGD Split QC | Έλεγχος διαχωρισμού εικόνων</title>
+<style>:root{--ink:#112f39;--paper:#f6f7f3;--soft:#51666b;--green:#00695c;--deep:#073e40;--mint:#e2f1e9;--line:#c8d6d1;--rust:#9d3e1a;--red:#98391f;--cream:#ffede1}
+*{box-sizing:border-box}html{font-size:17px;scroll-padding-top:18px}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.53 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}body,button,input{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+[hidden]{display:none!important}.wrap{width:min(1120px,91vw);margin-inline:auto}header{background:#102f3a;color:#fff}.bar,nav,.actions,.tagline,.steps,.rowLine{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar,.tagline,.rowLine{justify-content:space-between}
+header .bar{min-height:74px}.brand{font-size:22px;letter-spacing:-.03em}.brand b{color:#8fddc2}.version{font-size:13px;font-weight:550;color:#accac8;vertical-align:top;letter-spacing:0}
+button,summary,input{cursor:pointer}button,input{color:inherit;font-size:.88rem}button{background:none;border:0;border-radius:7px;line-height:1.35;font-weight:610;padding:12px 17px}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d48727;outline-offset:3px}
+nav button{color:#c8deda;padding:12px 15px}nav button[aria-pressed=true]{color:white;background:#2c5360}nav button:hover{background:#22444e;color:white}.offline{color:#b6d6d0;font-size:13px;white-space:nowrap}.offline:before{content:'';display:inline-block;width:7px;height:7px;background:#8fe0bc;border-radius:50%;margin:1px 9px 1px 0}
+a,.textLink{color:var(--green);text-decoration:underline;text-underline-offset:3px}a:hover,.textLink:hover{text-decoration-thickness:2px}.textLink{padding:9px 0;font-weight:550;font-size:14px}.tagline{padding-top:31px;margin-bottom:19px;min-height:53px}.eyebrow{font-size:13px;letter-spacing:.065em;font-weight:700;color:var(--green);text-transform:uppercase}.stamp,.optional,.small,small{color:var(--soft);font-size:14px}.stamp{font-size:13px}h1,h2,h3,p,ul{margin:0}
+h1,.number strong,.outcome h2,.answer h2,.stat div{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.03em;line-height:1.11;text-wrap:balance}
+h1{font-size:clamp(35px,3.8vw,50px)}h2{font-size:1.32rem;line-height:1.2}h3{font-size:18px;line-height:1.35}.intro,.opening p{margin-top:13px;color:#39555e;max-width:780px}
+.opening{display:grid;grid-template-columns:1.9fr 1fr;gap:52px;align-items:center}.number{border-left:2px solid #b9552f;padding-left:28px}.number strong{font-size:62px;line-height:1;color:var(--rust)}.number span{color:var(--rust);font-size:26px}.number span b{font-weight:550}.number p{font-size:16px;margin-top:8px}.panel,.inputs{background:white;border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin-top:27px}.panel .rowLine{margin-bottom:19px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:16px;line-height:1.35}
+th,td{font-variant-numeric:tabular-nums;padding:14px 12px;border-bottom:1px solid #d3ded9;text-align:center}thead th{font-weight:600;color:#476167;font-size:14px;vertical-align:bottom;background:#f1f5f2}td:first-child,th:first-child{text-align:left}tbody th{font-weight:600}tbody td{font-weight:530}.wide{overflow:auto}.count{font-size:20px;font-weight:640;white-space:nowrap}.caution{color:var(--red)}.ok{color:var(--green)}
+.insight{margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center} .insight b{font-size:30px;white-space:nowrap;line-height:1.18;color:var(--rust);letter-spacing:-.04em}.insight p{font-size:16px}.under{font-size:14px;margin-top:13px;color:var(--soft)}.source{margin-bottom:12px;font-size:14px;color:var(--green);font-weight:650}
+.actions{margin:19px 0 18px;gap:12px 18px}
+.primary{background:var(--green);color:white;border:1px solid var(--green)}.primary span{margin-left:7px}.primary:hover{background:#07564d}.secondary{background:white;border:1px solid #aebfba}.secondary:hover{background:#e8f3ed}
+button:disabled,button:disabled:hover{opacity:.52;cursor:default}
+.info{padding:13px 0;border-top:1px solid var(--line);max-width:100%}summary{font-size:15px;font-weight:610;color:#0c6158}details p{max-width:880px;margin-top:10px;font-size:15px}footer{margin-top:23px;border-top:1px solid #b9c9c4;padding:18px 0 30px;color:#536970;font-size:13px}footer p+p{margin-top:4px}p code,.monospace{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}
+.steps{gap:0;align-items:stretch;margin-top:26px;border-radius:10px;background:#e3eae6;padding:5px}.steps button{flex:1;color:#29474a;padding:13px 8px;min-height:46px}.steps button[aria-pressed=true]{background:var(--deep);color:#fff}.steps button[aria-pressed=false]:hover{background:#edf4ef}
+.demoGrid{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:start}.demoGrid table{font-size:16px}.demoGrid th,.demoGrid td{padding:16px 9px}.demoGrid td:last-child,.demoGrid th:last-child{text-align:left}.demoGrid tbody .same td:nth-child(3){color:var(--rust);font-weight:bold;background:#fff0e4}.demoGrid tbody .muted td{color:#526367;background:#eeefed}.demoGrid tbody .muted td:nth-child(3){background:#f1e6db;color:#79553c}.demoGrid .under{font-size:14px}.answer{border-left:3px solid var(--rust);padding-left:22px}.answer.clear{border-left-color:var(--green)}
+.answer h2,.outcome h2{font-size:clamp(25px,2.4vw,32px)}.answer p,.outcome p{margin-top:13px;font-size:16px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0;border-block:1px solid var(--line);padding:13px 0}.stat{padding:0 12px;border-right:1px solid var(--line);font-size:14px;line-height:1.35}.stat:first-child{padding-left:0}.stat:last-child{padding-right:0;border-right:none}.stat div{font-size:39px;margin-bottom:5px}.msg{font-size:16px;line-height:1.45;color:var(--ink);margin-top:17px}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:25px;padding:25px 28px}.inputs>div{min-width:0}.flabel{font-size:19px;font-weight:640}.inputs p{margin:8px 0 15px;font-size:15px;line-height:1.55}.optional{font-size:13px;font-weight:500;white-space:nowrap}.inputs input{width:100%;max-width:100%;font-size:14px}.inputs input::file-selector-button{background:#eff4f1;border-radius:6px;border:1px solid #b7c8c0;padding:10px 12px;color:var(--deep);cursor:pointer;margin-right:12px}.inputs input::file-selector-button:hover{background:#dceee6}
+.check{margin:15px 0 0;display:flex;align-items:flex-start;gap:7px;font-size:15px;cursor:pointer}.check input{margin-top:3px;accent-color:var(--green);width:16px;height:16px;flex-shrink:0}progress{width:100%;height:12px;accent-color:var(--green)}#selection{margin-top:7px}#notice:not(:empty){border-left:3px solid var(--green);padding:10px 16px;background:#e3eee8;font-size:15px;margin-bottom:18px}#notice.error:not(:empty){border-color:var(--rust);background:var(--cream)}
+.outcome{margin-top:20px;background:#fff;border:1px solid var(--line);border-top:5px solid var(--green);border-radius:10px;padding:23px 28px}.outcome.block{border-top-color:var(--rust)}.outcome.review{border-top-color:#a66809}.outcome h2{margin-bottom:10px}.outcome .wide{margin:20px 0}.outcome ul{padding-left:20px;margin-top:12px;font-size:15px}.outcome li+li{margin-top:5px}.outcome details{margin-top:16px}.outcome small{display:block;margin:10px 0}.outcome p.small{font-size:14px}.outcome .summaryLine{display:flex;gap:8px 21px;flex-wrap:wrap;font-size:15px;padding:11px 0 0}
+@media screen and (max-width:1060px){.offline{display:none}.opening{gap:30px}.demoGrid{gap:24px}.bar{padding:10px 0}}
+@media screen and (max-width:900px){.bar{flex-direction:column;align-items:flex-start;gap:8px}.bar nav{width:100%;justify-content:space-between;gap:4px}.bar nav button{padding:10px 13px}.opening{grid-template-columns:1.5fr 1fr;gap:24px}.number{padding-left:20px}.number strong{font-size:50px}.number span{font-size:21px}.panel,.inputs,.outcome{padding:20px}.demoGrid{grid-template-columns:1fr}.answer{border:none;padding-left:0}.metrics{max-width:620px}.inputs{gap:22px}.steps button{font-size:14px}.insight{gap:16px}.insight b{font-size:25px}}
+@media screen and (max-width:685px){html{font-size:16px}.wrap{width:min(92vw,600px)}header .bar{padding:12px 0}.brand{font-size:20px}.tagline{padding-top:18px;margin-bottom:15px;gap:6px}.eyebrow,.stamp{font-size:11px}.opening,.inputs,.insight{grid-template-columns:1fr;gap:18px}.number{display:flex;align-items:center;gap:15px;padding-left:14px}.number div{flex-shrink:0}.number strong{font-size:44px}.number span{display:block;font-size:18px}.number p{margin:0;font-size:15px}.inputs,.outcome,.panel{padding:16px;margin-top:19px}.steps{display:grid;grid-template-columns:1fr;gap:4px;margin-top:15px}.steps button{padding:9px 11px;text-align:left;min-height:39px}.demoGrid th,.demoGrid td,th,td{padding:12px 5px;font-size:14px}thead th,.demoGrid thead th{font-size:12px}.demoGrid{gap:16px}.metrics{gap:0;margin:13px 0}.stat{font-size:13px}.insight{gap:8px}.insight p{font-size:15px}.actions{gap:10px}.actions button{font-size:14px}nav button{flex:1;font-size:13px!important;padding:8px 4px!important}.compact thead{display:none}.compact table,.compact tbody,.compact tr,.compact th,.compact td{display:block}.compact th{background:#eef3f1;text-align:left;padding:11px 8px}.compact tr+tr{margin-top:15px}.compact td[data-label]{display:flex;align-items:center;text-align:right;justify-content:space-between;font-size:16px;font-weight:600;padding:7px 8px}.compact td[data-label]:before{content:attr(data-label);font-size:13px;color:var(--soft);font-weight:450;text-align:left;padding-right:10px}.wide.compact{overflow:visible}.count{font-size:17px}.outcome .summaryLine{gap:6px 12px} .stat div{font-size:34px}}
+@media screen and (max-width:370px){.wrap{width:94vw}.demoGrid td,.demoGrid th,.demoGrid thead th{font-size:12px;padding:11px 4px}h1{font-size:30px}.stat{padding-inline:7px;font-size:12px}.bar nav{gap:2px}.bar nav button{font-size:12px!important}.panel{padding:12px}.tagline .eyebrow{letter-spacing:.03em}}
+.source.caution{color:var(--rust)}
+@media screen and (min-width:901px) and (max-height:900px){
+ header .bar{min-height:60px}.tagline{padding-top:18px;margin-bottom:12px;min-height:40px}
+ .opening h1{font-size:clamp(34px,3.2vw,41px)}.opening p,.intro{margin-top:9px;font-size:16px}
+ .panel,.outcome{padding:20px 24px;margin-top:18px}.panel .rowLine{margin-bottom:13px}
+ th,td{padding:10px 12px}.insight{margin-top:13px}.under{margin-top:10px}
+ .steps{margin-top:18px}.demoGrid td,.demoGrid th{padding:12px 9px}
+ .actions{margin:14px 0}.msg{margin-top:11px}.number strong{font-size:51px}
+ .number{padding-left:22px}.number p{margin-top:4px}
+}
+@media screen and (min-width:901px) and (max-height:760px){.panel{padding:16px 21px}.opening h1{font-size:35px}.opening{gap:26px}header .bar{min-height:55px}.tagline{padding-top:14px;margin-bottom:8px;min-height:34px}th,td{padding:7px 10px}.panel .rowLine{margin-bottom:9px}.opening p{margin-top:6px}.insight p{font-size:15px}.insight b{font-size:27px}.count{font-size:19px}.steps{margin-top:13px}.steps button{min-height:41px;padding:8px 7px}.demoGrid td,.demoGrid th{padding:10px 8px}}
+@media print{html{font-size:14px}.outcome{padding:9px;margin-top:8px;break-inside:auto!important}.outcome details{display:none}.outcome li+li{margin-top:3px}.outcome .wide{overflow:visible;margin:12px 0}.outcome ul,.outcome .summaryLine{font-size:13px}.outcome p{margin-top:8px}th,td,thead th{font-size:13px;padding:8px}.count{font-size:14px}.offline{display:none}.number p{font-size:14px}.number strong{font-size:28px}.number span{font-size:17px}.opening{gap:20px}.tagline{gap:5px}.insight{gap:12px}.insight b{font-size:18px}.insight p,.under{font-size:13px}.eyebrow{font-size:11px}body{background:white;color:#111;font-size:11pt}nav,.offline,.hidePrint,#notice,.tagline button,.steps,#verified,.optional,[data-view="local"]>.intro,[data-view="local"] h1{display:none!important}header,header .brand b{color:#132e35;background:white}.bar{min-height:auto!important}.wrap{width:100%}.tagline{padding:9px 0;margin:0}.panel,.outcome{break-inside:avoid;padding:12px}table,.answer,.metrics,footer{break-inside:avoid}h1{font-size:28pt}.outcome h2{font-size:20pt}.opening p,.outcome p{font-size:11pt}footer{font-size:9pt}footer p:nth-child(2) a:after{content:" (" attr(href) ")";overflow-wrap:anywhere}button{display:none}.info{display:none}header .brand{font-size:15pt}.version{color:#18474e}}
+
+/* Comparison, input and operator views */
+nav{gap:4px}nav button{padding:10px 12px}
+.tierGrid,.hqlog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:17px 0}
+.tier{padding:16px 18px;display:flex;align-items:center;text-align:left;gap:15px;border:1px solid #acbfb8;background:#f5f8f6;line-height:1.28;color:var(--deep);font-size:16px}
+.tier small{display:block;color:inherit;font-weight:450;line-height:1.55}.tier b{font:normal 43px/1 Georgia,serif;font-variant-numeric:lining-nums;color:var(--green)}
+.tier[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}
+.tier[aria-pressed=true] b{color:#abefd6}
+.tier:hover{box-shadow:0 0 0 1px var(--green)}
+.tierText{max-width:970px;font-size:17px;line-height:1.48}.tierText .small{margin-top:7px}.panel details{margin-top:15px}.panel .wide{margin:14px 0}
+#demoSources .intro{font-size:16px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.choices .secondary[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}
+#caseResult{padding:15px 20px;border-left:3px solid var(--green);background:var(--mint)}
+#caseResult p{font-size:16px;margin-top:8px}#caseResult p:last-child{font-size:14px;font-weight:550}
+.hqlog-field{display:grid;min-width:0;gap:6px;align-content:end;font-size:15px;font-weight:550}
+.hqlog-field input,.hqlog-field select,#pathChoice{width:100%;padding:11px 12px;color:inherit;min-width:0;border:1px solid #9eb4ae;border-radius:6px;font:inherit;background:white}
+.hqlog-field input{cursor:text}
+.hqlog-field :disabled{background:#edf1ef;color:#53656a}select:focus-visible{outline:3px solid #d48727;outline-offset:3px}
+#hqlog-timer{font-size:22px;color:var(--green);font-variant-numeric:tabular-nums;min-width:112px}
+#hqlog-status,#studyNotice:not(:empty){border-left:3px solid var(--green);padding:11px 15px;background:#edf6f1;margin:15px 0}
+#studyNotice:not(:empty){background:var(--cream);border-color:var(--rust)}
+.locklabel{display:block;font-size:16px;margin-top:18px}.supplements{margin:18px 0}.supplements .inputs{margin-top:12px}
+.joint{background:var(--mint);color:var(--deep);padding:15px 18px;display:flex;gap:14px;align-items:center;border-radius:7px;border:1px solid #96c3aa;margin-top:22px}
+.joint.block,.joint.review{color:#6e301d;border-color:#dea388;background:var(--cream)}.joint span{border:1.5px solid currentColor;font-size:.79rem;letter-spacing:.06em;font-weight:700;padding:4px 8px;border-radius:4px}.joint b{font-size:1.15rem;line-height:1.22}.struct{margin-top:30px}
+#computed .panel h3,#pairedOutput h3,#privateBlock h3{margin-top:23px}
+#localPaths:not(:empty){padding:15px 17px;border-radius:8px;background:#fff2e8;margin:15px 0}#localPaths label{font-size:15px;font-weight:600;display:block;margin-bottom:8px}#localPaths ol{line-height:1.8;overflow-wrap:anywhere;max-height:300px;overflow:auto;margin:12px 0 0;padding-left:28px}
+#pairedOutput table,#computed table{font-size:15px}.panel .under{max-width:980px}
+#study-title+P{max-width:880px}
+@media screen and (max-width:1140px){.offline{display:none}.bar nav button{padding:10px 9px}}
+@media screen and (max-width:900px){.bar nav button{font-size:14px}.tier{gap:11px;padding:13px;font-size:14px}.tier b{font-size:35px}.hqlog-grid{grid-template-columns:1fr 1fr}.wide th,.wide td{padding-inline:6px}.wide.compact{font-size:14px}}
+@media screen and (max-width:685px){nav button{flex:1 1 29%;min-width:0}.tierGrid{gap:6px;margin:14px 0;grid-template-columns:1fr}.tier{display:flex;align-items:center;text-align:left;font-size:15px;padding:9px 10px;line-height:1.26;overflow-wrap:anywhere}.tier b{min-width:36px}.tier small{display:inline;margin-right:8px;font-size:14px}.tier b{display:block;font-size:32px;margin-bottom:6px}
+.tierText{font-size:16px}.tierText .small{font-size:13px}.hqlog-grid{grid-template-columns:1fr}.hqlog-field{width:100%}.choices button{flex:1 1 45%;font-size:14px;padding:9px 10px}.panel .rowLine{gap:7px}.joint{gap:9px;padding:12px}.joint b{font-size:16px}.panel h2{font-size:20px}.actions{align-items:stretch}.inputs input[type=file]{min-width:0}.steps{clear:both}#caseResult{padding:12px}.compact td[data-label]{gap:7px;text-wrap:pretty}.compact td[data-label]::before{min-width:36%;max-width:65%;flex-shrink:0}.compact .caution{overflow-wrap:anywhere}}
+@media screen and (max-width:385px){.tierGrid{grid-template-columns:1fr}.tier{display:flex;font-size:14px;align-items:center}.tier b{min-width:36px;font-size:25px;margin-bottom:0}.choices button{flex:1 1 100%}}
+@media print{.tierGrid{display:flex;gap:18px}.tierGrid button{display:flex!important;font-size:10pt;background:white!important;color:black!important;flex:1;gap:9px;padding:7px}.tierGrid button b{font-size:21pt;color:black!important}.tierText{font-size:10pt}.joint,h2,h3{break-after:avoid}.panel tr{break-inside:avoid}#extraStatus{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><b>HYGD</b> Split QC <span class="version">2.0</span></div>
+<nav aria-label="Προβολή">
+<button data-go="evidence" aria-pressed="true">Εύρημα HYGD</button>
+<button data-go="demo" aria-pressed="false">Παράδειγμα</button>
+<button data-go="local" aria-pressed="false">Έλεγχος αρχείων</button>
+<button data-go="log" aria-pressed="false">Καταγραφή</button>
+<button data-go="study" aria-pressed="false">Σύγκριση</button>
+</nav>
+<div class="offline">Χωρίς αποστολή αρχείων</div>
+</div></header>
+<noscript>Η επίδειξη χρειάζεται ενεργή JavaScript. Ανοίξτε το αρχείο από τον υπολογιστή σας σε σύγχρονο πρόγραμμα περιήγησης.</noscript>
+<main class="wrap">
+<section data-view="evidence" aria-labelledby="e-title">
+<div class="tagline"><span class="eyebrow">Φοιτητικό έργο &nbsp; / &nbsp; Hillel Yaffe Glaucoma Dataset 1.1.0</span><span class="stamp">Αποθηκευμένα αποτελέσματα &nbsp; 20.12.2026</span></div>
+<div class="opening"><div><h1 id="e-title">Αρκεί ο διαχωρισμός ανά κωδικό ασθενούς;</h1>
+<p>Στην ανακατασκευή του αρχικού διαχωρισμού του φοιτητικού έργου, κανένας κωδικός δεν ήταν κοινός μεταξύ εκπαίδευσης και τεστ.</p></div>
+<div class="number"><div><strong id="hit"></strong> <span>από <b id="denom"></b></span></div><p>εικόνες του τεστ υπήρχαν αυτούσιες στην εκπαίδευση με διαφορετικούς κωδικούς.</p></div>
+</div>
+<div id="scopeStory"></div>
+<div class="actions hidePrint">
+<button class="primary" data-next="demo">Δείτε τη σύνδεση σε 4 αρχεία <span aria-hidden="true">→</span></button>
+<button class="secondary" data-next="local">Έλεγχος νέας κατανομής</button>
+<button class="textLink" id="saveEvidence">Λήψη συγκεντρωτικών αποτελεσμάτων</button>
+</div>
+<div id="story"></div>
+
+<details class="info"><summary>Πώς έγινε ο έλεγχος και ποια είναι τα όριά του;</summary>
+<p>Το αρχικό υλικό έχει 747 αρχεία, 288 κωδικούς και 737 διαφορετικά περιεχόμενα. Έξι από τα δέκα ζεύγη πανομοιότυπων αρχείων αφορούν διαφορετικούς κωδικούς. Οι κωδικοί που συνδέονται άμεσα ή έμμεσα μέσω ίδιων αρχείων μένουν μαζί. Έτσι προκύπτουν 283 ομάδες για τον διαχωρισμό. Το πλήθος των διαφορετικών ανθρώπων δεν προκύπτει από τον έλεγχο.</p>
+<p>Στη στήλη «Κοινά περιεχόμενα» κάθε διακριτό περιεχόμενο μετρά μία φορά, ακόμη κι αν υπάρχουν περισσότερα αντίγραφα. Οι υπολογισμοί αφορούν το φοιτητικό έργο και τη συγκεκριμένη έκδοση του HYGD. Ανακατασκευάσαμε τον αρχικό διαχωρισμό με την τιμή 42 για την τυχαία επιλογή. Δεν διαθέτουμε το αρχικό αρχείο ανάθεσης της ιστορικής εκτέλεσης. Δεν εξετάσαμε τον διαχωρισμό άλλης ερευνητικής ομάδας.</p>
+<p>Το εργαλείο συγκρίνει αποτυπώματα SHA-256, δηλαδή τιμές που υπολογίζει από τα ακριβή bytes των αρχείων. Η αλλαγή συμπίεσης μπορεί να περάσει απαρατήρητη ως αντίγραφο. Η βάση δεν αναφέρει πλευρά ματιού ανά εικόνα. Ο έλεγχος δεν εκτιμά επίδραση στην απόδοση μοντέλου.</p>
+</details>
+</section>
+<section data-view="demo" hidden aria-labelledby="d-title">
+<div class="tagline"><span class="eyebrow">Συνθετικό παράδειγμα &nbsp; / &nbsp; 4 αρχεία</span><span class="stamp">Υπολογισμός στον υπολογιστή σας</span></div>
+<h1 id="d-title">Τι κρύβει ένα αντίγραφο που εξαιρέσαμε;</h1>
+<p class="intro">Οι κωδικοί Α και Β έχουν από ένα αντίγραφο του ίδιου αρχείου Χ. Επιλέξτε βήμα για να δείτε ποια σύνδεση απομένει.</p>
+<div class="steps" role="group" aria-label="Βήμα επίδειξης">
+<button data-demo="0" aria-pressed="true">1. Διαχωρισμός ανά κωδικό</button>
+<button data-demo="1" aria-pressed="false">2. Εξαίρεση ενός αντιγράφου</button>
+<button data-demo="2" aria-pressed="false">3. Διαχωρισμός ανά ομάδα</button>
+</div>
+<div id="demoOutput" aria-live="polite"></div>
+<div id="demoSources" hidden class="panel">
+<h2>Τι θα έδειχνε το αρχείο λήψεων;</h2>
+<p class="intro">Κρατήστε ίδια τα αρχεία. Αλλάξτε μόνο την ανεξάρτητη πληροφορία. Τα τέσσερα σενάρια είναι επινοημένα.</p>
+<div id="cases" role="group" class="choices hidePrint" aria-label="Συνθετικό ιστορικό"></div>
+<div id="caseResult" aria-live="polite"></div></div>
+<div class="actions hidePrint"><button class="primary" id="nextDemo">Επόμενο βήμα</button><button data-next="evidence" class="secondary">Αποτελέσματα στο HYGD</button><button class="textLink" data-next="local">Τοπικός έλεγχος</button></div>
+<details class="info" id="safetyDemo"><summary>Πώς αλλάζει το τεστ ενώ ο έλεγχος δίνει CLEAR;</summary>
+<p>Δύο συνθετικές κατανομές περνούν χωριστά τους ελέγχους. Ελέγξτε αν διατηρούν το ίδιο τεστ και αν η επανάληψη της πρώτης συνιστά έγκυρο σχέδιο δύο διαμερίσεων.</p>
+<div class="actions hidePrint"><button class="secondary" id="controlDemo">Σύγκριση κατανομών και διαμερίσεων</button></div><div id="controlOutput" aria-live="polite"></div></details>
+<details class="info" id="reExport"><summary>Πότε μπορεί να διαφύγει μια δεύτερη εξαγωγή της ίδιας φωτογραφίας;</summary><p>Ένα καινούργιο αρχείο με αλλαγμένη συμπίεση έχει συνήθως διαφορετικό αποτύπωμα. Σε διαφορετικό κωδικό, χωρίς άλλη σύνδεση, μπορεί να διαφύγει. Μια γνήσια δεύτερη λήψη μπορεί επίσης να είναι πολύ παρόμοια. Για να ξεχωρίσουμε τις δύο περιπτώσεις χρειαζόμαστε την αρχική καταγραφή της λήψης.</p><p><b>Δοκιμή ορίου.</b> Κρατάμε ακριβώς το ίδιο εικονοστοιχείο στο Χ και προσθέτουμε μια μικρή σημείωση μόνο στα μεταδεδομένα του δεύτερου αρχείου. Οι κωδικοί παραμένουν διαφορετικοί. Θα εντοπίσει το εργαλείο την επικάλυψη;</p><div class="actions hidePrint"><button class="secondary" id="metadataDemo">Εκτέλεση με αλλαγή μεταδεδομένων</button></div><div id="limitResult" aria-live="polite"></div><p>Τα αρχεία της επίδειξης είναι τεχνητές εικόνες PNG ενός εικονοστοιχείου. Η εφαρμογή υπολογίζει τα αποτυπώματά τους με τον ίδιο κώδικα που χρησιμοποιεί στον τοπικό έλεγχο.</p></details>
+</section>
+<section data-view="local" hidden aria-labelledby="l-title">
+<div class="tagline"><span class="eyebrow">Νέος υπολογισμός &nbsp; / &nbsp; Τοπικά αρχεία</span><button class="textLink" id="reset">Καθαρισμός</button></div>
+<h1 id="l-title">Έλεγχος δικού σας διαχωρισμού</h1>
+<p class="intro">Επιλέξτε τον αρχικό φάκελο πριν από την αφαίρεση αντιγράφων. Όλα τα αρχεία παραμένουν στον υπολογιστή σας. Το εργαλείο δεν τροποποιεί εικόνες ή πίνακες.</p>
+<div class="steps hidePrint" role="group" aria-label="Σχεδιασμός">
+<button type="button" data-mode="single" aria-pressed="true">Μία κατανομή ή απογραφή</button>
+<button type="button" data-mode="folds" aria-pressed="false">Πολλαπλές διαμερίσεις</button></div>
+<div class="inputs hidePrint">
+<div>
+<label class="flabel" for="dataDir">1. Φάκελος δεδομένων</label>
+<p>Περιέχει το <code>Labels.csv</code> και τον υποφάκελο <code>Images</code> με όλες τις εικόνες.</p>
+<input id="dataDir" type="file" webkitdirectory multiple>
+<div id="selection" class="small" role="status"></div>
+</div>
+<div id="oneFile">
+<label class="flabel" for="splitFile">2. Νέα κατανομή <span class="optional">προαιρετικό</span></label>
+<p>Δύο στήλες, <code>Image Name,Split</code>. Επιλέξτε πρώτα τον φάκελο. Χωρίς CSV διαχωρισμού γίνεται μόνο απογραφή.</p>
+<input id="splitFile" type="file" accept=".csv,text/csv" disabled>
+<button id="removeSplit" class="textLink" hidden>Αφαίρεση διαχωρισμού</button>
+</div>
+<div id="foldFile" hidden>
+<label class="flabel" for="folds">2. Όλες οι διαμερίσεις</label>
+<p>Επιλέξτε μαζί 2 έως 20 CSV. Κάθε ενεργή ομάδα και κάθε ενεργό αρχείο πρέπει να εμφανίζονται μία φορά στο τεστ. Οι εξαιρέσεις μένουν σταθερές.</p>
+<input id="folds" type="file" multiple accept=".csv,text/csv" disabled>
+</div>
+</div>
+<details id="extras" class="supplements hidePrint"><summary>Προαιρετικά στοιχεία για τον έλεγχο της νέας κατανομής</summary>
+<div class="inputs">
+<div><label class="flabel" for="baseline">Αρχική κατανομή</label>
+<p>Αρχείο <code>Image Name,Split</code>. Ελέγχουμε αν μεταβλήθηκαν το τεστ ή η επικύρωση, ακόμη και αν τα πλήθη είναι ίδια.</p>
+<input id="baseline" type="file" accept=".csv,text/csv" disabled>
+<label class="flabel locklabel" for="lock">Αποτύπωμα αρχικής κατανομής <span class="optional">προαιρετικά</span></label>
+<p>Το μικρό αρχείο JSON που αποθηκεύτηκε κατά τον αρχικό έλεγχο. Επαληθεύει ότι δεν άλλαξαν τα δεδομένα και η αρχική ανάθεση.</p>
+<input id="lock" type="file" accept=".json,application/json" disabled></div>
+<div><label class="flabel" for="reference">Ανεξάρτητη καταγραφή προέλευσης</label>
+<p>Μόνο αν υπάρχει άδεια. Αρχείο <code>Image Name,Subject,Capture</code>. Χρησιμοποιήστε τοπικούς ψευδωνυμοποιημένους κωδικούς προσώπου και λήψης για όλες τις εγγραφές. Αφήστε τα άγνωστα πεδία κενά.</p>
+<input id="reference" type="file" accept=".csv,text/csv" disabled></div>
+</div>
+<button id="clearExtras" class="textLink" type="button">Αφαίρεση προαιρετικών αρχείων</button>
+<p class="under">Απαιτείται νέα κατανομή για αυτές τις συγκρίσεις. Χρησιμοποιήστε μία κοινή, ανέπαφη απογραφή. Η εφαρμογή δεν ελέγχει την ανεξαρτησία της πηγής.</p></details>
+<div id="extraStatus" class="small hidePrint" aria-live="polite"></div>
+<div class="hidePrint"><label class="check"><input type="checkbox" id="strict" checked>Απαίτηση πλήρους αντιστοιχίας με τα 747 αρχεία εικόνων και το Labels.csv του HYGD 1.1.0</label>
+<div class="actions"><button id="run" class="primary" disabled>Έναρξη ελέγχου</button><button class="secondary" id="sampleSplit">Υπόδειγμα CSV με συνθετικά ονόματα</button></div>
+<progress id="progress" hidden max="1" value="0"></progress>
+</div>
+<div id="notice" role="status" aria-live="polite"></div>
+<div id="computed"></div>
+<div id="exports" class="actions hidePrint" hidden>
+<button class="primary" id="saveLocal">Συγκεντρωτική αναφορά JSON</button>
+<button class="secondary" id="print">Εκτύπωση αναφοράς</button>
+<button class="secondary" id="verify" hidden>Αναπαραγωγή παραδείγματος HYGD</button>
+</div>
+<div id="verified"></div>
+<details id="private" hidden class="info hidePrint">
+<summary>Μόνο για εσωτερικό έλεγχο στο εργαστήριο</summary>
+<p><strong>Οι αναλυτικές εγγραφές περιέχουν ονόματα εικόνων που μπορεί να αποκαλύπτουν κωδικούς.</strong> Φυλάξτε τις μόνο σε εγκεκριμένο ιδιωτικό φάκελο. Η εξαγωγή αναφέρει την έκδοση, τα αποτυπώματα της απογραφής και των αναθέσεων και τις αλλαγές, όπου υπάρχουν.</p>
+<label class="check"><input id="confirmLocal" type="checkbox">Επιτρέπεται η τοπική προβολή και αποθήκευση ονομάτων αρχείων.</label>
+<div class="actions"><button class="secondary" disabled id="emptySplit">Κενό CSV για τις επιλεγμένες εικόνες</button><button class="secondary" disabled id="savePrivate">Ιδιωτική αναφορά JSON</button>
+<button type="button" id="emptyReference" disabled class="secondary">Κενό CSV προέλευσης</button></div>
+<div id="privateBlock" hidden><div id="localPaths"></div>
+<div id="armButtons" hidden><h3>Αποτύπωμα για μελλοντική σύγκριση</h3>
+<p>Αφορά την κατανομή που ελέγξατε τώρα και την πλήρη απογραφή. Φυλάξτε το ιδιωτικά μαζί με το αρχικό CSV. Δεν τεκμηριώνει έγκριση, χρόνο ή ταυτότητα συντάκτη.</p>
+<button class="secondary" id="makeLock">Αποθήκευση αποτυπώματος JSON</button>
+<h3>Χωριστά αρχεία για τους αξιολογητές</h3><p>Δώστε στον καθένα μόνο το αρχείο της μεθόδου που του ανατέθηκε. Η συνήθης διαδικασία του εργαστηρίου εφαρμόζεται χωριστά. Οι λίστες δίνουν τοπικές μονάδες σύνδεσης για κάθε όριο, χωρίς αποτελέσματα του μητρώου. Δύο εγγραφές συνδέονται αν έχουν την ίδια μονάδα ή, στον άμεσο έλεγχο, αν οι δύο μονάδες ανήκουν σε ένα κοινό σύνολο του πεδίου sameFileSets. Δεν ενώνουμε διαδοχικά σύνολα στον άμεσο έλεγχο.</p>
+<div class="actions"><button id="directList" class="secondary">Άμεσες συνδέσεις</button><button id="fullList" class="secondary">Πλήρεις ομάδες</button></div></div></div>
+<p class="small">Το CSV περιέχει κενή στήλη Split. Στο JSON, το representative σημαίνει το πρώτο όνομα σε λεξικογραφική σειρά ανά περιεχόμενο. Η ένδειξη αυτή δεν αποτελεί οδηγία διαγραφής.</p>
+</details>
+<details class="info hidePrint" id="how">
+<summary>Δομή αρχείων, έλεγχοι και ερμηνεία</summary>
+<p>Χρησιμοποιήστε τοπικό φάκελο με το πρωτότυπο <code>Labels.csv</code> και τον υποφάκελο <code>Images</code>, χωρίς βαθύτερους φακέλους εικόνων. Τα υπόλοιπα αρχεία εκτός Images αγνοούνται. Ο browser μπορεί να εμφανίσει τη λέξη «μεταφόρτωση» για να διαβάσει η τοπική σελίδα τον φάκελο. Δεν εκτελείται μεταφορά σε διακομιστή.</p>
+<p>Κείμενο UTF-8 με κόμμα. Η επικεφαλίδα είναι <code>Image Name,Patient,Label</code> με προαιρετική τέταρτη στήλη <code>Quality Score</code>. Για συλλογή χωρίς διάγνωση χρησιμοποιήστε μόνο <code>Image Name,Patient</code>. Δεν ελέγχονται ετικέτες σε αυτή την περίπτωση. Η τελευταία κενή στήλη του HYGD επιτρέπεται. Αν υπάρχει βαθμολογία, χρειάζεται αριθμός από 1 έως 10, με τελεία για τα δεκαδικά. Οι τιμές διάγνωσης είναι <code>GON+</code> ή <code>GON-</code>, οι αρχικές ετικέτες για γλαυκωματική οπτική νευροπάθεια. Οι κωδικοί διαβάζονται ως κείμενο. Κρατήστε τα αρχικά μηδενικά.</p>
+<p>Στο αρχείο διαχωρισμού κάθε αρχικό όνομα πρέπει να υπάρχει ακριβώς μία φορά. Χρειάζονται <code>train</code> και <code>test</code>. Επιτρέπονται <code>validation</code> ή <code>val</code> για επικύρωση και <code>excluded</code> για εξαιρέσεις. Οι εξαιρέσεις διατηρούν τις συνδέσεις του αρχικού πίνακα. Για να ελέγξετε πολλές διαμερίσεις, χρησιμοποιήστε ένα αρχείο ανά διαμέριση.</p>
+<p>Η αυστηρή αντιστοίχιση χρησιμοποιεί τα ακριβή bytes του Labels.csv και τα ονόματα και αποτυπώματα των 747 εικόνων. Μια νέα αποθήκευση του πίνακα μπορεί να αλλάξει τα bytes. Απενεργοποιήστε αυτή την επιλογή μόνο για άλλες συμβατές συλλογές ή δοκιμαστικά δεδομένα. Ο έλεγχος χωρίς την αρχική βάση περιορίζεται στο υλικό που δόθηκε. Η αλλαγή καρτέλας στην εφαρμογή καθαρίζει τα τοπικά αρχεία από τη φόρμα.</p>
+<p>Όρια ανά έλεγχο έως 10.000 αρχεία, 64 MiB ανά εικόνα, 8 GiB στο σύνολο και 4 MiB ανά πίνακα. Αναγνώριση JPEG και PNG από την κεφαλίδα, χωρίς αξιολόγηση της οπτικής ποιότητας. Το πρόγραμμα διακόπτει για κοινές ομάδες μεταξύ ενεργών συνόλων, αντικρουόμενες ετικέτες στο ίδιο αρχείο ή άγνωστη κεφαλίδα. Εσωτερικά αντίγραφα ή διαφορετικές ετικέτες σε διαφορετικές εικόνες της ίδιας ομάδας χρειάζονται επανέλεγχο.</p>
+</details>
+</section>
+<section data-view="log" hidden aria-labelledby="log-title" class="hidePrint">
+<div class="tagline"><span class="eyebrow">Αξιολογητής &nbsp; / &nbsp; Ιδιωτική καταγραφή</span><span class="stamp">Δεν γίνεται αυτόματη αποθήκευση</span></div>
+<h1 id="log-title">Τι θα αποφασίζατε για τον διαχωρισμό;</h1>
+<p class="intro">Ανοίξτε σε ξεχωριστό παράθυρο το υλικό που σας έδωσε ο συντονιστής. Εδώ καταγράφετε μία κρίση και τον χρόνο μέχρι την απόφαση. Η φόρμα δεν επιβάλλει την τυφλή αξιολόγηση.</p>
+<div id="logHost"></div></section>
+<section data-view="study" hidden aria-labelledby="study-title">
+<div class="tagline"><span class="eyebrow">Συντονιστής &nbsp; / &nbsp; Αποτίμηση αποφάσεων</span><button class="textLink" id="studyClear">Καθαρισμός</button></div>
+<h1 id="study-title">Πότε άλλαξε σωστά η απόφαση;</h1>
+<p class="intro">Μία γραμμή ανά ανεξάρτητο διαχωρισμό. Χρησιμοποιήστε την οριστική κρίση του ανεξάρτητου αξιολογητή. Οι διαμερίσεις και οι παραλλαγές του ίδιου δείγματος δεν μετρώνται ως χωριστές περιπτώσεις.</p>
+<div class="steps hidePrint" role="group" aria-label="Πηγή αποφάσεων"><button data-source="csv" aria-pressed="true">Πίνακας αποφάσεων</button><button data-source="logs" aria-pressed="false">Αρχεία χειριστών</button></div>
+<div id="csvStudy" class="inputs hidePrint">
+<div><label for="decisions" class="flabel">1. Αποφάσεις</label><p><code>Case,Reference,Usual,Direct,Full</code></p><p>Κωδικός, κρίση αναφοράς και τρεις αποφάσεις. Η σειρά είναι συνήθης έλεγχος, άμεσες συνδέσεις και πλήρεις ομάδες.</p><input type="file" id="decisions" accept=".csv,text/csv"></div>
+<div><label for="times" class="flabel">2. Χρόνοι <span class="optional">προαιρετικά</span></label><p><code>Case,Usual,Direct,Full</code></p><p>Οι ίδιοι κωδικοί μία φορά ο καθένας. Δευτερόλεπτα με δεκαδική τελεία. Κενό πεδίο για άγνωστο χρόνο.</p><input type="file" id="times" accept=".csv,text/csv"></div>
+</div>
+<div id="logStudy" class="inputs hidePrint" hidden>
+<div><label for="reviews" class="flabel">1. Ιδιωτικές καταγραφές</label><p>Επιλέξτε μαζί τρία αρχεία JSON ανά διαχωρισμό. Απαιτείται διαφορετικός χειριστής για κάθε μέθοδο στον ίδιο διαχωρισμό.</p><input type="file" id="reviews" multiple accept=".json,application/json"></div>
+<div><label for="caseTruth" class="flabel">2. Ανεξάρτητες κρίσεις</label><p><code>Case,Reference</code> με μία γραμμή ανά διαχωρισμό. Ο συντονιστής ορίζει την κρίση πριν ανοίξει τις καταγραφές.</p><input type="file" id="caseTruth" accept=".csv,text/csv"></div>
+</div>
+<p class="under hidePrint">Αναφορά <code>accept</code>, <code>reject</code> ή <code>unknown</code>. Απόφαση χειριστή <code>accept</code>, <code>reject</code> ή <code>pending</code>. Η εκκρεμότητα δεν βαθμολογείται ως επιτυχία.</p>
+<div class="actions hidePrint"><button class="primary" id="runStudy" disabled>Υπολογισμός</button><button class="secondary" id="tryStudy">Συνθετικό παράδειγμα</button><button id="downloadDecisions" class="textLink">Υπόδειγμα αποφάσεων</button><button id="downloadTimes" class="textLink">Υπόδειγμα χρόνων</button></div>
+<p class="msg caution"><strong>Μόνο για εσωτερική χρήση.</strong> Σε μικρό δείγμα, ακόμη και η σύνοψη μπορεί να αποκαλύπτει την απόφαση και τον χρόνο κάθε χειριστή.</p>
+<div id="studyNotice" role="status"></div><div id="pairedOutput"></div>
+<div class="actions hidePrint"><button class="secondary" id="saveStudy" hidden>Λήψη ιδιωτικής σύνοψης</button></div>
+</section>
+<footer>
+<p><b>HYGD Split QC 2.0</b> &nbsp; Ερευνητικό εργαλείο για τον έλεγχο δεδομένων. Η ανάπτυξη του λογισμικού έγινε με εργαλεία τεχνητής νοημοσύνης.</p>
+<p>Τα παραδείγματα περιέχουν πληροφορίες από το <a href="https://physionet.org/content/hillel-yaffe-glaucoma-dataset/1.1.0/" target="_blank" rel="noopener noreferrer">Hillel Yaffe Glaucoma Dataset 1.1.0</a> που διατίθεται με <a href="https://physionet.org/content/hillel-yaffe-glaucoma-dataset/view-license/1.1.0/" target="_blank" rel="noopener noreferrer">ODC Attribution License 1.0</a>.</p>
+<p>Πηγές &nbsp; <a href="https://doi.org/10.13026/m92s-0z95" target="_blank" rel="noopener noreferrer">Abramovich et al., HYGD</a> &nbsp; <a href="https://doi.org/10.1109/TBME.2025.3576688" target="_blank" rel="noopener noreferrer">GONet</a> &nbsp; <a href="https://doi.org/10.1038/s44360-026-00096-z" target="_blank" rel="noopener noreferrer">Pollard et al., PhysioNet</a> &nbsp; <a href="https://github.com/Lefterismpak/hygd-glaucoma-detection/tree/47efde5d0dea4daf7c0564a2af6dcd4d7ea01bf2" target="_blank" rel="noopener noreferrer">Αρχικό φοιτητικό έργο</a></p>
+</footer></main>
+<script>;(function () {
+  'use strict';
+
+  const MAX_BYTES = 4 * 1024 * 1024;
+  const MAX_ROWS = 10000;
+  const CONTROL = /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u;
+  // Compare the accepted decimal spelling itself so rounding cannot admit
+  // a number below 1 or above 10. Scientific notation is not a HYGD field.
+  const DECIMAL = /^(?:0*[1-9](?:\.[0-9]*)?|0*10(?:\.0*)?)$/;
+  const SPLITS = new Set(['train', 'validation', 'test', 'excluded']);
+
+  function fail(code) {
+    throw new Error(code);
+  }
+
+  function records(text) {
+    if (typeof text !== 'string') fail('CSV_BAD');
+    if (text.length > MAX_BYTES || new TextEncoder().encode(text).length > MAX_BYTES) {
+      fail('CSV_LIMIT');
+    }
+    const rows = [];
+    let i = text.startsWith('\uFEFF') ? 1 : 0;
+    if (i === text.length) fail('CSV_EMPTY');
+
+    // Keep an actual empty final field. A single terminal newline ends a row.
+    while (i < text.length) {
+      if (rows.length > MAX_ROWS) fail('CSV_LIMIT');
+      const row = [];
+      for (;;) {
+        if (row.length === 5) fail(rows.length ? 'CSV_BAD' : 'CSV_HEADER');
+        if (text[i] === '"') {
+          const start = ++i;
+          for (;;) {
+            i = text.indexOf('"', i);
+            if (i < 0) fail('CSV_BAD');
+            if (text[i + 1] !== '"') break;
+            i += 2;
+          }
+          row.push(text.slice(start, i).replace(/""/g, '"'));
+          i++;
+        } else {
+          const start = i;
+          while (i < text.length && text[i] !== ',' && text[i] !== '\r' && text[i] !== '\n') {
+            if (text[i] === '"') fail('CSV_BAD');
+            i++;
+          }
+          row.push(text.slice(start, i));
+        }
+        if (i === text.length) break;
+        const delimiter = text[i++];
+        if (delimiter === ',') continue;
+        if (delimiter === '\r' && text[i++] === '\n') break;
+        if (delimiter === '\n') break;
+        fail('CSV_BAD');
+      }
+      rows.push(row);
+    }
+    return rows;
+  }
+
+  function token(value) {
+    return value !== '' && value === value.trim() && !CONTROL.test(value);
+  }
+
+  function parse(text, assignments) {
+    const rows = records(text);
+    const header = rows[0];
+    const trailing = header[header.length - 1] === '';
+    const fields = header.length - Number(trailing);
+    const expected = assignments ? ['Image Name', 'Split'] : ['Image Name', 'Patient', 'Label'];
+    // A two-column inventory is intentional. Empty diagnostic labels within
+    // a labelled inventory are still rejected.
+    const unlabelled = !assignments && fields === 2;
+    if (unlabelled) expected.pop();
+    if (!assignments && fields === 4) expected.push('Quality Score');
+    if (fields !== expected.length || expected.some((s, j) => s !== header[j])) {
+      fail('CSV_HEADER');
+    }
+    if (rows.length === 1) fail('CSV_EMPTY');
+
+    const seen = new Set();
+    const result = assignments ? new Map() : [];
+    for (let i = 1; i < rows.length; i++) {
+      const row = rows[i];
+      if (row.length !== header.length || (trailing && row[fields] !== '')) fail('CSV_BAD');
+      const name = row[0];
+      if (!token(name) || /[\\/:]/.test(name) || name.endsWith('.')) fail('CSV_NAME');
+      // Reject ambiguous filenames on case-insensitive or normalising volumes.
+      // Keep the original spelling for joins. Supplied IDs are never folded.
+      const key = name.normalize('NFC').toLowerCase().toUpperCase().normalize('NFC');
+      if (seen.has(key)) fail('CSV_DUPLICATE');
+      seen.add(key);
+
+      if (assignments) {
+        const split = row[1] === 'val' ? 'validation' : row[1];
+        if (!SPLITS.has(split)) fail('CSV_SPLIT');
+        result.set(name, split);
+      } else {
+        const id = row[1], label = unlabelled ? null : row[2];
+        if (!token(id)) fail('CSV_ID');
+        if (!unlabelled && label !== 'GON+' && label !== 'GON-') fail('CSV_LABEL');
+        let quality = null;
+        if (fields === 4) {
+          if (row[3].length>64 || !DECIMAL.test(row[3])) fail('CSV_QUALITY');
+          quality = Number(row[3]);
+          if (!Number.isFinite(quality) || quality < 1 || quality > 10) fail('CSV_QUALITY');
+        }
+        result.push({name, id, label, quality});
+      }
+    }
+    return result;
+  }
+
+  globalThis.HQCSV = {
+    records,
+    labels(text) { return parse(text, false); },
+    splits(text) { return parse(text, true); }
+  };
+})();
+
+;(function () {
+  'use strict';
+
+  // Exclusions do not participate in overlap counts. They still connect records.
+  const bits = new Map([[null, 0], ['excluded', 0], ['train', 1], ['validation', 2], ['test', 4]]);
+  const active = ['train', 'validation', 'test'];
+
+  function extensionFormat(name) {
+    const dot = name.lastIndexOf('.');
+    const extension = dot < 0 ? '' : name.slice(dot + 1).toLowerCase();
+    if (extension === 'jpg' || extension === 'jpeg') return 'JPEG';
+    if (extension === 'png') return 'PNG';
+    return 'OTHER';
+  }
+
+  function spanning(entity) {
+    // At least two active bits are set.
+    return (entity.mask & (entity.mask - 1)) !== 0;
+  }
+
+  function count(table, predicate) {
+    let n = 0;
+    for (const entity of table.values()) if (predicate(entity)) n++;
+    return n;
+  }
+
+  function splitSummary(rows, counts, ids, hashes, groups) {
+    const pairs = [];
+    const withinCopies = {train: 0, validation: 0, test: 0};
+    let testFilesSeenInTrain = 0;
+    for (const [i, a] of active.entries()) {
+      if (!counts[a]) continue;
+      const bitA = bits.get(a);
+      withinCopies[a] = counts[a] - count(hashes, e => e.mask & bitA);
+      for (const b of active.slice(i + 1)) {
+        if (!counts[b]) continue;
+        const both = bitA | bits.get(b);
+        const shared = e => (e.mask & both) === both;
+        let bSharedFiles = 0;
+        for (const row of rows) {
+          if (row.split === b && (hashes.get(row.hash).mask & bitA)) bSharedFiles++;
+        }
+        pairs.push({
+          a, b,
+          ids: count(ids, shared),
+          hashes: count(hashes, shared),
+          groups: count(groups, shared),
+          bSharedFiles
+        });
+        if (a === 'train' && b === 'test') testFilesSeenInTrain = bSharedFiles;
+      }
+    }
+    return {
+      counts, pairs,
+      crossIds: count(ids, spanning),
+      crossHashes: count(hashes, spanning),
+      crossGroups: count(groups, spanning),
+      testFilesSeenInTrain, withinCopies
+    };
+  }
+
+  function analyze(rows) {
+    if (!Array.isArray(rows) || !rows.length || !rows[0]) throw new Error('GRAPH_INPUT');
+    const hasSplit = rows[0].split !== null;
+    const counts = {train: 0, validation: 0, test: 0, excluded: 0};
+    const formats = {JPEG: 0, PNG: 0, OTHER: 0};
+    let extensionMismatches = 0;
+    const ids = new Map(), hashes = new Map(), groups = new Map();
+    const parent = new Int32Array(rows.length), rank = new Uint8Array(rows.length);
+
+    function find(i) {
+      while (parent[i] !== i) {
+        parent[i] = parent[parent[i]];
+        i = parent[i];
+      }
+      return i;
+    }
+
+    function join(i, j) {
+      let a = find(i), b = find(j);
+      if (a === b) return;
+      if (rank[a] < rank[b]) [a, b] = [b, a];
+      parent[b] = a;
+      if (rank[a] === rank[b]) rank[a]++;
+    }
+
+    function record(table, key, i) {
+      const row = rows[i];
+      let e = table.get(key);
+      if (!e) {
+        e = {first: i, minName: row.name, size: 0, mixedLabels: false, mixedIds: false, mask: 0};
+        table.set(key, e);
+      }
+      e.size++;
+      e.mask |= bits.get(row.split);
+      if (row.name < e.minName) e.minName = row.name;
+      if (row.label !== rows[e.first].label) e.mixedLabels = true;
+      if (row.id !== rows[e.first].id) e.mixedIds = true;
+      return e;
+    }
+
+    // CSV and file validation belong to the caller. Link every original row by
+    // both exact keys before grouping, including all copies and excluded rows.
+    for (let i = 0; i < rows.length; i++) {
+      const row = rows[i];
+      if (!row || typeof row.name !== 'string' || !bits.has(row.split) ||
+          (row.split !== null) !== hasSplit || !['JPEG', 'PNG', 'OTHER'].includes(row.format)) {
+        throw new Error('GRAPH_INPUT');
+      }
+      if (hasSplit) counts[row.split]++;
+      formats[row.format]++;
+      if (row.format !== extensionFormat(row.name)) extensionMismatches++;
+      parent[i] = i;
+      join(i, record(ids, row.id, i).first);
+      join(i, record(hashes, row.hash, i).first);
+    }
+
+    for (let i = 0; i < rows.length; i++) record(groups, find(i), i);
+
+    // Component names depend on the input filenames, never on union roots,
+    // input order or the host's locale. All names are unique at this point.
+    const ordered = Array.from(groups.values()).sort((a, b) =>
+      a.minName < b.minName ? -1 : a.minName > b.minName ? 1 : 0
+    );
+    ordered.forEach((g, i) => { g.code = 'G' + String(i + 1).padStart(6, '0'); });
+
+    const summary = {
+      files: rows.length, ids: ids.size, uniqueHashes: hashes.size,
+      duplicateSets: count(hashes, e => e.size > 1),
+      extraCopies: rows.length - hashes.size,
+      crossIdSets: count(hashes, e => e.mixedIds),
+      conflictHashes: count(hashes, e => e.mixedLabels),
+      conflictIds: count(ids, e => e.mixedLabels),
+      conflictGroups: count(groups, e => e.mixedLabels),
+      groups: groups.size, linkedGroups: count(groups, e => e.mixedIds),
+      formats, extensionMismatches,
+      split: hasSplit ? splitSummary(rows, counts, ids, hashes, groups) : null
+    };
+
+    const details = rows.map((row, i) => {
+      const group = groups.get(find(i)), hash = hashes.get(row.hash);
+      return {
+        name: row.name, group: group.code,
+        duplicate: hash.size > 1, crossId: hash.mixedIds,
+        conflict: group.mixedLabels,
+        crossSplit: hasSplit ? spanning(group) : null,
+        hashAcross: hasSplit ? spanning(hash) : null,
+        idAcross: hasSplit ? spanning(ids.get(row.id)) : null,
+        representative: row.name === hash.minName
+      };
+    });
+    return {summary, details};
+  }
+
+  globalThis.HQGraph = {analyze};
+})();
+
+;(function () {
+  'use strict';
+
+  function index(rows, field) {
+    const buckets = new Map();
+    for (const row of rows) {
+      const key = row[field];
+      if (!buckets.has(key)) buckets.set(key, []);
+      buckets.get(key).push(row);
+    }
+    return buckets;
+  }
+
+  // Multi-source BFS. Each equal-key bucket is a clique, so its first visit
+  // reaches every eligible member at the earliest possible distance.
+  function shortest(rows, ids, files, a, b, allowExcluded) {
+    const queue = rows.filter(row => row.split === a);
+    const previous = new Map();
+    for (const row of queue) previous.set(row, null);
+    const expanded = new Set();
+
+    for (let head = 0; head < queue.length; head++) {
+      const row = queue[head];
+      if (row.split === b) {
+        const steps = [];
+        for (let current = row; current; current = previous.get(current)) {
+          const parent = previous.get(current);
+          const via = !parent ? null : parent.id === current.id ? 'id' : 'file';
+          steps.push({name: current.name, split: current.split, via});
+        }
+        return steps.reverse();
+      }
+      // Ties use filename order for sources and bucket members, ID before file.
+      for (const bucket of [ids.get(row.id), files.get(row.hash)]) {
+        if (expanded.has(bucket)) continue;
+        expanded.add(bucket);
+        for (const next of bucket) {
+          if (!allowExcluded && next.split === 'excluded') continue;
+          if (previous.has(next)) continue;
+          previous.set(next, row);
+          queue.push(next);
+        }
+      }
+    }
+    return null;
+  }
+
+  // Input groups come from the full inventory. Only summary is shareable.
+  function explain(rows) {
+    if (!Array.isArray(rows)) throw new Error('PATH_INPUT');
+    if (rows.every(row => row?.split === null)) return null;
+    const active = ['train', 'validation', 'test'];
+    const observed = new Set();
+    for (const row of rows) {
+      if (!row || typeof row.name !== 'string' || typeof row.group !== 'string' ||
+          row.id == null || row.hash == null ||
+          (row.split !== 'excluded' && !active.includes(row.split))) {
+        throw new Error('PATH_INPUT');
+      }
+      observed.add(row.split);
+    }
+
+    const groups = index(rows, 'group');
+    const components = [];
+    for (const group of [...groups.keys()].sort()) {
+      const members = groups.get(group);
+      const splits = new Set(members.map(row => row.split));
+      splits.delete('excluded');
+      if (splits.size < 2) continue;
+      members.sort((x, y) => x.name < y.name ? -1 : x.name > y.name ? 1 : 0);
+      components.push({group, members, splits, ids: index(members, 'id'), files: index(members, 'hash')});
+    }
+
+    const pairs = [], paths = [], dependent = new Set();
+    const partitions = active.filter(split => observed.has(split));
+    for (const [i, a] of partitions.entries()) {
+      for (const b of partitions.slice(i + 1)) {
+        const pair = {a, b, groups: 0, activeOnly: 0, viaExcluded: 0};
+        for (const {group, members, splits, ids, files} of components) {
+          if (!splits.has(a) || !splits.has(b)) continue;
+          // A path through another active partition also counts. Use excluded
+          // rows only when no active component connects this specific pair.
+          const activeSteps = shortest(members, ids, files, a, b, false);
+          const steps = activeSteps || shortest(members, ids, files, a, b, true);
+          if (!steps) throw new Error('PATH_DISCONNECTED');
+          const viaExcluded = !activeSteps;
+          pair.groups++;
+          if (viaExcluded) {
+            pair.viaExcluded++;
+            dependent.add(group);
+          } else {
+            pair.activeOnly++;
+          }
+          paths.push({a, b, group, viaExcluded, steps});
+        }
+        pairs.push(pair);
+      }
+    }
+    return {summary: {pairs, viaExcludedGroups: dependent.size}, paths};
+  }
+
+  globalThis.HQPaths = Object.freeze({explain});
+})();
+
+;(function () {
+  'use strict';
+
+  // Alternative training-only exclusions on the same validated inventory.
+  // Group membership is structural and supplies no independent subject evidence.
+  function analyze(rows) {
+    if (!Array.isArray(rows)) throw new Error('SCOPE_INPUT');
+    const train = [];
+    const testIds = new Set(), testHashes = new Set(), testGroups = new Set();
+    const fixedHashes = new Set(), activeHashes = new Set();
+    for (const row of rows) {
+      if (!row) throw new Error('SCOPE_INPUT');
+      if (row.split === null || row.split === 'excluded') continue;
+      activeHashes.add(row.hash);
+      if (row.split === 'train') train.push(row);
+      else fixedHashes.add(row.hash);
+      if (row.split === 'test') {
+        testIds.add(row.id);
+        testHashes.add(row.hash);
+        testGroups.add(row.group);
+      }
+    }
+    if (!train.length || !testIds.size) return null;
+
+    // One hop between IDs through any original file, including excluded copies.
+    // Freeze the source side before collecting neighbours to avoid chaining.
+    const sourceHashes = new Set(), directIds = new Set(testIds);
+    for (const row of rows) if (testIds.has(row.id)) sourceHashes.add(row.hash);
+    for (const row of rows) if (sourceHashes.has(row.hash)) directIds.add(row.id);
+
+    const rules = [
+      ['file', row => testHashes.has(row.hash)],
+      ['direct', row => directIds.has(row.id)],
+      ['full', row => testGroups.has(row.group)]
+    ];
+    const details = [], seen = new Set(), flaggedGroups = {};
+    const extraHashes = new Set(), extraGroups = new Set();
+    const tiers = rules.map(([rule, flags]) => {
+      const ids = new Set(), groups = new Set(), sharedLeft = new Set();
+      const trainLeft = new Set(), activeLeft = new Set(fixedHashes);
+      let files = 0;
+      for (const row of train) {
+        if (!flags(row)) {
+          trainLeft.add(row.hash);
+          activeLeft.add(row.hash);
+          if (testGroups.has(row.group)) sharedLeft.add(row.group);
+          continue;
+        }
+        files++;
+        ids.add(row.id);
+        groups.add(row.group);
+        // Only the local review list is incremental. Each tier counts all flags.
+        if (seen.has(row.name)) continue;
+        seen.add(row.name);
+        details.push({name: row.name, rule});
+        if (rule === 'full') {
+          extraHashes.add(row.hash);
+          extraGroups.add(row.group);
+        }
+      }
+      flaggedGroups[rule] = groups.size;
+      return {
+        rule, files, ids: ids.size, distinctTrainLeft: trainLeft.size,
+        lostContents: activeHashes.size - activeLeft.size, groupsLeft: sharedLeft.size
+      };
+    });
+    details.sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    const summary = {
+      tiers, extraRows: tiers[2].files - tiers[1].files,
+      extraContents: extraHashes.size, extraGroups: extraGroups.size,
+      directFlaggedGroups: flaggedGroups.direct, fullFlaggedGroups: flaggedGroups.full
+    };
+    return {summary, details};
+  }
+
+  // Separate operator packets. The investigator can compare the same rules
+  // on validation boundaries without exposing the full graph to a direct reader.
+  function boundaries(rows) {
+    const active = ['train','validation','test'].filter(k => rows.some(r => r.split === k));
+    const direct = [], full = [], summary = [];
+    for (const [i,a] of active.entries()) for (const b of active.slice(i+1)) {
+      const first = [], all = [];
+      for (const [side,other] of [[a,b],[b,a]]) {
+        // Only these two partitions can supply endpoints. All original
+        // records, even those marked excluded, still participate in linking.
+        const view = rows.map(r => ({...r, split:r.split === side ? 'train' :
+          r.split === other ? 'test' : 'excluded'}));
+        for (const {name,rule} of analyze(view).details) {
+          const record = {name, split:side};
+          all.push(record);
+          if (rule !== 'full') first.push(record);
+        }
+      }
+      direct.push({a,b,records:first});
+      full.push({a,b,records:all});
+      summary.push({a,b,directRows:first.length,fullRows:all.length});
+    }
+    return {direct,full,summary};
+  }
+
+  // Compact private packet. Match active endpoints across each boundary
+  // if they have the same unit or occur in the same one-hop set. No dense
+  // pair list, individual digest, personal identifier, or reference truth.
+  function packet(rows, boundaries, arm) {
+    const units=new Map(), codes=new Map(), hashes=new Map();
+    const direct=arm==='direct';
+    for (const r of [...rows].sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)) {
+      if (!codes.has(r.id)) codes.set(r.id,'U'+String(codes.size+1).padStart(6,'0'));
+      const unit=direct?codes.get(r.id):r.group;
+      units.set(r.name,unit);
+      if (direct) {
+        if (!hashes.has(r.hash)) hashes.set(r.hash,new Set());
+        hashes.get(r.hash).add(unit);
+      }
+    }
+    const pairs = boundaries[arm].map(({a,b,records})=>({
+      a,b,records:records.map(r=>({...r,unit:units.get(r.name)}))
+    }));
+    const used = new Set(pairs.flatMap(p=>p.records.map(r=>r.unit)));
+    const sameFileSets = [...hashes.values()].map(set=>[...set].filter(u=>used.has(u))).filter(set=>set.length>1);
+    return {boundaries:pairs,
+      matchingRule:direct?'Same unit or both units inside ONE sameFileSets entry. Never concatenate sets.':
+        'Same unit. Each unit is an original connected component.',
+      ...(direct?{sameFileSets}:{})};
+  }
+
+  globalThis.HQScope = Object.freeze({analyze,boundaries,packet});
+})();
+
+;(function () {
+  'use strict';
+
+  const splits = Object.freeze(['train', 'validation', 'test', 'excluded']);
+
+  function token(value) {
+    return typeof value === 'string' && value !== '' && value === value.trim() &&
+      !/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(value);
+  }
+
+  function index(details) {
+    if (!Array.isArray(details) || !details.length || details.length > 10000) {
+      throw new Error('CHANGES_INPUT');
+    }
+    const byName = new Map(), seen = new Set();
+    for (const row of details) {
+      if (!row || typeof row !== 'object') throw new Error('CHANGES_INPUT');
+      const {name, group, split} = row;
+      if (!token(name) || /[\\/:]/.test(name) || name.endsWith('.') || !token(group)) {
+        throw new Error('CHANGES_INPUT');
+      }
+      if (!splits.includes(split)) throw new Error('SPLIT_REQUIRED');
+      // Mirror CSV ambiguity checks, but retain exact spelling for alignment.
+      const key = name.normalize('NFC').toLowerCase().toUpperCase().normalize('NFC');
+      if (seen.has(key)) throw new Error('CHANGES_INVENTORY');
+      seen.add(key);
+      byName.set(name, {group, split});
+    }
+    return byName;
+  }
+
+  // Both audits must use one held inventory. Matching group codes alone cannot
+  // establish that separately loaded files contain the same bytes.
+  function compare(beforeDetails, afterDetails) {
+    const before = index(beforeDetails), after = index(afterDetails);
+    if (before.size !== after.size || !globalThis.HQAudit?.sameSnapshot(beforeDetails,afterDetails)) {
+      throw new Error('CHANGES_INVENTORY');
+    }
+    const details = [];
+    const counts = splits.map(() => splits.map(() => 0));
+    let testAdded = 0, testRemoved = 0, validationAdded = 0, validationRemoved = 0;
+    let newlyExcluded = 0, restored = 0;
+    for (const name of [...before.keys()].sort()) {
+      const {group, split: from} = before.get(name);
+      const next = after.get(name);
+      if (!next || next.group !== group) throw new Error('CHANGES_INVENTORY');
+      const to = next.split;
+      if (from === to) continue;
+      details.push({name, from, to});
+      counts[splits.indexOf(from)][splits.indexOf(to)]++;
+      if (to === 'test') testAdded++;
+      if (from === 'test') testRemoved++;
+      if (to === 'validation') validationAdded++;
+      if (from === 'validation') validationRemoved++;
+      if (to === 'excluded') newlyExcluded++;
+      if (from === 'excluded') restored++;
+    }
+
+    const transitions = [];
+    for (const [i, from] of splits.entries()) {
+      for (const [j, to] of splits.entries()) {
+        const count = counts[i][j];
+        if (count) transitions.push({from, to, count});
+      }
+    }
+    const summary = {
+      testLocked: testAdded === 0 && testRemoved === 0,
+      validationLocked: validationAdded === 0 && validationRemoved === 0,
+      changed: details.length, testAdded, testRemoved, validationAdded, validationRemoved,
+      newlyExcluded, restored, transitions
+    };
+    return {summary, details};
+  }
+
+  // Local only. UTF-8 compact JSON of [name, split] pairs including exclusions,
+  // ordered by raw UTF-16 filename code units. No normalization or final LF.
+  async function fingerprint(details) {
+    const rows = index(details);
+    const vector = [...rows.keys()].sort().map(name => [name, rows.get(name).split]);
+    if (!globalThis.crypto?.subtle?.digest) throw new Error('CRYPTO_MISSING');
+    try {
+      const bytes = new TextEncoder().encode(JSON.stringify(vector));
+      const digest = await globalThis.crypto.subtle.digest('SHA-256', bytes);
+      return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+    } catch {
+      throw new Error('CRYPTO_FAILED');
+    }
+  }
+
+  // Save privately at the time of the original review. This compares
+  // content consistency across sessions, not authorship or chronology.
+  async function makeLock(audit) {
+    if(!audit?.report?.summary?.split) throw new Error('SPLIT_REQUIRED');
+    return {schema:'split-qc-baseline-v1',version:audit.report.version,
+      inventory:await audit.inventoryFingerprint(),assignments:await fingerprint(audit.details)};
+  }
+
+  async function verifyLock(original, text) {
+    if (typeof text!=='string' || text.length>4096) throw new Error('LOCK_INVALID');
+    let lock;
+    try {lock=JSON.parse(text);} catch {throw new Error('LOCK_INVALID');}
+    const expected=await makeLock(original);
+    if (!lock || lock.schema!==expected.schema || lock.version!==expected.version ||
+        Object.keys(lock).length!==4 || ![lock.inventory,lock.assignments].every(
+          value=>typeof value==='string' && /^[a-f0-9]{64}$/.test(value))) throw new Error('LOCK_INVALID');
+    if (lock.inventory!==expected.inventory) throw new Error('LOCK_INVENTORY');
+    if (lock.assignments!==expected.assignments) throw new Error('LOCK_ASSIGNMENTS');
+    return true;
+  }
+  globalThis.HQChanges = Object.freeze({compare, fingerprint,makeLock,verifyLock});
+})();
+
+;(function () {
+  'use strict';
+
+  // Inputs must be full audits from one held inventory. A filename and a
+  // group code alone cannot establish byte identity across separate runs.
+  function check(results) {
+    if (!Array.isArray(results) || results.length < 2 || results.length > 20) {
+      throw new Error('FOLD_COUNT');
+    }
+    const files = new Map(), groups = new Map(), perFold = [];
+    const fixed = ['group', 'duplicateClass', 'format', 'linked', 'duplicate',
+      'crossId', 'conflict', 'representative'];
+
+    for (const [i, result] of results.entries()) {
+      const index = i + 1;
+      const {report, details} = result || {};
+      if (!['CLEAR', 'REVIEW', 'BLOCK'].includes(report?.status) ||
+          !Array.isArray(details) || !details.length || !report.summary?.split?.counts ||
+          typeof report.labelsProvided !== 'boolean' || !Array.isArray(report.reasons) ||
+          report.version !== globalThis.HQAudit?.VERSION ||
+          !globalThis.HQAudit?.sameSnapshot(results[0].details, details, report)) {
+        throw new Error('FOLD_AUDIT');
+      }
+      if (report.dataset !== results[0].report.dataset ||
+          (i && details.length !== files.size) ||
+          (report.summary?.files !== undefined && report.summary.files !== details.length)) {
+        throw new Error('FOLD_INVENTORY');
+      }
+
+      const seen = new Set(), roles = new Map();
+      const counts = {train: 0, validation: 0, test: 0, excluded: 0};
+      for (const row of details) {
+        if (!row || typeof row.name !== 'string' || !row.name ||
+            typeof row.group !== 'string' || !row.group || seen.has(row.name)) {
+          throw new Error('FOLD_INVENTORY');
+        }
+        seen.add(row.name);
+        if (!i) files.set(row.name, {original: row, tests: [], excluded: []});
+        const file = files.get(row.name);
+        if (!file || fixed.some(key => file.original[key] !== row[key])) {
+          throw new Error('FOLD_INVENTORY');
+        }
+        if (typeof row.split !== 'string' || !Object.hasOwn(counts, row.split)) {
+          throw new Error('FOLD_PARTITIONS');
+        }
+        counts[row.split]++;
+        if (row.split === 'excluded') {
+          file.excluded.push(index);
+          continue;
+        }
+        if (row.split === 'test') file.tests.push(index);
+        if (!roles.has(row.group)) roles.set(row.group, new Set());
+        roles.get(row.group).add(row.split);
+      }
+
+      if (!counts.train || !counts.test) throw new Error('FOLD_PARTITIONS');
+      const reported = report.summary?.split?.counts;
+      if (reported && Object.keys(counts).some(key => counts[key] !== reported[key])) {
+        throw new Error('FOLD_AUDIT');
+      }
+      let status = report.status, testGroups = 0;
+      for (const [group, partitions] of roles) {
+        if (!groups.has(group)) groups.set(group, {tests: [], crossings: []});
+        const active = groups.get(group);
+        if (partitions.size > 1) {
+          status = 'BLOCK';
+          active.crossings.push(index);
+        }
+        if (partitions.has('test')) {
+          testGroups++;
+          active.tests.push(index);
+        }
+      }
+      perFold.push({index, status, testFiles: counts.test, testGroups});
+    }
+
+    // Count each file/group active in ANY fold, including validation. A file
+    // excluded in all folds is outside coverage, even in an active group.
+    const details = [], reasons = [];
+    let neverTestedGroups = 0, repeatedGroups = 0, neverTestedFiles = 0;
+    let repeatedFiles = 0, unstableExclusions = 0;
+    for (const group of [...groups.keys()].sort()) {
+      const {tests, crossings} = groups.get(group);
+      if (!tests.length) neverTestedGroups++;
+      if (tests.length > 1) repeatedGroups++;
+      if (tests.length !== 1 || crossings.length) details.push({group, tests, crossings});
+    }
+    for (const name of [...files.keys()].sort()) {
+      const {original, tests, excluded} = files.get(name);
+      if (excluded.length === results.length) continue;
+      if (excluded.length) unstableExclusions++;
+      if (!tests.length) neverTestedFiles++;
+      if (tests.length > 1) repeatedFiles++;
+      if (tests.length !== 1 || excluded.length) {
+        details.push({name, group: original.group, tests, excluded});
+      }
+    }
+
+    if (perFold.some(f => f.status === 'BLOCK')) reasons.push('FOLD_BLOCK');
+    if (unstableExclusions) reasons.push('UNSTABLE_EXCLUSIONS');
+    if (neverTestedGroups) reasons.push('NEVER_TESTED_GROUPS');
+    if (repeatedGroups) reasons.push('REPEATED_GROUPS');
+    if (neverTestedFiles) reasons.push('NEVER_TESTED_FILES');
+    if (repeatedFiles) reasons.push('REPEATED_FILES');
+    const blocked = reasons.length > 0;
+    if (perFold.some(f => f.status === 'REVIEW')) reasons.push('FOLD_REVIEW');
+    const status = blocked ? 'BLOCK' : reasons.length ? 'REVIEW' : 'CLEAR';
+    const {version,dataset,labelsProvided,attribution} = results[0].report;
+    const summary = {version,dataset,labelsProvided,...(attribution ? {attribution} : {}),
+      status, folds: results.length, activeGroups: groups.size,
+      neverTestedGroups, repeatedGroups, neverTestedFiles, repeatedFiles,
+      unstableExclusions, reasons, perFold};
+    return {summary, details};
+  }
+
+  globalThis.HQFolds = Object.freeze({check});
+})();
+
+;(function () {
+  'use strict';
+
+  function code(table, key) {
+    if (!table.has(key)) table.set(key, table.size + 1);
+    return table.get(key);
+  }
+
+  function boundary(a, b, left, right, filesById, idsByFile) {
+    // Each counter vector holds confirmed, unresolved and negative pairs.
+    const all = [0, 0, 0], file = [0, 0, 0], direct = [0, 0, 0], full = [0, 0, 0];
+    const stamp = new Uint32Array(filesById.length);
+    let source = 0;
+    for (const x of left) {
+      // Rows of one ID are contiguous. Mark neighbours of that ID once,
+      // including itself. Never expand from a marked neighbour.
+      if (x.id !== source) {
+        source = x.id;
+        for (const hash of filesById[source]) {
+          for (const id of idsByFile[hash]) stamp[id] = source;
+        }
+      }
+      for (let j = 0; j < right.length; j++) {
+        const y = right[j];
+        const match = (x.subject !== 0 && x.subject === y.subject) ||
+          (x.capture !== 0 && x.capture === y.capture);
+        const evidence = match ? 0 : x.incomplete || y.incomplete ? 1 : 2;
+        all[evidence]++;
+        if (x.hash === y.hash) file[evidence]++;
+        if (stamp[y.id] === source) direct[evidence]++;
+        if (x.group === y.group) full[evidence]++;
+      }
+    }
+
+    const [confirmedPairs, unresolvedPairs] = all;
+    function tier(rule, [matchedPairs, uncertainPairs, unsupportedPairs]) {
+      const flaggedPairs = matchedPairs + uncertainPairs + unsupportedPairs;
+      const missedPairs = confirmedPairs - matchedPairs;
+      return {rule, flaggedPairs, matchedPairs, missedPairs, unsupportedPairs, uncertainPairs};
+    }
+    return {
+      a, b, possiblePairs: left.length * right.length, confirmedPairs, unresolvedPairs,
+      tiers: [tier('file', file), tier('direct', direct), tier('full', full)]
+    };
+  }
+
+  function compare(rows, active, conflicts) {
+    const ids = new Map(), hashes = new Map(), groups = new Map();
+    const subjects = new Map(), captures = new Map(), byName = new Map();
+    const filesById = [], idsByFile = [];
+    // Keep distinct original ID/file incidences, including exclusions.
+    // Memory scales with inventory size even when every ID shares a file.
+    for (const r of rows) {
+      if (!r || typeof r.id !== 'string' || typeof r.hash !== 'string' || !r.id || !r.hash) {
+        throw new Error('PAIR_INPUT');
+      }
+      const id = code(ids, r.id), hash = code(hashes, r.hash);
+      if (!filesById[id]) filesById[id] = new Set();
+      if (!idsByFile[hash]) idsByFile[hash] = [];
+      if (!filesById[id].has(hash)) {
+        filesById[id].add(hash);
+        idsByFile[hash].push(id);
+      }
+      if (r.split !== 'excluded') byName.set(r.name, {id, hash, group: r.group, split: r.split});
+    }
+
+    const parts = new Map([['train', []], ['validation', []], ['test', []]]);
+    for (const r of active) {
+      const row = byName.get(r.name);
+      if (!row || row.group !== r.group || row.split !== r.split || !parts.has(r.split)) {
+        throw new Error('PAIR_INPUT');
+      }
+      byName.delete(r.name);
+      // Zero is reserved for absent or unusable evidence. A valid match
+      // on either field still counts if the other field is incomplete.
+      const subject = r.subject ? code(subjects, r.subject) : 0;
+      const capture = r.capture && !conflicts.has(r.capture) ? code(captures, r.capture) : 0;
+      parts.get(r.split).push({
+        id: row.id, hash: row.hash, group: code(groups, row.group),
+        subject, capture, incomplete: !subject || !capture
+      });
+    }
+    if (byName.size) throw new Error('PAIR_INPUT');
+    const observed = [...parts.keys()].filter(k => parts.get(k).length);
+    for (const key of observed) parts.get(key).sort((x, y) => x.id - y.id);
+
+    // Enumerate each cross-partition file pair once. Only counts leave the loop.
+    const result = [];
+    for (const [i, a] of observed.entries()) {
+      for (const b of observed.slice(i + 1)) {
+        result.push(boundary(a, b, parts.get(a), parts.get(b), filesById, idsByFile));
+      }
+    }
+    return result;
+  }
+
+  globalThis.HQPairCheck = Object.freeze({compare});
+})();
+
+;(function () {
+  'use strict';
+
+  const PARTITIONS = ['train', 'validation', 'test'];
+  const CODE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
+  function fail(code) { throw new Error(code); }
+
+  // Exact full-inventory join. Empty fields mean unknown, never a shared key.
+  // Pseudonyms remain opaque and case-sensitive, including leading zeroes.
+  function readReference(rows, text) {
+    if (!Array.isArray(rows) || !rows.length) fail('REFERENCE_INPUT');
+    const [header, ...records] = HQCSV.records(text);
+    if (header.length !== 3 || header[0] !== 'Image Name' ||
+        header[1] !== 'Subject' || header[2] !== 'Capture') fail('REFERENCE_HEADER');
+    if (records.length !== rows.length) fail('REFERENCE_COVERAGE');
+
+    const byName = new Map(), owners = new Map(), conflicts = new Set();
+    for (const fields of records) {
+      if (fields.length !== 3) fail('REFERENCE_BAD');
+      const [name, subject, capture] = fields;
+      if ((subject && !CODE.test(subject)) || (capture && !CODE.test(capture))) {
+        fail('REFERENCE_CODE');
+      }
+      if (byName.has(name)) fail('REFERENCE_DUPLICATE');
+      byName.set(name, {subject, capture});
+      // A capture with multiple known subjects invalidates the reference even
+      // when the inconsistency is discovered on an excluded record.
+      if (subject && capture) {
+        if (owners.has(capture) && owners.get(capture) !== subject) conflicts.add(capture);
+        owners.set(capture, subject);
+      }
+    }
+
+    const active = [], partitions = new Set();
+    let missingSubjects = 0, missingCaptures = 0, excludedMissingSubjects = 0, excludedMissingCaptures = 0;
+    for (const row of rows) {
+      if (!row || typeof row.group !== 'string' || !row.group) fail('REFERENCE_INPUT');
+      const ref = byName.get(row.name);
+      if (!ref) fail('REFERENCE_COVERAGE');
+      byName.delete(row.name);
+      if (row.split === 'excluded') {
+        if (!ref.subject) excludedMissingSubjects++;
+        if (!ref.capture) excludedMissingCaptures++;
+        continue;
+      }
+      if (!PARTITIONS.includes(row.split)) fail('SPLIT_REQUIRED');
+      partitions.add(row.split);
+      if (!ref.subject) missingSubjects++;
+      if (!ref.capture) missingCaptures++;
+      active.push({name: row.name, group: row.group, split: row.split, ...ref});
+    }
+    if (!partitions.has('train') || !partitions.has('test')) fail('SPLIT_PARTITIONS');
+    return {active, partitions, conflicts, missingSubjects, missingCaptures,
+      excludedMissingSubjects, excludedMissingCaptures};
+  }
+
+  function spans(mask) { return (mask & (mask - 1)) !== 0; }
+
+  // Index a code by the active partitions it occupies in each original group.
+  function record(index, code, group, bit) {
+    if (!code) return;
+    if (!index.has(code)) index.set(code, {mask: 0, groups: new Map()});
+    const item = index.get(code);
+    item.mask |= bit;
+    item.groups.set(group, (item.groups.get(group) || 0) | bit);
+  }
+
+  // Counts describe distinct observed keys. A conflicted capture may be
+  // shared descriptively but cannot establish a confirmed or missed link.
+  function mark(index, groups, conflicts) {
+    let shared = 0;
+    for (const [code, item] of index) {
+      if (!spans(item.mask)) continue;
+      shared++;
+      if (conflicts?.has(code)) continue;
+      for (const [group, mask] of item.groups) {
+        const state = groups.get(group);
+        if (spans(mask)) state.confirmed = true;
+        // A key spanning multiple partitions AND groups gives each such
+        // group a cross-partition counterpart in a different group. Count
+        // both ends, even if a group also has an internal witness.
+        if (item.groups.size > 1) state.missed = true;
+      }
+    }
+    return shared;
+  }
+
+  function inspect(active, conflicts, withDetails) {
+    const groups = new Map(), subjects = new Map(), captures = new Map();
+    for (const {group, split, subject, capture} of active) {
+      const bit = 1 << PARTITIONS.indexOf(split);
+      if (!groups.has(group)) groups.set(group, {
+        mask: 0, confirmed: false, missed: false, conflict: false,
+        missingSubjects: 0, missingCaptures: 0
+      });
+      const state = groups.get(group);
+      state.mask |= bit;
+      if (!subject) state.missingSubjects++;
+      if (!capture) state.missingCaptures++;
+      if (conflicts.has(capture)) state.conflict = true;
+      record(subjects, subject, group, bit);
+      record(captures, capture, group, bit);
+    }
+
+    const counts = {
+      sharedSubjects: mark(subjects, groups),
+      sharedCaptures: mark(captures, groups, conflicts),
+      confirmedGroups: 0, unconfirmedGroups: 0, indeterminateGroups: 0, missedGroups: 0
+    };
+    const details = [];
+    for (const [group, state] of groups) {
+      const {mask, confirmed, missed, conflict, missingSubjects, missingCaptures} = state;
+      if (missed) counts.missedGroups++;
+      let classification = null;
+      if (spans(mask)) {
+        if (confirmed) {
+          counts.confirmedGroups++;
+          classification = 'CONFIRMED';
+        } else if (conflict || missingSubjects || missingCaptures) {
+          counts.indeterminateGroups++;
+          classification = 'INDETERMINATE';
+        } else {
+          counts.unconfirmedGroups++;
+          classification = 'UNCONFIRMED';
+        }
+      }
+      if (withDetails) details.push({group, classification, missed, missingSubjects, missingCaptures, conflict});
+    }
+    return {counts, details};
+  }
+
+  // Records touched by each TRAINING-ONLY rule. A row is supported if an
+  // active test row shares a subject or an unconflicted capture. Incomplete
+  // evidence never counts as a negative. This is coverage of rows, not
+  // matching-pair sensitivity or a recommendation to exclude a record.
+  function effects(active, conflicts, flags) {
+    const floor = new Map(flags.map(r=>[r.name,r.rule]));
+    const test = active.filter(r=>r.split === 'test');
+    const subjects = new Set(test.map(r=>r.subject).filter(Boolean));
+    const captures = new Set(test.map(r=>r.capture).filter(x=>x && !conflicts.has(x)));
+    const incomplete = r => !r.subject || !r.capture || conflicts.has(r.capture);
+    const testIncomplete = test.some(incomplete);
+    const training = active.filter(r=>r.split === 'train');
+    const rules = ['file','direct','full'];
+    const assess = r => subjects.has(r.subject) || captures.has(r.capture) ? 'supported' :
+      testIncomplete || incomplete(r) ? 'unresolved' : 'withoutMatch';
+    const coverage = rows=> {
+      const out = {supported:0,withoutMatch:0,unresolved:0};
+      for (const row of rows) out[assess(row)]++;
+      return out;
+    };
+    const total = coverage(training);
+    const captureComplete = active.every(r=>r.capture && !conflicts.has(r.capture));
+    const base = new Set(active.map(r=>r.capture));
+    const tiers = rules.map((rule,i)=>{
+      const flagged = training.filter(r=>floor.has(r.name) && rules.indexOf(floor.get(r.name)) <= i);
+      const measured = coverage(flagged);
+      const remove = new Set(flagged.map(r=>r.name));
+      const remaining = new Set(active.filter(r=>!remove.has(r.name)).map(r=>r.capture));
+      return {rule,...measured,observedMisses:total.supported-measured.supported,
+        capturesLost:captureComplete ? base.size-remaining.size : null};
+    });
+    const extra = coverage(training.filter(r=>floor.get(r.name) === 'full'));
+    return {total,tiers,extra};
+  }
+
+  function check(rows, referenceText, scopeDetails) {
+    const {active, partitions, conflicts, missingSubjects, missingCaptures,
+      excludedMissingSubjects, excludedMissingCaptures} = readReference(rows, referenceText);
+    const {counts, details} = inspect(active, conflicts, true);
+    // Each distinct group/key counts once overall, regardless of pair count.
+    const pairs = [];
+    for (const [i, a] of PARTITIONS.entries()) {
+      if (!partitions.has(a)) continue;
+      for (const b of PARTITIONS.slice(i + 1)) {
+        if (!partitions.has(b)) continue;
+        const subset = active.filter(r => r.split === a || r.split === b);
+        const pair = inspect(subset, conflicts, false).counts;
+        const missingSubjects = subset.filter(r => !r.subject).length;
+        const missingCaptures = subset.filter(r => !r.capture).length;
+        const conflicted = subset.some(r => conflicts.has(r.capture));
+        const status = conflicted ? 'INDETERMINATE' :
+          pair.confirmedGroups || pair.missedGroups ? 'OVERLAP' :
+          missingSubjects || missingCaptures ? 'INDETERMINATE' : 'NO_OVERLAP_FOUND';
+        pairs.push({a,b,status,missingSubjects,missingCaptures,conflicted,...pair});
+      }
+    }
+    const status = conflicts.size ? 'INDETERMINATE' :
+      counts.confirmedGroups || counts.missedGroups ? 'OVERLAP' :
+      missingSubjects || missingCaptures ? 'INDETERMINATE' : 'NO_OVERLAP_FOUND';
+    const summary = {
+      status, rows: rows.length, activeRows: active.length, missingSubjects, missingCaptures,
+      ...counts, conflictingCaptures: conflicts.size,
+      observedOverlapOutsideGroups: counts.missedGroups > 0, pairs
+    };
+    if (scopeDetails) {
+      summary.excludedMissingSubjects = excludedMissingSubjects;
+      summary.excludedMissingCaptures = excludedMissingCaptures;
+      summary.trainingReview = effects(active,conflicts,scopeDetails);
+      summary.pairReview = HQPairCheck.compare(rows,active,conflicts);
+    }
+    details.sort((a, b) => a.group < b.group ? -1 : a.group > b.group ? 1 : 0);
+    return {summary, details};
+  }
+
+  globalThis.HQProvenance = Object.freeze({check});
+})();
+
+;(function () {
+  'use strict';
+
+  // Each Case represents one independently adjudicated split, shared by all
+  // methods. The caller must ensure independence and use nonidentifying codes.
+  const METHODS = ['usual', 'direct', 'full'];
+  const CODE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
+  const SECONDS = /^[0-9]+(?:\.[0-9]+)?$/;
+
+  function read(text, header) {
+    const [fields, ...rows] = globalThis.HQCSV.records(text);
+    if (fields.length !== header.length || fields.some((s, i) => s !== header[i])) {
+      throw new Error('CSV_HEADER');
+    }
+    if (!rows.length) throw new Error('CSV_EMPTY');
+
+    const seen = new Set();
+    for (const row of rows) {
+      if (row.length !== header.length) throw new Error('CSV_BAD');
+      if (!CODE.test(row[0])) throw new Error('PAIRED_CASE');
+      if (seen.has(row[0])) throw new Error('CSV_DUPLICATE');
+      seen.add(row[0]);
+    }
+    return rows;
+  }
+
+  function median(values) {
+    if (!values.length) return null;
+    values.sort((a, b) => a - b);
+    const mid = Math.floor(values.length / 2);
+    if (values.length % 2) return values[mid];
+    const a = values[mid - 1], b = values[mid];
+    return Number.isFinite(a + b) ? (a + b) / 2 : a / 2 + b / 2;
+  }
+
+  // Timing describes all recorded observations per method, including pending
+  // decisions and unknown references. Missing cells are never imputed as zero.
+  function addTimes(methods, cases, text) {
+    const rows = read(text, ['Case', 'Usual', 'Direct', 'Full']);
+    const expected = new Set(cases.map(row => row[0]));
+    if (rows.length !== expected.size) throw new Error('PAIRED_ALIGNMENT');
+    const samples = METHODS.map(() => []);
+    const lag = [[],[]];
+    for (const row of rows) {
+      if (!expected.has(row[0])) throw new Error('PAIRED_ALIGNMENT');
+      for (let j = 0; j < METHODS.length; j++) {
+        const cell = row[j + 1];
+        if (cell === '') continue;
+        if (!SECONDS.test(cell)) throw new Error('PAIRED_TIME');
+        const n = Number(cell);
+        if (!Number.isFinite(n) || (n === 0 && /[1-9]/.test(cell))) {
+          throw new Error('PAIRED_TIME');
+        }
+        samples[j].push(n);
+      }
+      if (row[3] !== '') for (const j of [0,1]) {
+        if (row[j+1] !== '') lag[j].push(Number(row[3])-Number(row[j+1]));
+      }
+    }
+    METHODS.forEach((name, j) => {
+      methods[name].timed = samples[j].length;
+      methods[name].medianSeconds = median(samples[j]);
+    });
+    return lag;
+  }
+
+  // Correct = 1. Wrong or pending = 0. For an unknown reference, evaluate
+  // BOTH decisions against the SAME possible truth. Each case can independently
+  // attain its minimum or maximum. These are sharp bounds on the all-case
+  // difference for this comparison, not sampling confidence intervals.
+  function compare(rows, known, column) {
+    let gains = 0, losses = 0, worst = 0, best = 0;
+    for (const row of rows) {
+      const ref = row[1], full = row[4], other = row[column];
+      if (ref === 'unknown') {
+        const accept = Number(full === 'accept') - Number(other === 'accept');
+        const reject = Number(full === 'reject') - Number(other === 'reject');
+        worst += Math.min(accept, reject);
+        best += Math.max(accept, reject);
+      } else {
+        if (full === ref && other !== ref) gains++;
+        if (full !== ref && other === ref) losses++;
+      }
+    }
+    const net = gains - losses;
+    return {
+      gains, losses, delta: known ? net / known : null,
+      lower: (net + worst) / rows.length, upper: (net + best) / rows.length
+    };
+  }
+
+  function evaluate(csvText, timeText) {
+    const rows = read(csvText, ['Case', 'Reference', 'Usual', 'Direct', 'Full']);
+    const methods = {};
+    for (const name of METHODS) {
+      methods[name] = {
+        correct: 0, falseAccept: 0, falseReject: 0, pending: 0,
+        medianSeconds: null, timed: 0
+      };
+    }
+
+    let known = 0;
+    for (const row of rows) {
+      const ref = row[1];
+      if (ref !== 'accept' && ref !== 'reject' && ref !== 'unknown') {
+        throw new Error('PAIRED_REFERENCE');
+      }
+      if (ref !== 'unknown') known++;
+      METHODS.forEach((name, j) => {
+        const decision = row[j + 2], method = methods[name];
+        if (decision !== 'accept' && decision !== 'reject' && decision !== 'pending') {
+          throw new Error('PAIRED_DECISION');
+        }
+        // Pending is observable on every case. Correct and error counts
+        // require a known reference, and pending is neither type of error.
+        if (decision === 'pending') method.pending++;
+        else if (ref === 'unknown') return;
+        else if (decision === ref) method.correct++;
+        else if (decision === 'accept') method.falseAccept++;
+        else method.falseReject++;
+      });
+    }
+    const lag = timeText == null ? [[],[]] : addTimes(methods,rows,timeText);
+    const accepted = rows.filter(r=>r[1]==='accept').length;
+    const differences = (column,samples)=>({
+      ...compare(rows,known,column), timedPairs:samples.length, medianSecondsDifference:median(samples)
+    });
+    return {
+      cases: rows.length, known, unknown: rows.length - known, accepted, rejected:known-accepted, methods,
+      fullVsDirect: differences(3,lag[1]),
+      fullVsUsual: differences(2,lag[0])
+    };
+  }
+
+  globalThis.HQPaired = Object.freeze({evaluate});
+})();
+
+;(function () {
+  'use strict';
+  const arms = ['usual','direct','full'];
+  const reasons = ['no_issue','shared_id','same_file','linked_group','unresolved_source','label_conflict','other'];
+  const validTime = value => typeof value==='string' && Number.isFinite(Date.parse(value)) &&
+    new Date(value).toISOString()===value;
+  const count = v => v === null || (Number.isSafeInteger(v) && v>=0 && v<=10000);
+  const caseKey = value => typeof value === 'string' && /^C[0-9]{4,8}$/.test(value);
+  function check(ok) { if (!ok) throw new Error('LOG_INVALID'); }
+
+  // Coordinator-only import. Never infer the assigned reference from a
+  // structural warning, a missing reviewer, or the majority of decisions.
+  function evaluate(texts, referenceText) {
+    check(Array.isArray(texts) && texts.length>0 && texts.length<=3000);
+    const [header,...refs] = HQCSV.records(referenceText);
+    check(header.length===2 && header[0]==='Case' && header[1]==='Reference');
+    const groups = new Map();
+    for (const row of refs) {
+      check(row.length===2 && caseKey(row[0]) && !groups.has(row[0]) &&
+        ['accept','reject','unknown'].includes(row[1]));
+      groups.set(row[0],{reference:row[1],operators:new Set(),records:new Map()});
+    }
+    if (texts.length!==3*groups.size) throw new Error('LOG_INCOMPLETE');
+    for (const text of texts) {
+      check(typeof text==='string' && text.length<=4096);
+      let r;
+      try { r=JSON.parse(text); } catch {throw new Error('LOG_INVALID');}
+      check(r && typeof r==='object' && !Array.isArray(r) &&
+        r.schema==='split-qc-review-v1' && r.version===HQAudit.VERSION &&
+        caseKey(r.caseCode) && groups.has(r.caseCode) &&
+        typeof r.reviewerCode==='string' && /^R[0-9]{4,8}$/.test(r.reviewerCode) &&
+        arms.includes(r.arm) && reasons.includes(r.reason) && ['accept','reject','pending'].includes(r.decision) &&
+        typeof r.elapsedSeconds==='number' && Number.isFinite(r.elapsedSeconds) && r.elapsedSeconds>=0 &&
+        r.elapsedSeconds<1e10 && Number(r.elapsedSeconds.toFixed(3))===r.elapsedSeconds &&
+        validTime(r.startedAt) && validTime(r.decidedAt) && r.startedAt<=r.decidedAt &&
+        count(r.reviewedImages) && count(r.unnecessaryImages) &&
+        (r.unnecessaryImages===null || (r.reviewedImages!==null && r.unnecessaryImages<=r.reviewedImages)));
+      // Timestamp drift can reflect clock changes, interruption or bad input.
+      // Refuse to summarise incoherent timings until the coordinator checks them.
+      const clockSeconds=(Date.parse(r.decidedAt)-Date.parse(r.startedAt))/1000;
+      if(Math.abs(clockSeconds-r.elapsedSeconds)>Math.max(1,clockSeconds*0.01))throw new Error('LOG_TIME');
+      const group = groups.get(r.caseCode);
+      if (group.records.has(r.arm) || group.operators.has(r.reviewerCode)) throw new Error('LOG_REPEAT');
+      group.operators.add(r.reviewerCode);
+      group.records.set(r.arm,r);
+    }
+    const decisions = ['Case,Reference,Usual,Direct,Full'], times = ['Case,Usual,Direct,Full'];
+    const burden = Object.fromEntries(arms.map(arm=>[arm,{
+      reviewedCases:0,reviewedImages:0,unnecessaryCases:0,unnecessaryImages:0
+    }]));
+    for (const [key,group] of groups) {
+      if (group.records.size!==3) throw new Error('LOG_INCOMPLETE');
+      const records = arms.map(a=>group.records.get(a));
+      decisions.push([key,group.reference,...records.map(r=>r.decision)].join(','));
+      times.push([key,...records.map(r=>r.elapsedSeconds)].join(','));
+      for (const r of records) {
+        const b=burden[r.arm];
+        if (r.reviewedImages!==null) {b.reviewedCases++;b.reviewedImages+=r.reviewedImages;}
+        if (r.unnecessaryImages!==null) {b.unnecessaryCases++;b.unnecessaryImages+=r.unnecessaryImages;}
+      }
+    }
+    // No names, codes, timestamps, case-level decisions or derived CSVs in this return value.
+    return {...HQPaired.evaluate(decisions.join('\n'),times.join('\n')),burden};
+  }
+  globalThis.HQRecords=Object.freeze({evaluate});
+})();
+
+;(function () {
+  'use strict';
+  const VERSION = '2.0.0';
+  // Non-serializable audit identities. Comparisons consume rows from one
+  // run/compare family only. A matching filename list cannot bind image bytes.
+  const snapshotOf = new WeakMap();
+  function sameSnapshot(first, second, report) {
+    if (!Array.isArray(first) || !Array.isArray(second)) return false;
+    const a = snapshotOf.get(first[0]), b = snapshotOf.get(second[0]);
+    return Boolean(a && b && a.family === b.family &&
+      first.length === a.size && second.length === b.size &&
+      (!report || (b.report === report && snapshotOf.get(report) === b)) &&
+      first.every(row => snapshotOf.get(row) === a) &&
+      second.every(row => snapshotOf.get(row) === b));
+  }
+
+  // Verified separately against PhysioNet v1.1.0 SHA256SUMS.txt.
+  // This is a digest of sorted "<file sha256>  <basename>\n" lines, not a row-level manifest.
+  const HYGD_IMAGES = '28eca4f6b2b5d43dabbc674822985e228bcc807bce42b0acda8f9dd486973fd0';
+  const HYGD_LABELS = 'c2f4e6e756f6f5f9d9d900f613cf329116da9897877e480cc9782bc042d4c0f5';
+  const MiB = 1024 * 1024;
+  const png = [137,80,78,71,13,10,26,10];
+  const citation = Object.freeze({
+    database: 'Contains information from Hillel Yaffe Glaucoma Dataset v1.1.0, available under ODC Attribution License v1.0.',
+    datasetURL: 'https://physionet.org/content/hillel-yaffe-glaucoma-dataset/1.1.0/',
+    licenseURL: 'https://physionet.org/content/hillel-yaffe-glaucoma-dataset/view-license/1.1.0/',
+    references: ['10.13026/m92s-0z95','10.1109/TBME.2025.3576688','10.1038/s44360-026-00096-z']
+  });
+
+  function fail(code) { throw new Error(code); }
+  async function digest(bytes) {
+    if (!globalThis.crypto?.subtle?.digest) fail('CRYPTO_MISSING');
+    const data = await globalThis.crypto.subtle.digest('SHA-256', bytes);
+    return Array.from(new Uint8Array(data), b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  // Signature screening only. No claims about decoding, fundus content or grading.
+  function format(b) {
+    if (png.every((value,i) => value === b[i])) return 'PNG';
+    if (b[0] === 255 && b[1] === 216 && b[2] === 255) return 'JPEG';
+    return 'OTHER';
+  }
+
+  function assignments(rows,splitText) {
+    if (splitText === null) return null;
+    const splits = HQCSV.splits(splitText);
+    if (splits.size !== rows.length || rows.some(r => !splits.has(r.name))) fail('SPLIT_COVERAGE');
+    const active = new Set(splits.values());
+    active.delete('excluded');
+    if (!active.has('train') || !active.has('test')) fail('SPLIT_PARTITIONS');
+    return splits;
+  }
+
+  function matchFiles(rows,files) {
+    if (!Array.isArray(files) || files.length !== rows.length) fail('FILE_COUNT');
+    const disk = new Map();
+    let total = 0;
+    for (const f of files) {
+      if (!f || typeof f.name !== 'string' || typeof f.read !== 'function') fail('FILE_SELECTION');
+      if (disk.has(f.name)) fail('FILE_DUPLICATE');
+      if (!Number.isSafeInteger(f.size) || f.size < 1 || f.size > 64*MiB) fail('FILE_SIZE');
+      total += f.size;
+      if (total > 8192*MiB) fail('FILE_SIZE');
+      disk.set(f.name,f);
+    }
+    if (rows.some(r => !disk.has(r.name))) fail('FILE_SELECTION');
+    return disk;
+  }
+
+  async function identity(rows, labelsText) {
+    if (rows.length !== 747) return 'OTHER';
+    const encoder = new TextEncoder();
+    const labelDigest = await digest(encoder.encode(labelsText));
+    const ordered = [...rows].sort((a,b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    const tree = ordered.map(r => r.hash + '  ' + r.name + '\n').join('');
+    return labelDigest === HYGD_LABELS && await digest(encoder.encode(tree)) === HYGD_IMAGES
+      ? 'HYGD-1.1.0' : 'OTHER';
+  }
+
+  function outcome(s) {
+    const reasons = [];
+    const p = s.split;
+    if (p?.crossIds) reasons.push('SHARED_ID');
+    if (p?.crossHashes) reasons.push('SHARED_CONTENT');
+    if (p?.crossGroups) reasons.push('LINKED_PARTITIONS');
+    if (s.conflictHashes) reasons.push('SAME_FILE_DIFFERENT_LABELS');
+    if (s.formats.OTHER) reasons.push('UNKNOWN_HEADER');
+    const blocked = reasons.length > 0;
+    if (!p) reasons.push('NO_ASSIGNMENTS');
+    const copies = p && Object.values(p.withinCopies).some(n => n > 0);
+    if (copies) reasons.push('INTERNAL_COPIES');
+    if (s.conflictGroups) reasons.push('MIXED_LABEL_GROUP');
+    if (s.extensionMismatches) reasons.push('CHECK_EXTENSION');
+    const status = blocked ? 'BLOCK' : !p ? 'NO_SPLIT' :
+      copies || s.conflictGroups ? 'REVIEW' : 'CLEAR';
+    return {status, reasons};
+  }
+
+  function makeResult(rows,dataset) {
+    const {summary,details} = HQGraph.analyze(rows);
+    const labelsProvided = rows.every(row => row.label !== null);
+    if (!labelsProvided) {
+      summary.conflictHashes = summary.conflictIds = summary.conflictGroups = null;
+      for (const d of details) d.conflict = null;
+    }
+    const joined = rows.map((row,i) => ({...row,group:details[i].group}));
+    const links = HQPaths.explain(joined);
+    const scopes = HQScope.analyze(joined);
+    const endpoints = summary.split ? HQScope.boundaries(joined) : null;
+    const report = {version:VERSION,source:'local',dataset,...outcome(summary),labelsProvided,summary,
+      boundaryReview:endpoints?.summary ?? null,
+      connectivity:links?.summary ?? null,scopeAnalysis:scopes?.summary ?? null,
+      scope:'Exact file contents and supplied IDs only. The original inventory includes excluded rows. No subject identification, re-export detection, clinical validation or estimate of performance impact.'};
+    if (dataset === 'HYGD-1.1.0') report.attribution = citation;
+    const groupByName = new Map(details.map(x=>[x.name,x.group]));
+    const groupCodes = new Map();
+    const multiplicity = new Map();
+    for (const row of rows) {
+      const g = groupByName.get(row.name);
+      if (!groupCodes.has(g)) groupCodes.set(g,new Set());
+      groupCodes.get(g).add(row.id);
+      multiplicity.set(row.hash, (multiplicity.get(row.hash)||0)+1);
+    }
+    // Local review aids never go to the aggregate report.
+    const classes = new Map();
+    const order = [...rows].sort((a,b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    for (const r of order) {
+      if (multiplicity.get(r.hash)>1 && !classes.has(r.hash)) classes.set(r.hash,'D'+String(classes.size+1).padStart(5,'0'));
+    }
+    const annotated = details.map((d,i)=>({...d,split:rows[i].split,
+      duplicateClass:classes.get(rows[i].hash)||null,
+      linked:groupCodes.get(d.group).size>1,format:rows[i].format}));
+    // The public JSON is report only. Keep the optional local path and
+    // provenance aids out of even an accidental JSON.stringify(result).
+    const result = {report};
+    Object.defineProperties(result, {
+      details: {value:annotated},
+      paths: {value:links?.paths ?? null},
+      scopeDetails: {value:scopes?.details ?? null},
+      reviewPacket: {value:arm => {
+        if (!endpoints || !['direct','full'].includes(arm)) fail('SPLIT_REQUIRED');
+        return {version:VERSION,arm,...HQScope.packet(joined,endpoints,arm)};
+      }},
+      provenance: {value:text=>HQProvenance.check(joined,text,scopes?.details)}
+    });
+    return result;
+  }
+
+  async function run({labelsText,splitText=null,files,onProgress}) {
+    const parsed = HQCSV.labels(labelsText);
+    const splits = assignments(parsed,splitText);
+    const disk = matchFiles(parsed,files);
+    const rows = [];
+    // Sequential I/O bounds live memory to one image plus hashing buffers.
+    for (const r of parsed) {
+      const f = disk.get(r.name);
+      let bytes;
+      try { bytes = await f.read(); } catch { fail('FILE_READ'); }
+      if (!(bytes instanceof Uint8Array) || bytes.byteLength !== f.size) fail('FILE_READ');
+      const hash = await digest(bytes);
+      rows.push({...r,hash,format:format(bytes),split:splits ? splits.get(r.name) : null});
+      if (onProgress) onProgress(rows.length, parsed.length);
+    }
+    const dataset = await identity(rows, labelsText);
+    // The local inventory fingerprint binds filenames, byte contents and
+    // the exact original table. Never place it in an aggregate report.
+    const inventoryFingerprint = async () => {
+      const pairs = rows.map(r => [r.name,r.hash]).sort((a,b) => a[0]<b[0]?-1:a[0]>b[0]?1:0);
+      return digest(new TextEncoder().encode(JSON.stringify([labelsText,pairs])));
+    };
+    const family = {};
+    function auditSnapshot(current) {
+      const result = makeResult(current,dataset);
+      const token = {family,report:result.report,size:current.length};
+      snapshotOf.set(result.report,token);
+      Object.freeze(result.report);
+      for (const row of result.details) {
+        snapshotOf.set(row,token);
+        Object.freeze(row);
+      }
+      Object.freeze(result.details);
+      Object.defineProperties(result,{compare:{value:compare},inventoryFingerprint:{value:inventoryFingerprint}});
+      return result;
+    }
+    function compare(nextSplit) {
+      if (typeof nextSplit !== 'string') fail('SPLIT_REQUIRED');
+      const map = assignments(rows,nextSplit);
+      return auditSnapshot(rows.map(r => ({...r,split:map.get(r.name)})));
+    }
+    return auditSnapshot(rows);
+  }
+
+  // A weak or inconsistent ancillary source cannot overturn a stop.
+  // The aggregate keeps each evidence channel as well as a single joint disposition.
+  function supplement(audit, baselineText=null, referenceText=null) {
+    if (!audit.report.summary.split) fail('SPLIT_REQUIRED');
+    const before = baselineText === null ? null : audit.compare(baselineText);
+    const diff = before && HQChanges.compare(before.details,audit.details);
+    const independent = referenceText === null ? null : audit.provenance(referenceText);
+    const changes = diff?.summary ?? null, reference = independent?.summary ?? null;
+    const reasons = [...audit.report.reasons];
+    const locked = !changes || (changes.testLocked && changes.validationLocked);
+    if (changes && !changes.testLocked) reasons.push('TEST_CHANGED');
+    if (changes && !changes.validationLocked) reasons.push('VALIDATION_CHANGED');
+    const overlap = reference && (reference.status === 'OVERLAP' ||
+      reference.confirmedGroups>0 || reference.missedGroups>0 || reference.sharedSubjects>0);
+    if (overlap) reasons.push('REFERENCE_OVERLAP');
+    const unresolved = reference?.status === 'INDETERMINATE';
+    if (unresolved) reasons.push('REFERENCE_INDETERMINATE');
+    const status = !locked || overlap || audit.report.status === 'BLOCK' ? 'BLOCK' :
+      unresolved || audit.report.status === 'REVIEW' ? 'REVIEW' : 'CLEAR';
+    const summary = {status,reasons,audit:audit.report,changes,reference};
+    const result = {summary};
+    Object.defineProperties(result,{
+      before:{value:before}, changes:{value:diff?.details ?? null},
+      provenance:{value:independent?.details ?? null}
+    });
+    return result;
+  }
+
+  globalThis.HQAudit = Object.freeze({run, supplement, sameSnapshot, VERSION, citation});
+})();
+
+;(function () {
+  'use strict';
+
+  // Synthetic alternatives for examples/tiny/02-excluded.csv only.
+  // a is in training, b is its excluded copy, c and d are in the test set.
+  // The original graph always groups a, b and c together and leaves d apart.
+  function reference(c, d) {
+    return [
+      'Image Name,Subject,Capture',
+      'a.png,S1,C1',
+      'b.png,S1,C1',
+      'c.png,' + c,
+      'd.png,' + d
+    ].join('\r\n') + '\r\n';
+  }
+
+  function list() {
+    return [
+      {
+        key: 'shared',
+        title: 'Δύο λήψεις του ίδιου ατόμου',
+        question: 'Αρκεί να εξαιρέσουμε το αντίγραφο b.png για να μείνει το ίδιο άτομο σε ένα μόνο σύνολο;',
+        answer: 'Στο συνθετικό μητρώο το a.png της εκπαίδευσης και το c.png του τεστ είναι διαφορετικές λήψεις του ίδιου ατόμου. Η επικάλυψη παραμένει μετά την εξαίρεση.',
+        referenceText: reference('S1,C2', 'S3,C3'),
+        expected: 'OVERLAP'
+      },
+      {
+        key: 'misfiled',
+        title: 'Αντίγραφο με λάθος κωδικό',
+        question: 'Τι αλλάζει αν το b.png καταχωρίστηκε κατά λάθος με τον κωδικό του c.png;',
+        answer: 'Το b.png είναι αντίγραφο του a.png και έχει εξαιρεθεί. Στο συνθετικό μητρώο οι τρεις ενεργές εικόνες αφορούν διαφορετικά άτομα και διαφορετικές λήψεις. Η αρχική σύνδεση παραμένει, αλλά το μητρώο δεν δείχνει επικάλυψη.',
+        referenceText: reference('S2,C2', 'S3,C3'),
+        expected: 'NO_OVERLAP_FOUND'
+      },
+      {
+        key: 'unknown',
+        title: 'Άγνωστη προέλευση',
+        question: 'Μπορούμε να αποκλείσουμε επικάλυψη αν λείπουν τα στοιχεία του c.png;',
+        answer: 'Για το c.png λείπουν και ο κωδικός ατόμου και ο κωδικός λήψης. Τα κενά δηλώνουν άγνωστη προέλευση. Χρειάζεται έλεγχος στην αρχική πηγή πριν βγει συμπέρασμα.',
+        referenceText: reference(',', 'S3,C3'),
+        expected: 'INDETERMINATE'
+      },
+      {
+        key: 'outside',
+        title: 'Επικάλυψη ανάμεσα σε ομάδες',
+        question: 'Τι θα μας ξέφευγε αν ελέγχαμε μόνο τα αρχεία της κοινής ομάδας;',
+        answer: 'Το συνθετικό μητρώο συνδέει το a.png της εκπαίδευσης με το d.png του τεστ. Είναι λήψεις του ίδιου ατόμου σε διαφορετικές ομάδες. Οι αρχικοί κωδικοί και τα περιεχόμενα των δύο αρχείων διαφέρουν. Το c.png αφορά άλλο άτομο.',
+        referenceText: reference('S2,C2', 'S1,C3'),
+        expected: 'OVERLAP'
+      }
+    ];
+  }
+
+  globalThis.HQScenarios = Object.freeze({list});
+})();
+
+;(function () {
+  'use strict';
+
+  // Mount once. The host calls reset on tab exit and pagehide. saveJSON is
+  // synchronous and appends the extension. No audit or reference is an input.
+  function mount(container, saveJSON) {
+    function add(parent, tag, text = '', className = '', id = '') {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (className) node.className = className;
+      if (id) node.id = 'hqlog-' + id;
+      parent.append(node);
+      return node;
+    }
+    function field(parent, id, label, options) {
+      const wrapper = add(parent, 'label', label, 'hqlog-field');
+      const control = add(wrapper, options ? 'select' : 'input', '', '', id);
+      wrapper.htmlFor = control.id;
+      control.autocomplete = 'off';
+      if (options) {
+        add(control, 'option', 'Επιλέξτε…').value = '';
+        for (const [value, name] of Object.entries(options)) add(control, 'option', name).value = value;
+      } else {
+        control.type = 'text';
+        control.spellcheck = false;
+        control.autocapitalize = 'off';
+      }
+      return control;
+    }
+    function button(parent, id, label, primary) {
+      const control = add(parent, 'button', label, primary ? 'primary' : 'secondary', id);
+      control.type = 'button';
+      return control;
+    }
+    const arms = {usual:'Συνήθης έλεγχος', direct:'Άμεσες συνδέσεις', full:'Πλήρεις ομάδες'};
+    const decisions = {accept:'Αποδοχή', reject:'Απόρριψη', pending:'Σε εκκρεμότητα'};
+    const reasons = {
+      no_issue:'Δεν εντόπισα πρόβλημα', shared_id:'Κοινός κωδικός', same_file:'Ταυτόσημο αρχείο',
+      linked_group:'Κοινή ομάδα', unresolved_source:'Ανεξακρίβωτη προέλευση',
+      label_conflict:'Ασυμφωνία ετικετών', other:'Άλλος λόγος'
+    };
+
+    const form = add(container, 'form', '', 'panel hidePrint', 'form');
+    form.autocomplete = 'off';
+    form.setAttribute('aria-labelledby', 'hqlog-title');
+    form.onsubmit = event => event.preventDefault();
+    add(form, 'h2', 'Απόφαση για έναν διαχωρισμό', '', 'title');
+    add(form, 'p', 'Εξετάστε μόνο το υλικό της μεθόδου που σας ανατέθηκε. Χρησιμοποιήστε τυχαίους κωδικούς της δοκιμής. Αποφύγετε ονόματα και πραγματικά αναγνωριστικά.', 'intro');
+    add(form, 'p', 'Η αλλαγή ενότητας στην εφαρμογή ή η εκκαθάριση διαγράφει την καταχώριση. Για παράλληλη εξέταση του υλικού, χρησιμοποιήστε ξεχωριστό παράθυρο. Τυχόν ληφθέντα αρχεία παραμένουν στη συσκευή.', 'under');
+    const setup = add(form, 'div', '', 'hqlog-grid');
+    const item = field(setup, 'case', 'Κωδικός διαχωρισμού (C και 4–8 ψηφία)');
+    const reviewer = field(setup, 'reviewer', 'Κωδικός αξιολογητή (R και 4–8 ψηφία)');
+    const arm = field(setup, 'arm', 'Μέθοδος', arms);
+    const actions = add(form, 'div', '', 'actions');
+    const start = button(actions, 'start', 'Έναρξη', true);
+    const timer = add(actions, 'strong', '', '', 'timer');
+    timer.setAttribute('role', 'timer');
+    timer.setAttribute('aria-live', 'off');
+    const decision = field(actions, 'decision', 'Απόφαση', decisions);
+    const stop = button(actions, 'stop', 'Καταγραφή απόφασης και χρόνου', false);
+    const clear = button(actions, 'reset', 'Εκκαθάριση όλων', false);
+    const status = add(form, 'p', '', 'msg', 'status');
+    status.setAttribute('role', 'status');
+
+    const details = add(form, 'div', '', '', 'details');
+    add(details, 'p', 'Μετρήστε κάθε εικόνα μία φορά. Αφήστε κενά τα άγνωστα πλήθη. Το μηδέν δηλώνει γνωστό πλήθος.', 'under');
+    const row = add(details, 'div', '', 'hqlog-grid');
+    const reason = field(row, 'reason', 'Κύριος λόγος', reasons);
+    const reviewed = field(row, 'reviewed', 'Εικόνες που εξετάσατε (προαιρετικό)');
+    const unnecessary = field(row, 'unnecessary', 'Πόσες από αυτές κρίνατε περιττές (προαιρετικό)');
+    reviewed.inputMode = unnecessary.inputMode = 'numeric';
+    const label = add(details, 'label', '', 'check');
+    const ack = add(label, 'input', '', '', 'ack');
+    ack.type = 'checkbox';
+    ack.autocomplete = 'off';
+    add(label, 'span', 'Επιβεβαιώνω ότι οι κωδικοί είναι τυχαίοι και θα αποθηκεύσω το αρχείο μόνο τοπικά σε ιδιωτικό φάκελο.');
+    const download = button(add(details, 'div', '', 'actions'), 'download', 'Λήψη ιδιωτικού JSON', true);
+
+    let entry, started, interval, locked;
+    function reset() {
+      clearInterval(interval);
+      interval = started = entry = null;
+      locked = false;
+      for (const field of [item, reviewer, arm, decision, reason, reviewed, unnecessary]) field.value = '';
+      item.disabled = reviewer.disabled = arm.disabled = start.disabled = false;
+      reason.disabled = reviewed.disabled = unnecessary.disabled = ack.checked = false;
+      details.hidden = decision.disabled = stop.disabled = download.disabled = ack.disabled = true;
+      timer.textContent = '0,0 δευτ.';
+      status.textContent = 'Πατήστε «Έναρξη» μόλις είστε έτοιμοι να εξετάσετε τον διαχωρισμό.';
+    }
+    clear.onclick = () => { reset(); item.focus(); };
+    form.onreset = event => { event.preventDefault(); reset(); };
+    function elapsed() {
+      return Math.round(performance.now() - started) / 1000;
+    }
+    function showTime(seconds, digits) {
+      timer.textContent = seconds.toFixed(digits).replace('.', ',') + ' δευτ.';
+    }
+    start.onclick = () => {
+      if (entry) return;
+      if (!/^C[0-9]{4,8}$/.test(item.value) || !/^R[0-9]{4,8}$/.test(reviewer.value) || !Object.hasOwn(arms, arm.value)) {
+        status.textContent = 'Ελέγξτε τους κωδικούς (π.χ. C0001 και R0001) και επιλέξτε μέθοδο.';
+        return;
+      }
+      entry = {schema:'split-qc-review-v1',version:HQAudit.VERSION,
+        startedAt:new Date().toISOString(),caseCode:item.value,reviewerCode:reviewer.value,arm:arm.value};
+      item.disabled = reviewer.disabled = arm.disabled = start.disabled = true;
+      decision.disabled = false;
+      status.textContent = 'Μετράμε όλο τον χρόνο μέχρι την απόφαση, μαζί με τυχόν διακοπές. Η συμπλήρωση των επόμενων πεδίων δεν προσμετράται.';
+      started = performance.now();
+      interval = setInterval(() => showTime(elapsed(), 1), 100);
+      decision.focus();
+    };
+    decision.onchange = () => { stop.disabled = started === null || !Object.hasOwn(decisions, decision.value); };
+    stop.onclick = () => {
+      if (started === null || !Object.hasOwn(decisions, decision.value)) return;
+      entry.elapsedSeconds = elapsed();
+      entry.decidedAt = new Date().toISOString();
+      entry.decision = decision.value;
+      clearInterval(interval);
+      started = interval = null;
+      showTime(entry.elapsedSeconds, 3);
+      decision.disabled = stop.disabled = true;
+      details.hidden = false;
+      validate();
+      reason.focus();
+    };
+
+    function count(value) {
+      if (value === '') return null;
+      return /^[0-9]+$/.test(value) && Number(value)<=10000 ? Number(value) : NaN;
+    }
+    function validate() {
+      if (locked || !entry || !entry.decision) return null;
+      const reviewedImages = count(reviewed.value), unnecessaryImages = count(unnecessary.value);
+      let error = '';
+      if (!Object.hasOwn(reasons, reason.value)) error = 'Επιλέξτε τον κύριο λόγο της απόφασης.';
+      else if (Number.isNaN(reviewedImages) || Number.isNaN(unnecessaryImages)) error = 'Δώστε ακέραια πλήθη από 0 έως 10.000 ή αφήστε τα κενά.';
+      else if (unnecessaryImages !== null && (reviewedImages === null || unnecessaryImages > reviewedImages)) {
+        error = 'Οι περιττές εικόνες χρειάζονται γνωστό σύνολο και δεν μπορούν να το υπερβαίνουν.';
+      }
+      status.textContent = error || 'Η απόφαση κλειδώθηκε. Ελέγξτε την καταχώριση πριν από τη λήψη.';
+      ack.disabled = Boolean(error);
+      download.disabled = ack.disabled || !ack.checked;
+      return download.disabled ? null : {...entry, reason:reason.value, reviewedImages, unnecessaryImages};
+    }
+    for (const field of [reason, reviewed, unnecessary]) {
+      field.oninput = field.onchange = () => { ack.checked = false; validate(); };
+    }
+    ack.onchange = validate;
+    download.onclick = () => {
+      const record = validate();
+      if (!record) return;
+      locked = download.disabled = true;
+      try {
+        // Random filename avoids exposing codes and reusing a fixed destination.
+        const suffix = Array.from(crypto.getRandomValues(new Uint8Array(8)), n => n.toString(16).padStart(2, '0')).join('');
+        saveJSON(record, 'PRIVATE-review-' + suffix);
+        reason.disabled = reviewed.disabled = unnecessary.disabled = ack.disabled = true;
+        status.textContent = 'Ζητήθηκε η λήψη. Ελέγξτε το αρχείο και επιλέξτε «Εκκαθάριση όλων» πριν από νέα αξιολόγηση.';
+      } catch {
+        locked = ack.checked = false;
+        status.textContent = 'Η λήψη απέτυχε. Ελέγξτε τις ρυθμίσεις λήψεων και επιβεβαιώστε ξανά.';
+      }
+    };
+    reset();
+    return reset;
+  }
+
+  globalThis.HQCasebook = Object.freeze({mount});
+})();
+
+;(function () {
+  'use strict';
+  // Optional replay. Never used for a lab's own split.
+  // Reference digests contain no names or individual assignments.
+  const reference = [
+    '4c8c726d3802e6008d1c278a77afc8fb02097d829fca6257148b6ad64391a905',
+    '74d3f265761217d8b968a29ad946e8e4357537dbf6a5575673e555c3129ad3c9',
+    'fd06870645fb77adbfb1e895b638400e3798de5ccea16f533da48447a6d5030d',
+    '503312623e087f89569ed588951a8fcd13762885fd331391b7ed8d35793a3037',
+    'd9d20f805e2de541798bf54acccba1767c49b1b08d909c422933acdf510af43a',
+    '1b86fccfbaafd09337475acc58f48b752b40b508d9ef12481cc50ff43c908f11',
+    'b6ebc1f4f51020fd38783b7c819b3550d79c32e8fe7b42fa547ba26ab3677c13'
+  ];
+  const check = truth => {if (!truth) throw new Error('REPLAY_MISMATCH');};
+
+  // Deterministic simulation only. This implements the standard 32-bit MT19937
+  // recurrence, then bounded sampling for a legacy RandomState-style shuffle.
+  function shuffler(seed) {
+    const state = new Uint32Array(624);
+    state[0] = seed;
+    let at = state.length;
+    for (let i=1;i<state.length;i++) {
+      const n = state[i-1];
+      state[i] = Math.imul(n ^ (n >>> 30),1812433253) + i;
+    }
+    function draw() {
+      if (at === 624) {
+        for (let i=0;i<624;i++) {
+          const word = (state[i]&0x80000000) | (state[(i+1)%624]&0x7fffffff);
+          state[i] = state[(i+397)%624] ^ (word>>>1) ^ ((word&1)?0x9908b0df:0);
+        }
+        at = 0;
+      }
+      let v = state[at++];
+      v ^= v>>>11;
+      v ^= (v<<7)&0x9d2c5680;
+      v ^= (v<<15)&0xefc60000;
+      return (v ^ (v>>>18)) >>> 0;
+    }
+    return function shuffle(a) {
+      for (let i=a.length-1;i>0;i--) {
+        const mask = (1 << (32-Math.clz32(i))) - 1;
+        let j;
+        do {j=draw()&mask;} while (j>i);
+        [a[i],a[j]]=[a[j],a[i]];
+      }
+      return a;
+    };
+  }
+
+  function historical(rows) {
+    // Two independent seed-42 splits over sorted *string* IDs.
+    const all = [...new Set(rows.map(r => r.id))].sort();
+    const test = new Set(shuffler(42)(all.slice()).slice(0,Math.ceil(all.length*0.15)));
+    const remaining = all.filter(s => !test.has(s));
+    const val = new Set(shuffler(42)(remaining).slice(0,Math.ceil(remaining.length*0.15/0.85)));
+    return rows.map(r => test.has(r.id) ? 'test' : val.has(r.id) ? 'validation' : 'train');
+  }
+
+  function outerFolds(rows) {
+    const members=new Map();
+    for (const r of rows) {
+      if (!members.has(r.group)) members.set(r.group,{group:r.group, ids:new Set(), label:r.label});
+      const g = members.get(r.group);
+      check(g.label===r.label);
+      g.ids.add(r.id);
+    }
+    const gs=[...members.values()];
+    for (const g of gs) g.key='P'+[...g.ids].sort((a,b)=>Number(a)-Number(b)).join('+');
+    gs.sort((a,b)=>a.key<b.key?-1:a.key>b.key?1:0);
+    // Stratified allocation in order of first-seen class, with a single
+    // continuous shuffle stream across classes. Only the outer boundary.
+    const shuffle=shuffler(20260711), folds=new Map();
+    let offset=0;
+    for (const label of new Set(gs.map(g=>g.label))) {
+      const subset=gs.filter(g=>g.label===label);
+      const allocation=subset.map((_,j)=>(offset+j)%5).sort((a,b)=>a-b);
+      shuffle(allocation);
+      subset.forEach((g,j)=>folds.set(g.group,allocation[j]));
+      offset+=subset.length;
+    }
+    return Array.from({length:5},(_,k)=>rows.map(r=>!r.representative?'excluded':folds.get(r.group)===k?'test':'train'));
+  }
+
+  function sensitivity(rows, hist) {
+    // All singletons stay. Every choice keeps exactly one of each byte pair
+    // under its original ID and partition. No content is reassigned.
+    const pairs = new Map(), fixedGroups = new Map(), fixedIds = new Set();
+    const bits = {train: 1, validation: 2, test: 4};
+    const crosses = mask => (mask & 5) === 5;
+    function add(groups, ids, i) {
+      const row = rows[i];
+      groups.set(row.group, (groups.get(row.group) || 0) | bits[hist[i]]);
+      ids.add(row.id);
+    }
+    let fixedTest = 0;
+    rows.forEach((row, i) => {
+      if (!row.duplicate) {
+        check(row.duplicateClass === null && row.representative);
+        add(fixedGroups, fixedIds, i);
+        if (hist[i] === 'test') fixedTest++;
+      } else {
+        check(typeof row.duplicateClass === 'string' && row.duplicateClass.length);
+        if (!pairs.has(row.duplicateClass)) pairs.set(row.duplicateClass, []);
+        pairs.get(row.duplicateClass).push(i);
+      }
+    });
+    const blocks = [...pairs.values()];
+    check(blocks.length === 10 && blocks.every(pair => pair.length === 2));
+    // Keep every original ID edge. A direct signal needs both endpoints
+    // active in opposite partitions, even if a copy of the edge was dropped.
+    const edges = [];
+    let idMask = 0, contentMask = 0;
+    blocks.forEach((pair, j) => {
+      if (rows[pair[1]].name < rows[pair[0]].name) pair.reverse();
+      const [a, b] = pair;
+      check(rows[a].representative && !rows[b].representative && rows[a].group === rows[b].group);
+      if (rows[a].id !== rows[b].id) {
+        edges.push([a, b]);
+        idMask |= 1 << j;
+      }
+      if (hist[a] !== hist[b]) {
+        check(crosses(bits[hist[a]] | bits[hist[b]]) && rows[a].id !== rows[b].id);
+        contentMask |= 1 << j;
+      }
+    });
+    check(edges.length === 6 && new Set(edges.flat().map(i => rows[i].id)).size === 8);
+    const persistent = new Set();
+    for (const [group, mask] of fixedGroups) if (crosses(mask)) persistent.add(group);
+    check(persistent.size === 2 && fixedTest === 97);
+
+    const cases = 2 ** blocks.length, testSize = {};
+    const contentChoices = new Map(), idChoices = new Set();
+    let withTwo = 0, min = Infinity, max = -1;
+    let bothDirect = 0, oneDirect = 0, changedGate = 0;
+    for (let code = 0; code < cases; code++) {
+      const groups = new Map(fixedGroups), activeIds = new Set(fixedIds);
+      let test = fixedTest;
+      blocks.forEach((pair, j) => {
+        const i = pair[(code >> j) & 1];
+        add(groups, activeIds, i);
+        if (hist[i] === 'test') test++;
+      });
+      // Project filename choices onto the varying coordinates of the
+      // partition-per-content and ID-per-content vectors, respectively.
+      const key = code & contentMask;
+      contentChoices.set(key, (contentChoices.get(key) || 0) + 1);
+      idChoices.add(code & idMask);
+      testSize[test] = (testSize[test] || 0) + 1;
+
+      const full = new Set(), direct = new Set();
+      for (const [group, mask] of groups) if (crosses(mask)) full.add(group);
+      for (const [a, b] of edges) {
+        if (activeIds.has(rows[a].id) && activeIds.has(rows[b].id) &&
+            crosses(bits[hist[a]] | bits[hist[b]])) direct.add(rows[a].group);
+      }
+      check(full.size === persistent.size && [...persistent].every(g => full.has(g)));
+      check([...direct].every(g => full.has(g)));
+      if (code === 0) check(direct.size === 2); // Lexical selection
+      if (direct.size === 2) bothDirect++;
+      if (direct.size === 1) oneDirect++;
+      if (Boolean(direct.size) !== Boolean(full.size)) changedGate++;
+      if (full.size === 2) withTwo++;
+      min = Math.min(min, full.size);
+      max = Math.max(max, full.size);
+    }
+    const contentAllocations = contentChoices.size, idAllocations = idChoices.size;
+    check(cases === 1024 && withTwo === cases && min === 2 && max === 2);
+    check(contentAllocations === 4 && [...contentChoices.values()].every(n => n === 256));
+    check(idAllocations === 64 && bothDirect === 896 && oneDirect === 128 && changedGate === 0);
+    check(testSize[97] === 256 && testSize[98] === 512 && testSize[99] === 256);
+    return {cases, withTwo, min, max, testSize, contentAllocations, idAllocations,
+      bothDirect, oneDirect, changedGate};
+  }
+
+  function verifyScope(scope) {
+    const expected = [
+      ['file', 2, 2, 525, 0, 2],
+      ['direct', 5, 2, 524, 1, 1],
+      ['full', 14, 4, 516, 9, 0]
+    ];
+    check(scope?.tiers?.length === expected.length && expected.every((values, i) => {
+      const t = scope.tiers[i];
+      return t && [t.rule, t.files, t.ids, t.distinctTrainLeft, t.lostContents, t.groupsLeft]
+        .every((x, j) => x === values[j]);
+    }));
+    check(scope.extraRows === 9 && scope.extraContents === 8 && scope.extraGroups === 1);
+    check(scope.directFlaggedGroups === 2 && scope.fullFlaggedGroups === 2);
+  }
+
+  function verifySplits(summaries, joint) {
+    const testFiles = [99, 98, 134, 160, 162, 135, 146];
+    check(summaries.length === testFiles.length);
+    summaries.forEach(({status, split}, i) => {
+      const expectedGroups = i < 2 ? 2 : 0;
+      const expectedHashes = i === 0 ? 2 : 0;
+      const c = split?.counts;
+      check(status === (i < 2 ? 'BLOCK' : 'CLEAR'));
+      check(c?.test === testFiles[i] && c.validation === (i < 2 ? 113 : 0) &&
+        c.excluded === (i === 0 ? 0 : 10) && c.train === 747 - c.excluded - c.test - c.validation);
+      check(split.crossIds === 0 && split.crossGroups === expectedGroups &&
+        split.crossHashes === expectedHashes && split.testFilesSeenInTrain === expectedHashes);
+      const expectedPairs = i < 2 ? [['train', 'validation'], ['train', 'test'], ['validation', 'test']]
+        : [['train', 'test']];
+      check(Array.isArray(split.pairs) && split.pairs.length === expectedPairs.length &&
+        expectedPairs.every(([a, b]) => {
+          const pair = split.pairs.find(p => p?.a === a && p.b === b);
+          const boundary = a === 'train' && b === 'test';
+          return pair?.ids === 0 && pair.groups === (boundary ? expectedGroups : 0) &&
+            pair.hashes === (boundary ? expectedHashes : 0) && pair.bSharedFiles === pair.hashes;
+        }));
+      check(split.withinCopies?.train === (i === 0 ? 8 : 0) &&
+        split.withinCopies.validation === 0 && split.withinCopies.test === 0);
+    });
+    check(joint?.status === 'CLEAR' && joint.folds === 5 && joint.activeGroups === 283 &&
+      joint.neverTestedGroups === 0 && joint.repeatedGroups === 0 && joint.neverTestedFiles === 0 &&
+      joint.repeatedFiles === 0 && joint.unstableExclusions === 0 && joint.reasons?.length === 0);
+    check(Array.isArray(joint.perFold) && joint.perFold.length === 5 &&
+      joint.perFold.every((f, i) => f?.index === i + 1 && f.status === 'CLEAR' && f.testFiles === testFiles[i + 2] &&
+        f.testGroups === (i < 3 ? 57 : 56)));
+  }
+
+  async function digest(text) {
+    if (!globalThis.crypto?.subtle?.digest) throw new Error('CRYPTO_MISSING');
+    const hash = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  async function replay(inventory, labelsText) {
+    if (inventory?.report?.dataset !== 'HYGD-1.1.0' || inventory.report.summary?.split !== null) {
+      throw new Error('REPLAY_DATA');
+    }
+    const s = inventory.report.summary;
+    check(s.files === 747 && s.ids === 288 && s.uniqueHashes === 737 && s.duplicateSets === 10 &&
+      s.extraCopies === 10 && s.crossIdSets === 6 && s.groups === 283 && s.linkedGroups === 3);
+    check(s.conflictHashes === 0 && s.conflictIds === 0 && s.conflictGroups === 0 &&
+      s.formats?.JPEG === 736 && s.formats.PNG === 11 && s.formats.OTHER === 0 && s.extensionMismatches === 11);
+    check(Array.isArray(inventory.details) && inventory.details.length === s.files &&
+      typeof inventory.compare === 'function');
+    // Bind the separately supplied CSV to the same exact release as the audit.
+    const labels = HQCSV.labels(labelsText);
+    check(labels.length === s.files && await digest(labelsText) ===
+      'c2f4e6e756f6f5f9d9d900f613cf329116da9897877e480cc9782bc042d4c0f5');
+    const byName = new Map(inventory.details.map(d => [d?.name, d]));
+    const rows = labels.map(r => {
+      const d = byName.get(r.name);
+      check(d?.split === null && typeof d.group === 'string' && /^[0-9]+_[0-9]+\.jpg$/.test(r.name));
+      return {...r, group: d.group, duplicate: d.duplicate, duplicateClass: d.duplicateClass,
+        representative: d.representative};
+    });
+
+    const hist = historical(rows);
+    const simple = hist.map((part, i) => rows[i].representative ? part : 'excluded');
+    const results = [];
+    for (const [k, part] of [hist, simple, ...outerFolds(rows)].entries()) {
+      const names = rows.map((r, i) => [r.name, part[i]]).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+      const encoded = names.map(([n, x]) => n + '\t' + x + '\n').join('');
+      check(await digest(encoded) === reference[k]);
+      const csv = 'Image Name,Split\n' + names.map(x => x.join(',')).join('\n') + '\n';
+      const result = inventory.compare(csv);
+      check(result?.report?.dataset === 'HYGD-1.1.0' && Array.isArray(result.details) &&
+        result.details.length === s.files);
+      results.push(result);
+    }
+    const summaries = results.map(({report: r}) => ({
+      status: r.status, reasons: r.reasons, split: r.summary?.split
+    }));
+    const scopeAnalysis = results[0].report.scopeAnalysis;
+    verifyScope(scopeAnalysis);
+    const jointFolds = HQFolds.check(results.slice(2)).summary;
+    verifySplits(summaries, jointFolds);
+    return {
+      version: HQAudit.VERSION, source: 'local-replay', dataset: 'HYGD-1.1.0',
+      reconstruction: summaries[0], retainOne: summaries[1], sensitivity: sensitivity(rows, hist),
+      v6Outer: summaries.slice(2), inventory: s, scopeAnalysis, jointFolds,
+      scope: 'Student project only. Reconstructed seed-42 split. Lexical file selection holds that split fixed. All 1024 selections are conditional scenarios. v6 is a separate five-fold design: train denotes the full complement of the held-out fold, including inner validation. No performance effect estimated.',
+      attribution: HQAudit.citation
+    };
+  }
+  globalThis.HQReplay = Object.freeze({replay});
+})();
+
+;(function () {
+  'use strict';
+  // This layer formats only internal enums, constants and aggregate numbers.
+  // Local filenames are confined to the separate, opt-in text-only viewer.
+  const part={train:'Εκπαίδευση',validation:'Επικύρωση',test:'Τεστ',excluded:'Εξαιρέσεις'};
+  const names={usual:'Συνήθης διαδικασία',direct:'Άμεσες συνδέσεις',full:'Πλήρεις ομάδες',file:'Ίδια αρχεία'};
+  const statusText={CLEAR:'Οι έλεγχοι που εκτελέστηκαν πέρασαν',REVIEW:'Χρειάζεται επανέλεγχος',
+    BLOCK:'Σταματήστε για διερεύνηση',NO_SPLIT:'Μόνο απογραφή'};
+  const refText={INDETERMINATE:'Ανεπαρκή ή αντιφατικά στοιχεία',OVERLAP:'Βρέθηκε επικάλυψη',
+    NO_OVERLAP_FOUND:'Δεν εντοπίστηκε επικάλυψη στην καταγραφή'};
+  const n=v=>v==null?'—':Number(v).toLocaleString('el-GR',{maximumFractionDigits:3});
+  const comparison=r=>part[r.a]+' / '+part[r.b];
+  const heading=(title,body)=>'<div class="panel"><h2>'+title+'</h2>'+body+'</div>';
+  const note=text=>'<p class="under">'+text+'</p>';
+  const marker=(ok,s)=>'<strong class="'+(ok?'ok':'caution')+'">'+s+'</strong>';
+  const count=(x,label)=>'<div class="stat"><div>'+n(x)+'</div>'+label+'</div>';
+  const cells=items=>'<div class="metrics">'+items.map(([v,label])=>count(v,label)).join('')+'</div>';
+  const badge=(status,title)=>'<div class="joint '+status.toLowerCase()+'"><span>'+status+'</span><b>'+title+'</b></div>';
+
+  function scope(s,table,example=false) {
+    if (!s) return '';
+    const tableView=table(['Κανόνας','Αρχεία προς έλεγχο','Κωδικοί','Διακριτές εικόνες που μένουν στην εκπαίδευση','Κοινές ομάδες που μένουν'],
+      s.tiers.map(t=>[names[t.rule],t.files,t.ids,t.distinctTrainLeft,t.groupsLeft]),'Εναλλακτικοί κανόνες για την εκπαίδευση');
+    const intro=note('Με σταθερό τεστ και επικύρωση, εξετάζουμε μόνο τις εγγραφές εκπαίδευσης που συνδέονται με το τεστ. Οι τρεις επιλογές δεν αθροίζονται.');
+    const method='Το πρώτο επίπεδο βρίσκει ακριβή αντίγραφα του τεστ. Το δεύτερο καλύπτει και κοινούς κωδικούς ή κωδικούς που μοιράστηκαν ίδιο αρχείο μία φορά, ακόμη και μέσω εξαίρεσης. Το τρίτο ακολουθεί ολόκληρη την αλυσίδα. Σε όλες τις σειρές, η τελευταία στήλη μετρά τις πλήρεις αρχικές ομάδες μετά την υποθετική εξαίρεση. Διακριτή εικόνα εδώ σημαίνει διαφορετικό περιεχόμενο αρχείου.';
+    if (!example) return heading('Ποια αρχεία θα χρειάζονταν έλεγχο;',intro+tableView+
+      note('Σύγκριση πλήρους και άμεσου κανόνα. Πρόσθετα αρχεία <b>'+s.extraRows+'</b> σε <b>'+s.extraGroups+'</b> ομάδες, με <b>'+s.extraContents+'</b> επιπλέον διακριτά περιεχόμενα εκπαίδευσης.')+
+      '<details><summary>Πώς ορίζονται οι τρεις κανόνες;</summary><p>'+method+'</p><p>Δεν προτείνεται αυτόματη εξαίρεση. Αν εξαιρεθούν όλα τα αρχεία εκπαίδευσης, δεν υπάρχει χρησιμοποιήσιμος διαχωρισμός.</p></details>');
+    return '<div class="panel highlight"><div class="rowLine"><h2>Πόσα αρχεία εκπαίδευσης θα εξετάζαμε;</h2>'+
+      '<span class="small">535 εκπαίδευση &nbsp; / &nbsp; 113 επικύρωση &nbsp; / &nbsp; 99 τεστ</span></div>'+
+      '<div class="tierGrid" role="group" aria-label="Βάθος ελέγχου">'+s.tiers.map((t,i)=>
+        '<button type="button" class="tier" data-tier="'+i+'" aria-pressed="'+(i===2)+'"><b>'+t.files+'</b><span><small>αρχεία</small>'+['Μόνο αντίγραφα','Άμεσα συνδεδεμένοι κωδικοί','Όλες οι συνδέσεις'][i]+'</span></button>').join('')+'</div>'+
+      '<div class="tierText" aria-live="polite"></div>'+
+      '<details><summary>Δείτε τους τρεις υπολογισμούς</summary>'+intro+tableView+'<p>'+method+'</p></details></div>';
+  }
+
+  function wireScope(container,s) {
+    const buttons=[...container.querySelectorAll('[data-tier]')];
+    const text=container.querySelector('.tierText');
+    if (!text) return;
+    function select(i) {
+      buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+      const t=s.tiers[i];
+      const sentences=[
+        'Οι δύο εικόνες τεστ έχουν από ένα ακριβές αντίγραφο στην εκπαίδευση. Αν εξαιρέσουμε μόνο αυτά, παραμένουν δύο ομάδες με άλλες εικόνες στις δύο πλευρές.',
+        'Οι δύο κωδικοί εκπαίδευσης με κοινή φωτογραφία έχουν συνολικά πέντε αρχεία. Αν εξαιρέσουμε και τα πέντε, μία ομάδα εξακολουθεί να συνδέει εκπαίδευση και τεστ.',
+        'Σε σχέση με τον άμεσο έλεγχο, η πλήρης ομαδοποίηση προσθέτει '+s.extraRows+' αρχεία μίας ομάδας. Αν τα αποκλείαμε, θα χάναμε άλλες '+s.extraContents+' διακριτές εικόνες εκπαίδευσης. Για να κρίνουμε αν η εξαίρεση είναι σωστή, χρειαζόμαστε το αρχείο λήψεων.'
+      ];
+      text.innerHTML='<p>'+sentences[i]+'</p><p class="small"><strong>'+t.distinctTrainLeft+'</strong> διακριτές εικόνες θα έμεναν στην εκπαίδευση. Κοινές ομάδες που θα απέμεναν <strong>'+t.groupsLeft+'</strong>. Το τεστ μένει σταθερό.</p>';
+    }
+    buttons.forEach((b,i)=>b.onclick=()=>select(i)); select(2);
+  }
+
+  function connectivity(r,table) {
+    if (!r.connectivity) return '';
+    const rows=r.connectivity.pairs.map((p,i)=>{
+      const x=r.boundaryReview[i];
+      return [comparison(p),p.activeOnly,p.viaExcluded,x.directRows,x.fullRows];
+    });
+    return heading('Ποιες συνδέσεις απαιτούν εξαιρεμένη εγγραφή;',
+      table(['Όριο','Ομάδες με ενεργή διαδρομή','Ομάδες μόνο μέσω εξαίρεσης','Εγγραφές με άμεσο κανόνα','Εγγραφές με πλήρη κανόνα'],rows,'Διαδρομές και ενεργά άκρα ανά όριο')+
+      note('Κάθε ομάδα μετριέται μία φορά σε κάθε όριο. Μία ενεργή διαδρομή μπορεί να περνά από τρίτο ενεργό σύνολο. Οι δύο τελευταίες στήλες μετρούν εγγραφές και στις δύο πλευρές. Οι αναλυτικές διαδρομές βρίσκονται στον ιδιωτικό έλεγχο.'));
+  }
+  function changes(c,table) {
+    const line=c.transitions.length?table(['Από','Προς','Αρχεία'],c.transitions.map(x=>[part[x.from],part[x.to],x.count]),'Μεταβολές σύνθεσης'):'';
+    return heading('Σύγκριση με την αρχική κατανομή',
+      '<p class="msg">'+marker(c.testLocked,c.testLocked?'Τεστ αμετάβλητο':'Άλλαξε το τεστ')+' &nbsp; / &nbsp; '+
+      marker(c.validationLocked,c.validationLocked?'Επικύρωση αμετάβλητη':'Άλλαξε η επικύρωση')+'</p>'+
+      cells([[c.changed,'αρχεία άλλαξαν χρήση'],[c.testAdded,'προστέθηκαν στο τεστ'],[c.testRemoved,'έφυγαν από το τεστ']])+
+      line+note('Στην επικύρωση προστέθηκαν '+c.validationAdded+' και αφαιρέθηκαν '+c.validationRemoved+'. Νέες εξαιρέσεις '+c.newlyExcluded+'. Επαναφορές '+c.restored+'. Η ισότητα των αναθέσεων ελέγχεται στην ίδια απογραφή. Δεν βεβαιώνει το ιστορικό χρήσης του τεστ.'));
+  }
+
+  function reference(s,table) {
+    const t=s.trainingReview;
+    return heading('Αντιπαραβολή με την ανεξάρτητη καταγραφή',
+      '<p class="msg">'+marker(s.status==='NO_OVERLAP_FOUND',refText[s.status])+'</p>'+
+      cells([[s.confirmedGroups,'ομάδες με επιβεβαιωμένη σύνδεση'],[s.unconfirmedGroups,'ομάδες χωρίς επιβεβαίωση'],[s.indeterminateGroups,'ομάδες με αβεβαιότητα']])+
+      '<p>Ομάδες που συνδέονται με άλλη ομάδα μέσω του μητρώου <b>'+s.missedGroups+'</b>. Μετριούνται και τα δύο άκρα. Μια ομάδα μπορεί να έχει και εσωτερική επιβεβαίωση.</p>'+
+      table(['Όριο','Κοινά πρόσωπα','Κοινές λήψεις','Ελλείψεις προσώπου / λήψης','Ένδειξη'],s.pairs.map(p=>[comparison(p),p.sharedSubjects,p.sharedCaptures,p.missingSubjects+' / '+p.missingCaptures,refText[p.status]]),'Έλεγχος μητρώου ανά όριο')+
+      note('Από τις '+s.activeRows+' ενεργές εγγραφές, λείπει το πρόσωπο σε '+s.missingSubjects+' και η λήψη σε '+s.missingCaptures+'. Στις εξαιρέσεις λείπουν αντίστοιχα '+s.excludedMissingSubjects+' και '+s.excludedMissingCaptures+'. Λήψεις με αντικρουόμενα πρόσωπα στην πλήρη καταγραφή <b>'+s.conflictingCaptures+'</b>. Οι κοινές λήψεις με αντίφαση μετρώνται μόνο περιγραφικά.')+
+      '<h3>Ακριβή ζεύγη μεταξύ των συνόλων</h3>'+
+      s.pairReview.map(bound=>'<p class="under"><b>'+comparison(bound)+'</b> · Πιθανά ζεύγη '+n(bound.possiblePairs)+', επιβεβαιωμένα '+n(bound.confirmedPairs)+', αδιευκρίνιστα '+n(bound.unresolvedPairs)+'.</p>'+
+        table(['Κανόνας','Ενδείξεις','Επιβεβαιωμένα','Επιβεβαιωμένα που διέφυγαν','Χωρίς αντιστοιχία','Αδιευκρίνιστα με ένδειξη'],
+        bound.tiers.map(row=>[names[row.rule],n(row.flaggedPairs),n(row.matchedPairs),n(row.missedPairs),n(row.unsupportedPairs),n(row.uncertainPairs)]),'Έλεγχος ζευγών • '+comparison(bound))).join('')+
+      note('Ένα ζεύγος επιβεβαιώνεται όταν συνδέεται με το ίδιο πρόσωπο ή την ίδια μη αντικρουόμενη λήψη στην καταγραφή. Τα ζεύγη μπορεί να αφορούν επανειλημμένα τις ίδιες εικόνες. Δεν είναι ανεξάρτητες παρατηρήσεις.')+
+      '<h3>Εγγραφές εκπαίδευσης που συνδέονται με το τεστ</h3>'+
+      table(['Έλεγχος εκπαίδευσης','Με αντιστοιχία','Χωρίς αντιστοιχία','Αδιευκρίνιστες','Γνωστές που διέφυγαν','Λήψεις που θα χάνονταν'],t.tiers.map(m=>[names[m.rule],m.supported,m.withoutMatch,m.unresolved,m.observedMisses,n(m.capturesLost)]),'Αξιολόγηση ενδείξεων εκπαίδευσης')+
+      note('Πρόσθετες εγγραφές της πλήρους ομαδοποίησης με αντιστοιχία <b>'+t.extra.supported+'</b>, χωρίς αντιστοιχία <b>'+t.extra.withoutMatch+'</b>, με ανεπαρκή στοιχεία <b>'+t.extra.unresolved+'</b>. Εδώ μετράμε αν μια επισημασμένη εγγραφή έχει οποιαδήποτε αντιστοιχία στο τεστ, ακόμη και με άλλη εικόνα από εκείνη που υπέδειξε ο κανόνας. Η αντιστοίχιση του σωστού ζεύγους ελέγχεται χωριστά παραπάνω. Η παύλα δηλώνει ανεπαρκή τεκμηρίωση λήψεων. Δεν αλλάζει κανένα αρχείο.')+
+      note('Η ένδειξη βασίζεται στους κωδικούς που δόθηκαν. Η ποιότητα και η ανεξαρτησία της πηγής χρειάζονται έλεγχο από την ομάδα. Η απουσία αντιστοιχίας δεν αίρει αυτόματα μια δομική προειδοποίηση.'));
+  }
+  function joint(s,table) {
+    return badge(s.status,statusText[s.status])+
+      (s.changes?note(s.baselineVerified?'Επαληθεύτηκε η συμφωνία της αρχικής κατανομής και της απογραφής με τα αποθηκευμένα αποτυπώματα.':'Χωρίς αποθηκευμένο αποτύπωμα. Συγκρίνουμε τα CSV στο παρόν υλικό χωρίς επαλήθευση προηγούμενου στιγμιοτύπου.')+changes(s.changes,table):'')+
+      (s.reference?reference(s.reference,table):'');
+  }
+  function folds(s,table) {
+    return badge(s.status,statusText[s.status])+
+      heading('Έλεγχος του συνολικού σχεδίου',
+        note((s.dataset==='HYGD-1.1.0'?'Πλήρης αντιστοιχία HYGD 1.1.0.':'Άλλη ή μερική συλλογή.')+
+          (s.labelsProvided?' Ελέγχθηκαν οι ετικέτες.':' Δεν δόθηκαν διαγνωστικές ετικέτες.'))+
+        cells([[s.activeGroups,'ενεργές ομάδες'],[s.neverTestedGroups,'ομάδες χωρίς τεστ'],[s.repeatedGroups,'ομάδες σε πολλά τεστ']])+
+        '<p>Αρχεία που δεν εξετάστηκαν <b>'+s.neverTestedFiles+'</b>. Αρχεία που εξετάστηκαν επανειλημμένα <b>'+s.repeatedFiles+'</b>. Αρχεία με μεταβαλλόμενη εξαίρεση <b>'+s.unstableExclusions+'</b>.</p>'+
+        table(['Σειρά CSV','Αρχεία τεστ','Ομάδες τεστ','Ένδειξη'],s.perFold.map(f=>['Τμήμα '+f.index,f.testFiles,f.testGroups,marker(f.status==='CLEAR',f.status)]),'Διαμερίσεις του σχεδίου')+
+        note('Ο σχεδιασμός απαιτεί κάθε ενεργή ομάδα και κάθε ενεργό αρχείο ακριβώς μία φορά στο τεστ. Δεν ενδείκνυται για επαναλαμβανόμενη τυχαία δειγματοληψία. Για τα ευρήματα μιας διαμέρισης ελέγξτε το αντίστοιχο CSV μόνο του.'));
+  }
+  const pct=v=>v===null?'—':(100*v).toLocaleString('el-GR',{maximumFractionDigits:2});
+  const timed=v=>v===null?'—':n(v);
+  function paired(p,table,synthetic) {
+    const methods=Object.entries(p.methods), comparisons=[['Άμεσες συνδέσεις',p.fullVsDirect],['Συνήθης διαδικασία',p.fullVsUsual]];
+    return heading(synthetic?'Συνθετικές αποφάσεις για εξάσκηση':'Υπολογισμός από τις καταγραφές σας',
+      note(synthetic?'Επινοημένα περιστατικά και χρόνοι. Δεν μετρήθηκε η αποτελεσματικότητα του εργαλείου.':'Η εφαρμογή δεν επιβεβαιώνει την ανεξαρτησία των διαχωρισμών ή την τυφλή κρίση των χειριστών.')+
+      cells([[p.cases,'διαχωρισμοί'],[p.known,'με γνωστή κρίση αναφοράς'],[p.unknown,'χωρίς οριστική κρίση']])+
+      table(['Μέθοδος','Ορθές','Λάθος αποδοχές','Λάθος απορρίψεις','Εκκρεμείς','Διάμεσος χρόνος σε δευτ.','Χρονομετρήσεις'],
+        methods.map(([k,m])=>[names[k],m.correct,m.falseAccept,m.falseReject,m.pending,timed(m.medianSeconds),m.timed]),'Αποφάσεις ανά μέθοδο')+
+      note('Κρίσεις αναφοράς υπέρ της αποδοχής <b>'+p.accepted+'</b>. Υπέρ της απόρριψης <b>'+p.rejected+'</b>. Οι εκκρεμότητες μετριούνται σε όλες τις περιπτώσεις και δεν παίρνουν μονάδα ορθότητας. Κενός χρόνος σημαίνει άγνωστο χρόνο.')+
+      '<h3>Πλήρεις ομάδες σε σύγκριση με τις άλλες μεθόδους</h3>'+
+      table(['Συγκριτής','Μόνο η πλήρης σωστή','Μόνο ο συγκριτής σωστός','Διαφορά σε ποσοστιαίες μονάδες','Όρια σε ποσοστιαίες μονάδες','Διαφορά χρόνου σε δευτ. (ζεύγη)'],
+        comparisons.map(([label,m])=>[label,m.gains,m.losses,pct(m.delta),pct(m.lower)+' έως '+pct(m.upper),timed(m.medianSecondsDifference)+' ('+m.timedPairs+')']),'Ζευγαρωτή σύγκριση αποφάσεων')+
+      note('Η διαφορά είναι οι πρόσθετες σωστές αποφάσεις μείον όσες χάθηκαν, ως ποσοστό όλων των γνωστών περιπτώσεων. Χωρίς γνωστή κρίση εμφανίζεται παύλα. Τα όρια εξετάζουν τις δύο δυνατές κρίσεις για κάθε άγνωστη περίπτωση και δεν είναι διαστήματα εμπιστοσύνης. Ο χρόνος είναι η διάμεσος των διαφορών ανά πλήρες ζεύγος, πλήρης μέθοδος μείον συγκριτής.')+
+      (p.burden?'<h3>Φόρτος κατά δήλωση χειριστή</h3>'+table(['Μέθοδος','Εικόνες υπό εξέταση','Περιπτώσεις με μέτρηση','Περιττές κατά δήλωση','Περιπτώσεις με εκτίμηση'],Object.entries(p.burden).map(([k,b])=>[names[k],b.reviewedCases?b.reviewedImages:'—',b.reviewedCases,b.unnecessaryCases?b.unnecessaryImages:'—',b.unnecessaryCases]),'Φόρτος χειριστών')+note('Οι εκτιμήσεις του χειριστή δεν αποτελούν ανεξάρτητη κρίση για την αναγκαιότητα αποκλεισμού.'):''));
+  }
+  globalThis.HQPanels=Object.freeze({scope,wireScope,reference,connectivity,changes,folds,joint,paired,refText});
+})();
+
+;(function () {
+  'use strict';
+  const saved = {"version":"2.0.0","source":"saved-replay","dataset":"HYGD-1.1.0","reconstruction":{"status":"BLOCK","reasons":["SHARED_CONTENT","LINKED_PARTITIONS","INTERNAL_COPIES","CHECK_EXTENSION"],"split":{"counts":{"train":535,"validation":113,"test":99,"excluded":0},"pairs":[{"a":"train","b":"validation","ids":0,"hashes":0,"groups":0,"bSharedFiles":0},{"a":"train","b":"test","ids":0,"hashes":2,"groups":2,"bSharedFiles":2},{"a":"validation","b":"test","ids":0,"hashes":0,"groups":0,"bSharedFiles":0}],"crossIds":0,"crossHashes":2,"crossGroups":2,"testFilesSeenInTrain":2,"withinCopies":{"train":8,"validation":0,"test":0}}},"retainOne":{"status":"BLOCK","reasons":["LINKED_PARTITIONS","CHECK_EXTENSION"],"split":{"counts":{"train":526,"validation":113,"test":98,"excluded":10},"pairs":[{"a":"train","b":"validation","ids":0,"hashes":0,"groups":0,"bSharedFiles":0},{"a":"train","b":"test","ids":0,"hashes":0,"groups":2,"bSharedFiles":0},{"a":"validation","b":"test","ids":0,"hashes":0,"groups":0,"bSharedFiles":0}],"crossIds":0,"crossHashes":0,"crossGroups":2,"testFilesSeenInTrain":0,"withinCopies":{"train":0,"validation":0,"test":0}}},"sensitivity":{"cases":1024,"withTwo":1024,"min":2,"max":2,"testSize":{"97":256,"98":512,"99":256},"contentAllocations":4,"idAllocations":64,"bothDirect":896,"oneDirect":128,"changedGate":0},"v6Outer":[{"status":"CLEAR","reasons":["CHECK_EXTENSION"],"split":{"counts":{"train":603,"validation":0,"test":134,"excluded":10},"pairs":[{"a":"train","b":"test","ids":0,"hashes":0,"groups":0,"bSharedFiles":0}],"crossIds":0,"crossHashes":0,"crossGroups":0,"testFilesSeenInTrain":0,"withinCopies":{"train":0,"validation":0,"test":0}}},{"status":"CLEAR","reasons":["CHECK_EXTENSION"],"split":{"counts":{"train":577,"validation":0,"test":160,"excluded":10},"pairs":[{"a":"train","b":"test","ids":0,"hashes":0,"groups":0,"bSharedFiles":0}],"crossIds":0,"crossHashes":0,"crossGroups":0,"testFilesSeenInTrain":0,"withinCopies":{"train":0,"validation":0,"test":0}}},{"status":"CLEAR","reasons":["CHECK_EXTENSION"],"split":{"counts":{"train":575,"validation":0,"test":162,"excluded":10},"pairs":[{"a":"train","b":"test","ids":0,"hashes":0,"groups":0,"bSharedFiles":0}],"crossIds":0,"crossHashes":0,"crossGroups":0,"testFilesSeenInTrain":0,"withinCopies":{"train":0,"validation":0,"test":0}}},{"status":"CLEAR","reasons":["CHECK_EXTENSION"],"split":{"counts":{"train":602,"validation":0,"test":135,"excluded":10},"pairs":[{"a":"train","b":"test","ids":0,"hashes":0,"groups":0,"bSharedFiles":0}],"crossIds":0,"crossHashes":0,"crossGroups":0,"testFilesSeenInTrain":0,"withinCopies":{"train":0,"validation":0,"test":0}}},{"status":"CLEAR","reasons":["CHECK_EXTENSION"],"split":{"counts":{"train":591,"validation":0,"test":146,"excluded":10},"pairs":[{"a":"train","b":"test","ids":0,"hashes":0,"groups":0,"bSharedFiles":0}],"crossIds":0,"crossHashes":0,"crossGroups":0,"testFilesSeenInTrain":0,"withinCopies":{"train":0,"validation":0,"test":0}}}],"inventory":{"files":747,"ids":288,"uniqueHashes":737,"duplicateSets":10,"extraCopies":10,"crossIdSets":6,"conflictHashes":0,"conflictIds":0,"conflictGroups":0,"groups":283,"linkedGroups":3,"formats":{"JPEG":736,"PNG":11,"OTHER":0},"extensionMismatches":11,"split":null},"scopeAnalysis":{"tiers":[{"rule":"file","files":2,"ids":2,"distinctTrainLeft":525,"lostContents":0,"groupsLeft":2},{"rule":"direct","files":5,"ids":2,"distinctTrainLeft":524,"lostContents":1,"groupsLeft":1},{"rule":"full","files":14,"ids":4,"distinctTrainLeft":516,"lostContents":9,"groupsLeft":0}],"extraRows":9,"extraContents":8,"extraGroups":1,"directFlaggedGroups":2,"fullFlaggedGroups":2},"jointFolds":{"version":"2.0.0","dataset":"HYGD-1.1.0","labelsProvided":true,"attribution":{"database":"Contains information from Hillel Yaffe Glaucoma Dataset v1.1.0, available under ODC Attribution License v1.0.","datasetURL":"https://physionet.org/content/hillel-yaffe-glaucoma-dataset/1.1.0/","licenseURL":"https://physionet.org/content/hillel-yaffe-glaucoma-dataset/view-license/1.1.0/","references":["10.13026/m92s-0z95","10.1109/TBME.2025.3576688","10.1038/s44360-026-00096-z"]},"status":"CLEAR","folds":5,"activeGroups":283,"neverTestedGroups":0,"repeatedGroups":0,"neverTestedFiles":0,"repeatedFiles":0,"unstableExclusions":0,"reasons":[],"perFold":[{"index":1,"status":"CLEAR","testFiles":134,"testGroups":57},{"index":2,"status":"CLEAR","testFiles":160,"testGroups":57},{"index":3,"status":"CLEAR","testFiles":162,"testGroups":57},{"index":4,"status":"CLEAR","testFiles":135,"testGroups":56},{"index":5,"status":"CLEAR","testFiles":146,"testGroups":56}]},"scope":"Student project only. Reconstructed seed-42 split. Lexical file selection holds that split fixed. All 1024 selections are conditional scenarios. v6 is a separate five-fold design: train denotes the full complement of the held-out fold, including inner validation. No performance effect estimated.","attribution":{"database":"Contains information from Hillel Yaffe Glaucoma Dataset v1.1.0, available under ODC Attribution License v1.0.","datasetURL":"https://physionet.org/content/hillel-yaffe-glaucoma-dataset/1.1.0/","licenseURL":"https://physionet.org/content/hillel-yaffe-glaucoma-dataset/view-license/1.1.0/","references":["10.13026/m92s-0z95","10.1109/TBME.2025.3576688","10.1038/s44360-026-00096-z"]}};
+  const by = id => document.getElementById(id);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const elNames = {train:'Εκπαίδευση',validation:'Επικύρωση',test:'Τεστ',excluded:'Εξαιρέσεις'};
+  const integer = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  const mistakes = {
+    LOCK_INVALID:'Απαιτείται το μικρό αρχείο αποτυπώματος που δημιουργήθηκε με αυτή την έκδοση.',
+    LOCK_INVENTORY:'Η απογραφή διαφέρει από το αποθηκευμένο αποτύπωμα. Ελέγξτε εικόνες και αρχικό πίνακα.',
+    LOCK_ASSIGNMENTS:'Η αρχική κατανομή διαφέρει από το αποθηκευμένο αποτύπωμα. Η σύγκριση διακόπηκε.',
+    FOLD_COUNT:'Χρειάζονται μαζί 2 έως 20 αρχεία διαμερίσεων.',
+    FOLD_INVENTORY:'Οι αναθέσεις πρέπει να αφορούν την ίδια αρχική απογραφή.',
+    SPLIT_REQUIRED:'Προσθέστε την κατανομή πριν από τα προαιρετικά αρχεία.',
+    REFERENCE_HEADER:'Η πρώτη γραμμή πρέπει να είναι Image Name,Subject,Capture.',
+    REFERENCE_COVERAGE:'Το αρχείο προέλευσης πρέπει να καλύπτει όλα τα αρχικά ονόματα ακριβώς μία φορά.',
+    REFERENCE_DUPLICATE:'Επαναλαμβάνεται όνομα στο αρχείο προέλευσης.',
+    REFERENCE_CODE:'Οι κωδικοί προσώπου και λήψης αρχίζουν με λατινικό γράμμα ή ψηφίο και δέχονται επίσης τελεία, παύλα ή κάτω παύλα. Μέγιστο μήκος 128. Αφήστε κενά τα άγνωστα.',
+    REFERENCE_BAD:'Κάθε εγγραφή προέλευσης χρειάζεται ακριβώς τρία πεδία.',
+    PAIRED_ALIGNMENT:'Ελέγξτε ότι ο πίνακας χρόνων περιέχει τις ίδιες ακριβώς περιπτώσεις.',
+    PAIRED_CASE:'Χρησιμοποιήστε σύντομους, μοναδικούς κωδικούς περιπτώσεων με λατινικά γράμματα ή ψηφία.',
+    PAIRED_REFERENCE:'Η κρίση αναφοράς δέχεται μόνο accept, reject ή unknown.',
+    PAIRED_DECISION:'Κάθε απόφαση πρέπει να είναι accept, reject ή pending.',
+    PAIRED_TIME:'Χρειάζεται μη αρνητικός χρόνος με δεκαδική τελεία ή κενό πεδίο.',
+    LOG_TIME:'Οι χρόνοι δεν συμφωνούν με τις χρονοσφραγίδες. Ελέγξτε την καταγραφή ή πιθανή αλλαγή του ρολογιού.',
+    LOG_INVALID:'Ελέγξτε τα ιδιωτικά αρχεία αυτής της έκδοσης και τις αντίστοιχες κρίσεις Case,Reference.',
+    LOG_REPEAT:'Κάθε διαχωρισμός απαιτεί τρεις διαφορετικές μεθόδους και τρεις διαφορετικούς αξιολογητές.',
+    LOG_INCOMPLETE:'Κάθε περίπτωση χρειάζεται μία καταγραφή ανά μέθοδο και μία κρίση αναφοράς.',
+    CSV_BAD:'Ελέγξτε τα εισαγωγικά, το πλήθος στηλών και τις κενές γραμμές στο CSV.',
+    CSV_HEADER:'Ελέγξτε την πρώτη γραμμή, τη σειρά στηλών και το κόμμα ως διαχωριστικό.',
+    CSV_EMPTY:'Ο πίνακας πρέπει να έχει επικεφαλίδα και τουλάχιστον μία γραμμή δεδομένων.',
+    CSV_NAME:'Χρειάζεται απλό όνομα αρχείου, χωρίς διαδρομή ή κενά στα άκρα.',
+    CSV_DUPLICATE:'Ένα όνομα αρχείου επαναλαμβάνεται ή διαφέρει μόνο σε πεζά και κεφαλαία ή στην κωδικοποίηση χαρακτήρων.',
+    CSV_ID:'Υπάρχει κενός ή ασαφής κωδικός ασθενούς. Ελέγξτε και τα κενά στα άκρα.',
+    CSV_LABEL:'Οι ετικέτες πρέπει να είναι GON+ ή GON-.',
+    CSV_QUALITY:'Το Quality Score του HYGD χρειάζεται αριθμό από 1 έως 10, με τελεία για τα δεκαδικά.',
+    CSV_SPLIT:'Στη στήλη Split επιτρέπονται train, validation, val, test και excluded.',
+    CSV_LIMIT:'Ο πίνακας υπερβαίνει τα 4 MiB ή τις 10.000 εγγραφές.',
+    FILE_SELECTION:'Επιλέξτε τον φάκελο που περιέχει το Labels.csv και τον υποφάκελο Images με όλα τα αρχικά αρχεία. Ελέγξτε ότι τα ονόματα ταιριάζουν ακριβώς.',
+    FILE_COUNT:'Το πλήθος των αρχείων εικόνας διαφέρει από τις εγγραφές του Labels.csv.',
+    FILE_DUPLICATE:'Διπλό όνομα αρχείου εικόνας. Επιλέξτε έναν ενιαίο φάκελο Images.',
+    FILE_SIZE:'Κενό αρχείο ή υπέρβαση του ορίου 64 MiB ανά εικόνα ή 8 GiB στο σύνολο.',
+    FILE_READ:'Αδυναμία ανάγνωσης. Ελέγξτε ότι τα αρχεία είναι διαθέσιμα τοπικά και επιλέξτε ξανά τον φάκελο.',
+    SPLIT_COVERAGE:'Κάθε εικόνα του Labels.csv πρέπει να υπάρχει και στον πίνακα Split ακριβώς μία φορά. Για εξαιρέσεις χρησιμοποιήστε excluded.',
+    SPLIT_PARTITIONS:'Χρειάζεται τουλάχιστον μία εικόνα εκπαίδευσης (train) και μία εικόνα ελέγχου (test).',
+    CRYPTO_MISSING:'Ο browser δεν διαθέτει την απαιτούμενη τοπική λειτουργία SHA-256. Ανοίξτε το αρχείο σε πρόσφατο Chrome ή χρησιμοποιήστε την έκδοση γραμμής εντολών.',
+    UTF8_INVALID:'Αποθηκεύστε τους πίνακες σε UTF-8 με κόμμα ως διαχωριστικό.',
+    RELEASE_MISMATCH:'Τα αρχεία δεν ταυτίζονται με την έκδοση 1.1.0 του HYGD. Ελέγξτε ότι περιλαμβάνονται όλες οι εικόνες και το αρχικό Labels.csv. Για άλλη συλλογή απενεργοποιήστε συνειδητά την απαίτηση πλήρους αντιστοιχίας.',
+    NESTED:'Ο υποφάκελος Images περιέχει βαθύτερο φάκελο. Χρησιμοποιήστε ένα ενιαίο επίπεδο αρχείων.',
+    REPLAY_DATA:'Η αναπαραγωγή απαιτεί το αρχικό, πλήρες HYGD 1.1.0.',
+    REPLAY_MISMATCH:'Ο έλεγχος συμφωνίας με τις αναθέσεις αναφοράς απέτυχε. Το παράδειγμα δεν μπορεί να αναπαραχθεί.',
+    TEMPLATE_NAMES:'Ορισμένα ονόματα δεν είναι κατάλληλα για ασφαλές πρότυπο CSV. Χρησιμοποιήστε την εσωτερική αναφορά JSON.',
+    AUDIT_FAILURE:'Ο έλεγχος δεν ολοκληρώθηκε. Ελέγξτε τις εισόδους και χρησιμοποιήστε πρόσφατο browser.'
+  };
+  const errorText = err => Object.hasOwn(mistakes,err?.message) ? mistakes[err.message] : mistakes.AUDIT_FAILURE;
+  const fail = code => {throw new Error(code);};
+  function save(blob,name) {
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download=name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),20000);
+  }
+  function json(data,name) {
+    save(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}),name+'.json');
+  }
+  function csv(data,name) {
+    save(new Blob([data],{type:'text/csv;charset=utf-8'}),name+'.csv');
+  }
+  // HTML fragments below contain only fixed labels, numeric counts, and
+  // whitelisted enum values. No paths, user text, IDs, CSV rows or hashes.
+  function table(titles,rows,label,compact=true) {
+    return '<div class="wide'+(compact?' compact':'')+'"><table aria-label="'+label+'"><thead><tr>'+
+      titles.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+
+      rows.map(row=>'<tr><th scope="row">'+row[0]+'</th>'+row.slice(1).map((v,i)=>'<td data-label="'+titles[i+1]+'">'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  }
+  const value = n => '<span class="count '+(n?'caution':'ok')+'">'+n+'</span>';
+  function story(x) {
+    const first=x.reconstruction.split;
+    const second=x.retainOne.split;
+    const group1=first.pairs.find(p=>p.a==='train'&&p.b==='test');
+    const group2=second.pairs.find(p=>p.a==='train'&&p.b==='test');
+    const outer=x.v6Outer.map(r=>r.split);
+    const sum=x.inventory, t=x.sensitivity;
+    const same = k => {
+      const vs=outer.map(f=>f.pairs[0][k]);
+      return Math.max(...vs)===Math.min(...vs) ? value(vs[0]) : Math.min(...vs)+'–'+Math.max(...vs);
+    };
+    return '<div class="panel"><div class="rowLine"><h2>Τι αλλάζει όταν αφαιρούμε τα αντίγραφα;</h2>'+
+      '<span class="small">'+sum.files+' αρχεία &nbsp; / &nbsp; '+sum.ids+' κωδικοί &nbsp; / &nbsp; '+sum.groups+' ομάδες</span></div>'+
+      table(['Σύγκριση','Κοινοί κωδικοί','Κοινά περιεχόμενα','Κοινές ομάδες'],[
+        ['Αρχικός διαχωρισμός ανά κωδικό',value(group1.ids),value(group1.hashes),value(group1.groups)],
+        ['Ίδιος διαχωρισμός, ένα αρχείο ανά ζεύγος',value(group2.ids),value(group2.hashes),value(group2.groups)],
+        ['Ανά ομάδα, σε καθένα από τα 5 τμήματα του v6',same('ids'),same('hashes'),same('groups')]
+      ],'Επικαλύψεις μεταξύ συνόλων')+
+      '<p class="under">Οι δύο πρώτες γραμμές συγκρίνουν εκπαίδευση και τεστ. Στο v6 συγκρίνουμε κάθε τμήμα ελέγχου με όλες τις υπόλοιπες εικόνες, μαζί με την εσωτερική επικύρωση.</p>'+
+      '<div class="insight"><b>'+integer(t.changedGate)+' / '+integer(t.cases)+'</b>'+
+      '<p>Σε πόσες επιλογές ενός αρχείου ανά ζεύγος άλλαξε η απόφαση για παύση; <strong>Σε καμία.</strong> Ο έλεγχος άμεσων συνδέσεων έδινε πάντα τουλάχιστον ένα σήμα. Η πλήρης ομαδοποίηση έδειξε και δεύτερη ομάδα σε '+t.oneDirect+' επιλογές όπου ο άμεσος κανόνας έδειξε μόνο μία.</p></div>'+
+      '<p class="under">Μόνο '+t.contentAllocations+' διαφορετικές κατανομές περιεχομένου. Όλες οι παραλλαγές προέρχονται από τον ίδιο αρχικό διαχωρισμό. Στη v6 οι '+x.jointFolds.activeGroups+' ομάδες και τα '+sum.uniqueHashes+' ενεργά αρχεία εξετάστηκαν από μία φορά στα πέντε εξωτερικά τμήματα.</p>'+
+      '<details class="info" style="border-top:0;padding:16px 0 0"><summary>Πώς προκύπτουν οι αριθμοί;</summary>'+
+      '<p>Ο άμεσος έλεγχος συνδέει δύο κωδικούς αν μοιράστηκαν ίδιο αρχείο στον αρχικό κατάλογο και έχουν ακόμη ενεργές εγγραφές σε διαφορετικά σύνολα. Στις '+t.bothDirect+' επιλογές έδωσε σήμα και στις δύο ομάδες. Στις '+t.withTwo+' επιλογές η πλήρης μέθοδος έβρισκε και τις δύο.</p>'+
+      '<p>Βρήκαμε '+sum.duplicateSets+' ζεύγη πανομοιότυπων αρχείων στο HYGD. Σε '+sum.crossIdSets+' ζεύγη οι κωδικοί διέφεραν. Από κάθε ζεύγος κρατάμε ένα αρχείο, άρα υπάρχουν 2 στην 10η δύναμη, δηλαδή '+integer(t.cases)+' επιλογές. Όλες αφήνουν '+sum.uniqueHashes+' διαφορετικά περιεχόμενα. Εξετάζουμε δυνατές επιλογές στο ίδιο υλικό, χωρίς νέα εκπαίδευση μοντέλου.</p>'+
+      '<p>Στις δύο κοινές ομάδες υπάρχουν και άλλες εικόνες που έχουν μοναδικό περιεχόμενο σε κάθε πλευρά. Η αφαίρεση του δεύτερου αντιγράφου δεν αρκεί για να τις μετακινήσει. Ο κανόνας αφορά τις συνδέσεις του αρχικού αρχείου και δεν ταυτοποιεί πρόσωπα.</p>'+
+      '<p>Με κριτήριο το πρώτο όνομα αρχείου σε λεξικογραφική σειρά, το τεστ περιλαμβάνει '+second.counts.test+' εικόνες. Δύο ζεύγη βρίσκονται εκατέρωθεν εκπαίδευσης και τεστ. Τα υπόλοιπα οκτώ είναι εσωτερικά της εκπαίδευσης. Από τις επιλογές ονόματος προκύπτουν '+t.idAllocations+' αντιστοιχίσεις περιεχομένου σε κωδικούς και μόλις '+t.contentAllocations+' κατανομές περιεχομένου στα σύνολα. Στις '+integer(t.cases)+' επιλογές το τεστ έχει 97 εικόνες σε 256 περιπτώσεις, 98 σε 512 και 99 σε 256.</p>'+
+      table(['Σχέδιο','Εκπαίδευση','Επικύρωση','Τεστ','Εξαιρέσεις'],[
+         ['Αρχικό',first.counts.train,first.counts.validation,first.counts.test,first.counts.excluded],
+         ['Μία ανά ζεύγος',second.counts.train,second.counts.validation,second.counts.test,second.counts.excluded]
+      ],'Ανακατασκευή διαχωρισμού 42')+
+      '<p>Ο χωριστός σχεδιασμός v6 διατήρησε ενωμένες τις ομάδες και μοίρασε τις 737 εικόνες σε πέντε τμήματα. Το μηδέν αφορά τις συγκεκριμένες επικαλύψεις.</p>'+
+      table(['Τμήμα v6','Λοιπές εικόνες','Τεστ','Εξαιρέσεις','Κοινές ομάδες'],outer.map((f,i)=>['Τμήμα '+(i+1),f.counts.train,f.counts.test,f.counts.excluded,f.crossGroups]),'Πέντε διαμερίσεις v6')+
+      '</details></div>';
+  }
+  by('story').innerHTML=story(saved);
+  by('scopeStory').innerHTML=HQPanels.scope(saved.scopeAnalysis,table,true);
+  HQPanels.wireScope(by('scopeStory'),saved.scopeAnalysis);
+  by('hit').textContent=saved.reconstruction.split.testFilesSeenInTrain;
+  by('denom').textContent=saved.reconstruction.split.counts.test;
+  by('saveEvidence').onclick=()=>json(saved,'HYGD-saved-student-reconstruction');
+
+  // 1-pixel synthetic PNG controls; the two X files have identical bytes.
+  const sourcePng=["iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNg4GIFAAAdABAbOYUYAAAAAElFTkSuQmCC","iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGOw4WIFAADRAEw5/LZEAAAAAElFTkSuQmCC","iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGOo4GIFAAGFAIitTrETAAAAAElFTkSuQmCC"];
+  const demoNames=['a.png','b.png','c.png','d.png'];
+  const codes=['Α','Β','Β','Γ'],letters=['Χ','Χ','Υ','Ζ'];
+  const demoSplit = [
+    ['train','test','test','test'],
+    ['train','excluded','test','test'],
+    ['train','excluded','train','test']
+  ];
+  function demoInput(step) {
+    const labelsText='Image Name,Patient,Label\n'+demoNames.map((name,i)=>name+','+codes[i]+','+(i===3?'GON-':'GON+')).join('\n');
+    const splitText='Image Name,Split\n'+demoNames.map((name,i)=>name+','+demoSplit[step][i]).join('\n');
+    const files=demoNames.map((name,i)=>{
+      const b=Uint8Array.from(atob(sourcePng[[0,0,1,2][i]]),c=>c.charCodeAt(0));
+      return {name,size:b.length,read:async()=>b.slice()};
+    });
+    return {labelsText,splitText,files};
+  }
+  let demoStep=0,demoToken=0;
+  async function renderDemo(step) {
+    const stamp=++demoToken;
+    demoStep=step;
+    by('demoSources').hidden=true;
+    by('cases').replaceChildren();by('caseResult').replaceChildren();
+    by('controlOutput').replaceChildren();by('safetyDemo').open=false;
+    by('reExport').open=false;by('limitResult').replaceChildren();
+    all('[data-demo]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.demo)===step)));
+    const region=by('demoOutput');
+    region.textContent='Υπολογισμός…';
+    by('nextDemo').textContent=['Εξαίρεση του δεύτερου Χ','Υποθετική αλλαγή της κατανομής','Επανάληψη'][step];
+    try {
+      const result=await HQAudit.run(demoInput(step));
+      if (stamp!==demoToken) return;
+      const p=result.report.summary.split;
+      const v=[p.crossIds,p.crossHashes,p.crossGroups];
+      if (v.join()!==['0,1,1','0,0,1','0,0,0'][step] || result.report.status!==['BLOCK','BLOCK','CLEAR'][step]) fail('AUDIT_FAILURE');
+      const message=[
+        ['Το ίδιο αρχείο και στα δύο σύνολα','Το Χ εμφανίζεται στην εκπαίδευση με κωδικό Α και στο τεστ με κωδικό Β. Η απλή σύγκριση των κωδικών δεν το εντοπίζει.'],
+        ['Οι Α και Β παραμένουν συνδεδεμένοι','Το δεύτερο Χ δεν μετρά στο τεστ. Συνδέει όμως τους Α και Β στον αρχικό πίνακα. Η εικόνα Υ του Β είναι ακόμη στο τεστ, ενώ το Χ του Α στην εκπαίδευση.'],
+        ['Η ομάδα έμεινε μαζί. Τι άλλαξε;','Το Χ και η Υ ανήκουν τώρα στην εκπαίδευση. Η Ζ μένει στο τεστ. Το τεστ άλλαξε. Αν ήταν προκαθορισμένο, αυτή η πρόταση θα απορριπτόταν.']
+      ][step];
+      const fields=['Κοινοί κωδικοί','Κοινά περιεχόμενα','Κοινές ομάδες'];
+      region.innerHTML='<div class="panel demoGrid"><div><div class="wide"><table aria-label="Συνθετικές εικόνες"><thead><tr><th>Αρχείο</th><th>Κωδικός</th><th>Περιεχόμενο</th><th>Χρήση</th></tr></thead><tbody>'+
+        result.details.map((d,i)=>'<tr class="'+(i<2?'same ':'')+(d.split==='excluded'?'muted':'')+'"><th scope="row">'+demoNames[i]+'</th><td>'+codes[i]+'</td><td>'+letters[i]+'</td><td>'+(d.split==='excluded'?'Εξαίρεση':elNames[d.split])+'</td></tr>').join('')+
+        '</tbody></table></div><p class="under">Ίδιο γράμμα στη στήλη «Περιεχόμενο» σημαίνει απολύτως ίδια αρχεία. Οι εικόνες a, b και c συνδέονται από την αρχή.</p></div>'+
+        '<div class="answer '+(step===2?'clear':'')+'"><div class="source '+(step===2?'ok':'caution')+'">'+(step===2?'Χωρίς ανιχνεύσιμη επικάλυψη':'Παύση για έλεγχο προέλευσης')+'</div><h2>'+message[0]+'</h2>'+
+        '<div class="metrics">'+v.map((n,i)=>'<div class="stat"><div class="'+(n?'caution':'ok')+'">'+n+'</div>'+fields[i]+'</div>').join('')+'</div><p>'+message[1]+'</p></div></div>'+
+        '<p class="msg"><strong>Όριο του παραδείγματος.</strong> Η σύνδεση δεν ταυτοποιεί πρόσωπα. Η μετακίνηση της Υ είναι υποθετική και προηγείται της εκπαίδευσης. Δεν αλλάζουμε το τεστ εκ των υστέρων.</p>';
+      if(step===1) renderSources(result);
+      if(step===2) {
+        const joint=HQAudit.supplement(result,demoInput(1).splitText).summary;
+        if(joint.status!=='BLOCK'||joint.changes.testRemoved!==1)fail('AUDIT_FAILURE');
+        region.insertAdjacentHTML('beforeend',HQPanels.joint(joint,table));
+      }
+    } catch (e) {if (stamp===demoToken) region.textContent=errorText(e);}
+  }
+  function renderSources(result) {
+    const pick=by('cases'), out=by('caseResult');
+    const items=HQScenarios.list();
+    const view=i=>{
+      const item=items[i], reference=result.provenance(item.referenceText).summary;
+      if(reference.status!==item.expected)fail('AUDIT_FAILURE');
+      [...pick.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+      out.replaceChildren();
+      for(const [tag,text] of [['h3',item.question],['p',item.answer],['p',
+        'Ένδειξη από τη δομή των αρχείων • BLOCK. Ανεξάρτητη καταγραφή • '+HQPanels.refText[reference.status]+'.']]){
+        const line=document.createElement(tag);line.textContent=text;out.append(line);
+      }
+    };
+    items.forEach((s,i)=>{
+      const b=document.createElement('button');b.textContent=s.title;
+      b.className='secondary';b.onclick=()=>view(i);pick.append(b);
+    });
+    by('demoSources').hidden=false;
+    view(0);
+  }
+  by('controlDemo').onclick=async()=>{
+    const token=demoToken, region=by('controlOutput');
+    region.textContent='Έλεγχος…';
+    try {
+      const first=await HQAudit.run(demoInput(2));
+      if(token!==demoToken)return;
+      const second=first.compare('Image Name,Split\na.png,test\nb.png,excluded\nc.png,test\nd.png,train');
+      const repeat=HQFolds.check([first,first]).summary;
+      const plan=HQFolds.check([first,second]).summary;
+      const lock=HQAudit.supplement(second,demoInput(2).splitText).summary;
+      if(plan.status!=='CLEAR'||repeat.status!=='BLOCK'||lock.status!=='BLOCK')fail('AUDIT_FAILURE');
+      region.innerHTML='<p>Οι κατανομές Α και Β εναλλάσσουν την εκπαίδευση με το τεστ. Και οι δύο παίρνουν CLEAR χωριστά. Ως αντικατάσταση του Α, το Β απορρίπτεται. Ως δεύτερο τμήμα του ίδιου προσχεδιασμένου ελέγχου, συμπληρώνει το Α.</p>'+
+        table(['Ερώτηση','Αποτέλεσμα'],[
+          ['Αντικατάσταση του Α με το Β με σταθερό τεστ',lock.status],
+          ['Ίδιο τμήμα δύο φορές (Α και Α)',repeat.status],
+          ['Συμπληρωματικά τμήματα (Α και Β)',plan.status]
+        ],'Δοκιμή διαφορετικών πρωτοκόλλων')+
+        '<p>Με την επανάληψη του Α, μία ομάδα λείπει από το τεστ και η άλλη εξετάζεται δύο φορές.</p>';
+    }catch(e){if(token===demoToken)region.textContent=errorText(e);}
+  };
+  // Counterexample, same decoded RGB values, an additional PNG tEXt chunk.
+  // Source image index 0 is 69 bytes. The modified file is 90 bytes.
+  by('metadataDemo').onclick=async()=>{
+    const token=demoToken;
+    const region=by('limitResult');
+    region.textContent='Έλεγχος…';
+    try {
+      const inp=demoInput(0);
+      const old=await HQAudit.run(inp);
+      const bytes=Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNg4GIFAAAdABAbOYUYAAAACXRFWHROb3RlAERlbW/olyYiAAAAAElFTkSuQmCC'),c=>c.charCodeAt(0));
+      inp.files[1]={name:'b.png',size:bytes.length,read:async()=>bytes.slice()};
+      const now=await HQAudit.run(inp);
+      if(token!==demoToken)return;
+      const before=old.report.summary.split, after=now.report.summary.split;
+      if(before.crossHashes!==1 || after.crossHashes!==0 || after.crossGroups!==0)fail('AUDIT_FAILURE');
+      region.innerHTML='<p class="caution"><strong>Η κοινή εικόνα διέφυγε.</strong> Το αρχείο των 69 bytes έγινε 90 bytes. Η σύγκριση με το πρωτότυπο έδωσε '+after.crossHashes+' κοινά αποτυπώματα, ενώ πριν έδινε '+before.crossHashes+'. Η τιμή του εικονοστοιχείου έμεινε ίδια.</p><p>Πρόκειται για ελεγχόμενο συνθετικό παράδειγμα. Το εργαλείο διαβάζει τα bytes και δεν συγκρίνει τις αποκωδικοποιημένες εικόνες.</p>';
+    }catch(e){if(token===demoToken)region.textContent=errorText(e);}
+  };
+  all('[data-demo]').forEach(b=>b.onclick=()=>renderDemo(Number(b.dataset.demo)));
+  by('nextDemo').onclick=()=>renderDemo((demoStep+1)%3);
+  by('sampleSplit').onclick=()=>csv(demoInput(1).splitText+'\r\n','synthetic-split-template');
+
+  function renderReport(report) {
+    const s=report.summary, p=s.split;
+    const descriptions={
+      BLOCK:'Ελέγξτε το εύρημα πριν προχωρήσετε',
+      REVIEW:'Χρειάζεται ανθρώπινος έλεγχος',
+      CLEAR:'Δεν βρέθηκε δομική επικάλυψη',
+      NO_SPLIT:'Ολοκληρώθηκε μόνο η απογραφή'
+    };
+    const exact=report.dataset==='HYGD-1.1.0';
+    const source=exact?'Πλήρης αντιστοιχία με το HYGD 1.1.0':'Άλλη ή μερική συλλογή. Ο έλεγχος περιορίζεται στα αρχεία που δόθηκαν.';
+    const items=[];
+    if(p?.crossGroups) items.push('Ομάδες που μοιράστηκαν σε περισσότερα ενεργά σύνολα ('+p.crossGroups+'). Ελέγξτε τις αρχικές συνδέσεις πριν επαναλάβετε τον διαχωρισμό.');
+    if(p?.crossHashes) items.push('Υπάρχουν ταυτόσημα αρχεία σε διαφορετικά σύνολα. Εξετάστε την προέλευση κάθε αντιγράφου.');
+    if(p?.crossIds) items.push('Κοινοί κωδικοί ανάμεσα σε ενεργά σύνολα, '+p.crossIds+'.');
+    if(s.conflictHashes) items.push('Πανομοιότυπα αρχεία με αντίθετες ετικέτες σε '+s.conflictHashes+' περιπτώσεις. Ελέγξτε τις αρχικές καταγραφές.');
+    if(s.conflictGroups) items.push('Ομάδες με διαφορετικές ετικέτες, '+s.conflictGroups+'. Ελέγξτε αν αφορούν διαφορετικά μάτια ή επισκέψεις.');
+    if(s.formats.OTHER) items.push('Αρχεία χωρίς αναγνωρίσιμη κεφαλίδα JPEG ή PNG, '+s.formats.OTHER+'. Ελέγξτε τα πρωτότυπα.');
+    if(!report.labelsProvided) items.push('Δεν δόθηκαν διαγνωστικές ετικέτες. Η συμφωνία τους δεν ελέγχθηκε.');
+    if(!p) items.push('Δεν δόθηκε αρχείο διαχωρισμού. Η επικάλυψη παραμένει άγνωστη.');
+    if(p && Object.values(p.withinCopies).some(Boolean)) items.push('Επιπλέον αντίγραφα μέσα στο ίδιο σύνολο. Ελέγξτε αν μετρούν περισσότερες από μία φορές.');
+    if(s.extensionMismatches) items.push('Αρχεία με διαφορετική κατάληξη από την ένδειξη της κεφαλίδας, '+s.extensionMismatches+'. Η διαφορά αυτή δεν συνιστά από μόνη της σφάλμα ετικέτας.');
+    return '<div class="outcome '+report.status.toLowerCase()+'"><div class="source '+(exact?'ok':'caution')+'">Τοπικός έλεγχος &nbsp; / &nbsp; '+source+'</div><h2>'+descriptions[report.status]+'</h2>'+
+      '<div class="summaryLine"><span><strong>'+s.files+'</strong> αρχεία</span><span><strong>'+s.ids+'</strong> κωδικοί</span><span><strong>'+s.uniqueHashes+'</strong> διαφορετικά περιεχόμενα</span><span><strong>'+s.groups+'</strong> ομάδες διαχωρισμού</span></div>'+
+      (p?table(['Ζεύγος συνόλων','Κοινοί κωδικοί','Κοινά περιεχόμενα','Κοινές ομάδες'],p.pairs.map(r=>[elNames[r.a]+' / '+elNames[r.b],value(r.ids),value(r.hashes),value(r.groups)]),'Επικαλύψεις')+
+        '<p><b>'+p.testFilesSeenInTrain+' από '+p.counts.test+'</b> αρχεία του τεστ με ίδιο περιεχόμενο στην εκπαίδευση.</p>':'')+
+      '<p>Σύνολα πανομοιότυπων αρχείων <b>'+s.duplicateSets+'</b>. Από αυτά, <b>'+s.crossIdSets+'</b> αφορούν διαφορετικούς κωδικούς. Οι αρχικές συνδέσεις περιλαμβάνουν και τις εξαιρέσεις.</p>'+
+      (items.length?'<ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')+
+      (p?'<p class="small">'+Object.keys(elNames).map(k=>elNames[k]+' '+p.counts[k]).join(' &nbsp; / &nbsp; ')+'</p>':'')+
+      '<p class="small">Το αποτέλεσμα αφορά τους δηλωμένους κωδικούς και το ακριβές περιεχόμενο των αρχείων. Δεν αποδεικνύει ανεξαρτησία προσώπων ή απουσία επανεξαγωγών.</p>'+
+      '<details><summary>Αναλυτικές καταμετρήσεις</summary>'+
+      '<p>Ομάδες που συνδέουν διαφορετικούς κωδικούς '+s.linkedGroups+'. Επιπλέον αντίγραφα στο αρχικό υλικό '+s.extraCopies+'. Κωδικοί με διαφορετικές ετικέτες '+(s.conflictIds??'—')+'.</p>'+
+      '<p>Κεφαλίδες JPEG '+s.formats.JPEG+', PNG '+s.formats.PNG+', άγνωστες '+s.formats.OTHER+'. Ο έλεγχος μορφής δεν περιλαμβάνει αποκωδικοποίηση εικόνων.</p>'+
+      (p?'<p>Επιπλέον αντίγραφα μέσα στην εκπαίδευση '+p.withinCopies.train+', στην επικύρωση '+p.withinCopies.validation+', στο τεστ '+p.withinCopies.test+'.</p>':'')+'</details></div>';
+  }
+
+  let seq=0,localResult=null,labelsText=null,active=false;
+  let mode='single',aggregate=null,supplement=null,plan=null;
+  const dir=by('dataDir'), split=by('splitFile'), baseline=by('baseline'), reference=by('reference'), folds=by('folds');
+  const personal=['emptySplit','savePrivate','emptyReference'];
+  const clearPrivate=()=>{
+    by('confirmLocal').checked=false;
+    personal.forEach(k=>by(k).disabled=true);
+    by('privateBlock').hidden=true;
+    by('localPaths').replaceChildren();
+  };
+  function notice(msg,error=false) {
+    by('notice').className=error?'error':'';
+    by('notice').textContent=msg;
+  }
+  function invalidate() {
+    seq++;localResult=null;labelsText=null;active=false;
+    aggregate=null;supplement=null;plan=null;
+    const isPlan=mode==='folds';
+    const filesReady=Boolean(dir.files.length);
+    by('progress').hidden=true;
+    by('run').disabled=!filesReady || (isPlan && folds.files.length<2);
+    split.disabled=!filesReady||isPlan;
+    folds.disabled=!filesReady||!isPlan;
+    by('lock').disabled=!baseline.files.length||split.disabled||!split.files.length;
+    baseline.disabled=reference.disabled=split.disabled||!split.files.length;
+    by('oneFile').hidden=isPlan;by('foldFile').hidden=!isPlan;by('extras').hidden=isPlan;
+    by('sampleSplit').hidden=isPlan;
+    by('extraStatus').textContent=isPlan?
+      (folds.files.length?'Επιλεγμένες διαμερίσεις • '+folds.files.length:'Επιλέξτε όλες τις διαμερίσεις του σχεδίου μαζί.'):
+      (baseline.files.length?'Έλεγχος αρχικής κατανομής. ':'')+
+      (reference.files.length?'Αντιπαραβολή με ανεξάρτητη καταγραφή. ':'');
+    if(by('lock').files.length)by('extraStatus').textContent+='Έλεγχος αποτυπώματος.';
+    by('exports').hidden=by('private').hidden=true;
+    by('verify').disabled=false;
+    by('computed').replaceChildren();by('verified').replaceChildren();
+    by('removeSplit').hidden=!split.files.length;
+    by('private').open=false;
+    clearPrivate();notice('');
+  }
+  function clearSupplemental() {baseline.value='';reference.value='';by('lock').value='';}
+  function clearSelections() {
+    split.value='';folds.value='';clearSupplemental();by('extras').open=false;
+  }
+  function switchMode(next) {
+    mode=next;
+    all('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mode===mode)));
+    clearSelections();invalidate();
+  }
+  function reset() {
+    dir.value='';by('strict').checked=true;
+    by('selection').textContent='';by('how').open=false;
+    switchMode('single');
+  }
+  all('[data-mode]').forEach(b=>b.onclick=()=>{if(mode!==b.dataset.mode)switchMode(b.dataset.mode);});
+  function folder() {
+    let labels;
+    const files=[];
+    const roots=new Set();
+    for(const entry of dir.files) {
+      const parts=entry.webkitRelativePath.split('/');
+      roots.add(parts[0]);
+      if(parts.length===2 && parts[1]==='Labels.csv') {
+        if (labels) fail('FILE_SELECTION');
+        labels=entry;
+      } else if (parts[1]==='Images') {
+        if(parts.length!==3) fail('NESTED');
+        if(['.DS_Store','Thumbs.db'].includes(entry.name)) continue;
+        files.push({name:entry.name,size:entry.size,read:async()=>new Uint8Array(await entry.arrayBuffer())});
+      }
+    }
+    if(!labels || !files.length || roots.size!==1) fail('FILE_SELECTION');
+    return {labels,files};
+  }
+  async function readCSV(f) {
+    if(f.size>4194304)fail('CSV_LIMIT');
+    let bytes;
+    try{bytes=await f.arrayBuffer();}catch {fail('FILE_READ');}
+    try{return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes);}catch{fail('UTF8_INVALID');}
+  }
+  dir.onchange=()=>{
+    const discarded=Boolean(split.files.length||folds.files.length);
+    clearSelections(); invalidate();by('selection').textContent='';
+    if(!dir.files.length)return;
+    if(discarded)notice('Ο φάκελος άλλαξε. Επιλέξτε ξανά τις κατανομές για τη νέα απογραφή.');
+    try {
+      const f=folder();
+      by('selection').textContent=f.files.length+' αρχεία στον φάκελο Images και ένας πίνακας Labels.csv.';
+    }catch(e){by('run').disabled=true;notice(errorText(e),true);}
+  };
+  split.onchange=()=>{
+    const discarded=baseline.files.length||reference.files.length;
+    clearSupplemental();invalidate();
+    if(discarded)notice('Η νέα κατανομή άλλαξε. Επιλέξτε ξανά τα κατάλληλα προαιρετικά αρχεία.');
+  };
+  baseline.onchange=()=>{by('lock').value='';invalidate();};
+  for (const f of [by('lock'),reference,folds,by('strict')]) f.onchange=invalidate;
+  by('clearExtras').onclick=()=>{clearSupplemental();invalidate();};
+  by('removeSplit').onclick=()=>{split.value='';clearSupplemental();invalidate();};
+  by('reset').onclick=reset;
+  by('run').onclick=async()=>{
+    if(active)return;
+    invalidate();
+    const epoch=seq;
+    active=true;
+    by('run').disabled=true;by('progress').hidden=false;by('progress').value=0;
+    notice('Έλεγχος αντιστοίχισης αρχείων…');
+    try{
+      const data=folder(), isPlan=mode==='folds', strict=by('strict').checked;
+      const sets=isPlan?[...folds.files]:[...split.files];
+      if(isPlan && (sets.length<2 || sets.length>20))fail('FOLD_COUNT');
+      const prior=baseline.files[0], records=reference.files[0], lock=by('lock').files[0];
+      const csvText=await readCSV(data.labels);
+      const splitText=sets[0]?await readCSV(sets[0]):null;
+      const baseText=prior?await readCSV(prior):null, refText=records?await readCSV(records):null;
+      if(epoch!==seq)return;
+      const result=await HQAudit.run({labelsText:csvText,splitText,files:data.files,onProgress(n,total){
+        if(epoch!==seq)fail('AUDIT_FAILURE');
+        if(n===total||n===1||n%20===0){
+          by('progress').value=n/total;notice('Ανάγνωση '+n+' από '+total+' αρχεία…');
+        }
+      }});
+      if(epoch!==seq)return;
+      const r=result.report;
+      if(strict && r.dataset!=='HYGD-1.1.0')fail('RELEASE_MISMATCH');
+      let rendered='',sub=null,joint=null,publicData=r;
+      if(isPlan) {
+        const audits=[{details:result.details,report:r}];
+        for(const f of sets.slice(1)) {
+          const assignment=await readCSV(f);
+          if(epoch!==seq)return;
+          const item=result.compare(assignment);
+          audits.push({report:item.report,details:item.details});
+        }
+        const checked=HQFolds.check(audits);
+        joint={...checked,audits};
+        rendered=HQPanels.folds(checked.summary,table);
+        publicData={folds:checked.summary};
+      } else {
+        if(prior||records) {
+          sub=HQAudit.supplement(result,baseText,refText);
+          publicData=sub.summary;
+          publicData.baselineVerified=lock?await HQChanges.verifyLock(sub.before,await readCSV(lock)):null;
+          rendered+=HQPanels.joint(publicData,table)+'<h2 class="struct">Δομικός έλεγχος της νέας κατανομής</h2>';
+        }
+        rendered+=renderReport(r)+HQPanels.connectivity(r,table)+HQPanels.scope(r.scopeAnalysis,table);
+      }
+      if(epoch!==seq)return;
+      by('computed').innerHTML=rendered;
+      localResult=result;labelsText=csvText;aggregate=publicData;
+      supplement=sub;plan=joint;
+      by('exports').hidden=by('private').hidden=false;
+      by('verify').hidden=r.dataset!=='HYGD-1.1.0'||Boolean(r.summary.split);
+      by('armButtons').hidden=isPlan||!r.summary.split;
+      notice('');by('computed').scrollIntoView({block:'start'});
+    }catch(e){if(epoch===seq) notice(errorText(e),true);}
+    finally{if(epoch===seq){active=false;by('run').disabled=!dir.files.length;by('progress').hidden=true;}}
+  };
+  by('verify').onclick=async()=>{
+    if(!localResult || active)return;
+    const epoch=seq;
+    by('verify').disabled=true;
+    try {
+      const replay=await HQReplay.replay(localResult,labelsText);
+      if (epoch!==seq) return;
+      by('verified').innerHTML='<div class="outcome"><div class="source">Νέος υπολογισμός από τα τοπικά αρχεία</div><h2>Αναπαραγωγή του φοιτητικού παραδείγματος</h2><p>Τα αποτυπώματα και των επτά κατανομών συμφωνούν με τα στοιχεία αναφοράς. Η αναπαραγωγή αφορά μόνο τις συγκεκριμένες κατανομές του φοιτητικού έργου.</p></div>'+HQPanels.scope(replay.scopeAnalysis,table)+story(replay)+'<div class="actions hidePrint"><button class="secondary" id="saveReplay">Λήψη νέας αναπαραγωγής JSON</button></div>';
+      by('saveReplay').onclick=()=>json(replay,'HYGD-local-student-replay');
+      by('verified').scrollIntoView({block:'start'});
+    }catch(e){if(epoch===seq){notice(errorText(e),true);by('verify').disabled=false;}}
+  };
+  by('print').onclick=()=>{if(localResult)window.print();};
+  by('saveLocal').onclick=()=>{if(aggregate)json(aggregate,'Split-QC-local-'+(aggregate.status??aggregate.folds.status));};
+  function showPaths() {
+    const host=by('localPaths');
+    host.replaceChildren();
+    if(plan || !localResult?.paths?.length)return;
+    const selector=document.createElement('select'), route=document.createElement('ol');
+    const label=document.createElement('label');
+    label.htmlFor=selector.id='pathChoice';label.textContent='Αρχική ομάδα και όριο';
+    const options=localResult.paths;
+    options.forEach((p,i)=>{
+      const option=document.createElement('option');
+      option.value=String(i);
+      option.textContent=p.group+' · '+elNames[p.a]+' / '+elNames[p.b]+
+        (p.viaExcluded?' · μέσω εξαίρεσης':' · ενεργή διαδρομή');
+      selector.append(option);
+    });
+    selector.onchange=()=>{
+      route.replaceChildren();
+      for (const step of options[Number(selector.value)].steps) {
+        const line=document.createElement('li');
+        const via=step.via===null?'':step.via==='file'?'Ίδιο αρχείο → ':'Ίδιος κωδικός → ';
+        line.textContent=via+step.name+' · '+elNames[step.split];
+        if(step.split==='excluded')line.className='caution';
+        route.append(line);
+      }
+    };
+    host.append(label,selector,route);selector.onchange();
+  }
+  by('confirmLocal').onchange=()=>{
+    if(!localResult || !by('confirmLocal').checked){clearPrivate();return;}
+    personal.forEach(k=>by(k).disabled=false);
+    by('privateBlock').hidden=false;
+    showPaths();
+  };
+  by('private').ontoggle=()=>{if(!by('private').open)clearPrivate();};
+  const permission=()=>localResult&&by('private').open&&by('confirmLocal').checked;
+  by('savePrivate').onclick=async()=>{
+    if(!permission())return;
+    const epoch=seq, result=localResult, sub=supplement, joint=plan;
+    by('savePrivate').disabled=true;
+    try {
+      const inventory=await result.inventoryFingerprint();
+      const vector=async rows=>({assignments:rows[0].split===null?null:await HQChanges.fingerprint(rows),files:rows});
+      const details=joint?
+        {folds:await Promise.all(joint.audits.map(x=>vector(x.details))),anomalies:joint.details}:
+        {...await vector(result.details),paths:result.paths,scopeRows:result.scopeDetails,
+          baseline:sub?.before?await HQChanges.fingerprint(sub.before.details):null,
+          changes:sub?.changes??null,sourceChecks:sub?.provenance??null};
+      if(seq!==epoch||!permission())return;
+      json({warning:'Private local record with filenames. Keep restricted. Review flags do not authorize deletion.',
+        version:HQAudit.VERSION,createdAt:new Date().toISOString(),inventory,report:aggregate,...details},'PRIVATE-local-review');
+    }catch(e){if(epoch===seq)notice(errorText(e),true);}
+    finally{if(epoch===seq)by('savePrivate').disabled=!permission();}
+  };
+  for(const [id,arm] of [['directList','direct'],['fullList','full']]) {
+    by(id).onclick=()=>{
+      if(!permission()||plan||!localResult.report.summary.split)return;
+      const packet=localResult.reviewPacket(arm);
+      if(arm==='full')packet.paths=localResult.paths;
+      json(packet,'PRIVATE-'+arm+'-findings');
+    };
+  }
+  by('makeLock').onclick=async()=>{
+    if(!permission()||plan||!localResult.report.summary.split)return;
+    const token=seq;
+    try {
+      const pair=await HQChanges.makeLock(localResult);
+      if(token===seq&&permission())json(pair,'PRIVATE-split-lock');
+    }catch(e){if(token===seq)notice(errorText(e),true);}
+  };
+  function template(isReference) {
+    if(!permission())return;
+    if(localResult.details.some(d=>!/^[a-zA-Z0-9][a-zA-Z0-9_.-]*$/.test(d.name))) {
+      notice(mistakes.TEMPLATE_NAMES,true);
+      by('notice').scrollIntoView({block:'nearest'});return;
+    }
+    const header=isReference?'Image Name,Subject,Capture':'Image Name,Split';
+    const lines=localResult.details.map(d=>d.name+(isReference?',,':','));
+    csv([header,...lines,''].join('\r\n'),isReference?'PRIVATE-reference-template':'PRIVATE-split-template');
+  }
+  by('emptySplit').onclick=()=>template(false);
+  by('emptyReference').onclick=()=>template(true);
+  const resetLog=HQCasebook.mount(by('logHost'),json);
+  let studySource='csv', studyRun=0, lastStudy=null;
+  const decisionTemplate='Case,Reference,Usual,Direct,Full\r\nC0001,reject,accept,accept,reject\r\nC0002,accept,accept,accept,reject\r\nC0003,reject,pending,reject,reject\r\nC0004,unknown,accept,accept,pending\r\n';
+  const timeTemplate='Case,Usual,Direct,Full\r\nC0001,30,42,70\r\nC0002,20,30,50\r\nC0003,,52,60\r\nC0004,25,,64\r\n';
+  const truthTemplate='Case,Reference\r\nC0001,unknown\r\n';
+  function studyInputs() {
+    studyRun++;lastStudy=null;by('pairedOutput').replaceChildren();by('studyNotice').textContent='';
+    by('times').disabled=!by('decisions').files.length;
+    by('caseTruth').disabled=!by('reviews').files.length;
+    by('runStudy').disabled=studySource==='csv'?!by('decisions').files.length:
+      !by('reviews').files.length||!by('caseTruth').files.length;
+    by('saveStudy').hidden=true;
+  }
+  function resetStudy(next='csv') {
+    for(const id of ['decisions','times','reviews','caseTruth'])by(id).value='';
+    studySource=next;
+    all('[data-source]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.source===next)));
+    by('csvStudy').hidden=next!=='csv';by('logStudy').hidden=next!=='logs';
+    by('downloadTimes').hidden=next==='logs';
+    by('downloadDecisions').textContent=next==='csv'?'Υπόδειγμα αποφάσεων':'Υπόδειγμα κρίσεων αναφοράς';
+    studyInputs();
+  }
+  all('[data-source]').forEach(x=>x.onclick=()=>{if(studySource!==x.dataset.source)resetStudy(x.dataset.source);});
+  by('decisions').onchange=()=>{by('times').value='';studyInputs();};
+  by('reviews').onchange=()=>{by('caseTruth').value='';studyInputs();};
+  for(const id of ['times','caseTruth'])by(id).onchange=studyInputs;
+  by('studyClear').onclick=()=>resetStudy(studySource);
+  by('downloadDecisions').onclick=()=>studySource==='csv'?csv(decisionTemplate,'synthetic-decisions'):csv(truthTemplate,'synthetic-judgment');
+  by('downloadTimes').onclick=()=>csv(timeTemplate,'synthetic-times');
+  async function study(synthetic) {
+    if(synthetic)resetStudy();
+    studyInputs();const token=studyRun;
+    by('runStudy').disabled=true;
+    by('studyNotice').textContent='Έλεγχος…';
+    try {
+      let paired;
+      if(synthetic)paired=HQPaired.evaluate(decisionTemplate,timeTemplate);
+      else if(studySource==='csv'){
+        const source=by('decisions').files[0], timing=by('times').files[0];
+        paired=HQPaired.evaluate(await readCSV(source),timing?await readCSV(timing):null);
+      }else{
+        const inputs=[...by('reviews').files], truth=by('caseTruth').files[0];
+        if(inputs.length>3000||inputs.some(x=>x.size>4096))fail('LOG_INVALID');
+        const logs=[];
+        for(const f of inputs){
+          if(token!==studyRun)return;
+          logs.push(await readCSV(f));
+        }
+        paired=HQRecords.evaluate(logs,await readCSV(truth));
+      }
+      if(token!==studyRun)return;
+      by('pairedOutput').innerHTML=HQPanels.paired(paired,table,synthetic);
+      lastStudy={version:HQAudit.VERSION,source:synthetic?'synthetic':'local-'+studySource,
+        warning:synthetic?'Synthetic exercise only.':'Private. Small counts can reveal decisions, timing or workload.',paired};
+      by('studyNotice').textContent='';by('saveStudy').hidden=false;
+      by('pairedOutput').scrollIntoView({block:'start'});
+    }catch(e){if(token===studyRun)by('studyNotice').textContent=errorText(e);}
+    finally{if(token===studyRun)by('runStudy').disabled=synthetic;}
+  }
+  by('runStudy').onclick=()=>study(false);
+  by('tryStudy').onclick=()=>study(true);
+  by('saveStudy').onclick=()=>{if(lastStudy)json(lastStudy,'PRIVATE-Split-QC-'+lastStudy.source+'-decisions');};
+  function show(view) {
+    const current=document.querySelector('[data-view]:not([hidden])')?.dataset.view;
+    if(current==='local'&&current!==view)reset();
+    if(current==='log'&&current!==view)resetLog();
+    if(current==='study'&&current!==view)resetStudy();
+    all('[data-view]').forEach(x=>x.hidden=x.dataset.view!==view);
+    all('[data-go]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.go===view)));
+    if(view==='demo')renderDemo(0);
+    if(view==='local' && !('webkitdirectory' in dir))notice('Ο browser δεν υποστηρίζει φακέλους. Χρησιμοποιήστε την έκδοση σε πρόσφατο Chrome σε υπολογιστή ή τη γραμμή εντολών.',true);
+    window.scrollTo(0,0);
+  }
+  all('[data-go],[data-next]').forEach(b=>b.onclick=()=>show(b.dataset.go||b.dataset.next));
+  window.addEventListener('pagehide',()=>{reset();resetStudy();resetLog();});
+  reset();resetStudy();
+})();
+</script>
+</body></html>

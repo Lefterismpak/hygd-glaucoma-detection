@@ -1,0 +1,5 @@
+Case,Reference,Usual,Direct,Full
+C0001,reject,accept,accept,reject
+C0002,accept,accept,accept,reject
+C0003,reject,pending,reject,reject
+C0004,unknown,accept,accept,pending

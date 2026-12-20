@@ -1,0 +1,410 @@
+{
+  "version": "2.0.0",
+  "source": "saved-replay",
+  "dataset": "HYGD-1.1.0",
+  "reconstruction": {
+    "status": "BLOCK",
+    "reasons": [
+      "SHARED_CONTENT",
+      "LINKED_PARTITIONS",
+      "INTERNAL_COPIES",
+      "CHECK_EXTENSION"
+    ],
+    "split": {
+      "counts": {
+        "train": 535,
+        "validation": 113,
+        "test": 99,
+        "excluded": 0
+      },
+      "pairs": [
+        {
+          "a": "train",
+          "b": "validation",
+          "ids": 0,
+          "hashes": 0,
+          "groups": 0,
+          "bSharedFiles": 0
+        },
+        {
+          "a": "train",
+          "b": "test",
+          "ids": 0,
+          "hashes": 2,
+          "groups": 2,
+          "bSharedFiles": 2
+        },
+        {
+          "a": "validation",
+          "b": "test",
+          "ids": 0,
+          "hashes": 0,
+          "groups": 0,
+          "bSharedFiles": 0
+        }
+      ],
+      "crossIds": 0,
+      "crossHashes": 2,
+      "crossGroups": 2,
+      "testFilesSeenInTrain": 2,
+      "withinCopies": {
+        "train": 8,
+        "validation": 0,
+        "test": 0
+      }
+    }
+  },
+  "retainOne": {
+    "status": "BLOCK",
+    "reasons": [
+      "LINKED_PARTITIONS",
+      "CHECK_EXTENSION"
+    ],
+    "split": {
+      "counts": {
+        "train": 526,
+        "validation": 113,
+        "test": 98,
+        "excluded": 10
+      },
+      "pairs": [
+        {
+          "a": "train",
+          "b": "validation",
+          "ids": 0,
+          "hashes": 0,
+          "groups": 0,
+          "bSharedFiles": 0
+        },
+        {
+          "a": "train",
+          "b": "test",
+          "ids": 0,
+          "hashes": 0,
+          "groups": 2,
+          "bSharedFiles": 0
+        },
+        {
+          "a": "validation",
+          "b": "test",
+          "ids": 0,
+          "hashes": 0,
+          "groups": 0,
+          "bSharedFiles": 0
+        }
+      ],
+      "crossIds": 0,
+      "crossHashes": 0,
+      "crossGroups": 2,
+      "testFilesSeenInTrain": 0,
+      "withinCopies": {
+        "train": 0,
+        "validation": 0,
+        "test": 0
+      }
+    }
+  },
+  "sensitivity": {
+    "cases": 1024,
+    "withTwo": 1024,
+    "min": 2,
+    "max": 2,
+    "testSize": {
+      "97": 256,
+      "98": 512,
+      "99": 256
+    },
+    "contentAllocations": 4,
+    "idAllocations": 64,
+    "bothDirect": 896,
+    "oneDirect": 128,
+    "changedGate": 0
+  },
+  "v6Outer": [
+    {
+      "status": "CLEAR",
+      "reasons": [
+        "CHECK_EXTENSION"
+      ],
+      "split": {
+        "counts": {
+          "train": 603,
+          "validation": 0,
+          "test": 134,
+          "excluded": 10
+        },
+        "pairs": [
+          {
+            "a": "train",
+            "b": "test",
+            "ids": 0,
+            "hashes": 0,
+            "groups": 0,
+            "bSharedFiles": 0
+          }
+        ],
+        "crossIds": 0,
+        "crossHashes": 0,
+        "crossGroups": 0,
+        "testFilesSeenInTrain": 0,
+        "withinCopies": {
+          "train": 0,
+          "validation": 0,
+          "test": 0
+        }
+      }
+    },
+    {
+      "status": "CLEAR",
+      "reasons": [
+        "CHECK_EXTENSION"
+      ],
+      "split": {
+        "counts": {
+          "train": 577,
+          "validation": 0,
+          "test": 160,
+          "excluded": 10
+        },
+        "pairs": [
+          {
+            "a": "train",
+            "b": "test",
+            "ids": 0,
+            "hashes": 0,
+            "groups": 0,
+            "bSharedFiles": 0
+          }
+        ],
+        "crossIds": 0,
+        "crossHashes": 0,
+        "crossGroups": 0,
+        "testFilesSeenInTrain": 0,
+        "withinCopies": {
+          "train": 0,
+          "validation": 0,
+          "test": 0
+        }
+      }
+    },
+    {
+      "status": "CLEAR",
+      "reasons": [
+        "CHECK_EXTENSION"
+      ],
+      "split": {
+        "counts": {
+          "train": 575,
+          "validation": 0,
+          "test": 162,
+          "excluded": 10
+        },
+        "pairs": [
+          {
+            "a": "train",
+            "b": "test",
+            "ids": 0,
+            "hashes": 0,
+            "groups": 0,
+            "bSharedFiles": 0
+          }
+        ],
+        "crossIds": 0,
+        "crossHashes": 0,
+        "crossGroups": 0,
+        "testFilesSeenInTrain": 0,
+        "withinCopies": {
+          "train": 0,
+          "validation": 0,
+          "test": 0
+        }
+      }
+    },
+    {
+      "status": "CLEAR",
+      "reasons": [
+        "CHECK_EXTENSION"
+      ],
+      "split": {
+        "counts": {
+          "train": 602,
+          "validation": 0,
+          "test": 135,
+          "excluded": 10
+        },
+        "pairs": [
+          {
+            "a": "train",
+            "b": "test",
+            "ids": 0,
+            "hashes": 0,
+            "groups": 0,
+            "bSharedFiles": 0
+          }
+        ],
+        "crossIds": 0,
+        "crossHashes": 0,
+        "crossGroups": 0,
+        "testFilesSeenInTrain": 0,
+        "withinCopies": {
+          "train": 0,
+          "validation": 0,
+          "test": 0
+        }
+      }
+    },
+    {
+      "status": "CLEAR",
+      "reasons": [
+        "CHECK_EXTENSION"
+      ],
+      "split": {
+        "counts": {
+          "train": 591,
+          "validation": 0,
+          "test": 146,
+          "excluded": 10
+        },
+        "pairs": [
+          {
+            "a": "train",
+            "b": "test",
+            "ids": 0,
+            "hashes": 0,
+            "groups": 0,
+            "bSharedFiles": 0
+          }
+        ],
+        "crossIds": 0,
+        "crossHashes": 0,
+        "crossGroups": 0,
+        "testFilesSeenInTrain": 0,
+        "withinCopies": {
+          "train": 0,
+          "validation": 0,
+          "test": 0
+        }
+      }
+    }
+  ],
+  "inventory": {
+    "files": 747,
+    "ids": 288,
+    "uniqueHashes": 737,
+    "duplicateSets": 10,
+    "extraCopies": 10,
+    "crossIdSets": 6,
+    "conflictHashes": 0,
+    "conflictIds": 0,
+    "conflictGroups": 0,
+    "groups": 283,
+    "linkedGroups": 3,
+    "formats": {
+      "JPEG": 736,
+      "PNG": 11,
+      "OTHER": 0
+    },
+    "extensionMismatches": 11,
+    "split": null
+  },
+  "scopeAnalysis": {
+    "tiers": [
+      {
+        "rule": "file",
+        "files": 2,
+        "ids": 2,
+        "distinctTrainLeft": 525,
+        "lostContents": 0,
+        "groupsLeft": 2
+      },
+      {
+        "rule": "direct",
+        "files": 5,
+        "ids": 2,
+        "distinctTrainLeft": 524,
+        "lostContents": 1,
+        "groupsLeft": 1
+      },
+      {
+        "rule": "full",
+        "files": 14,
+        "ids": 4,
+        "distinctTrainLeft": 516,
+        "lostContents": 9,
+        "groupsLeft": 0
+      }
+    ],
+    "extraRows": 9,
+    "extraContents": 8,
+    "extraGroups": 1,
+    "directFlaggedGroups": 2,
+    "fullFlaggedGroups": 2
+  },
+  "jointFolds": {
+    "version": "2.0.0",
+    "dataset": "HYGD-1.1.0",
+    "labelsProvided": true,
+    "attribution": {
+      "database": "Contains information from Hillel Yaffe Glaucoma Dataset v1.1.0, available under ODC Attribution License v1.0.",
+      "datasetURL": "https://physionet.org/content/hillel-yaffe-glaucoma-dataset/1.1.0/",
+      "licenseURL": "https://physionet.org/content/hillel-yaffe-glaucoma-dataset/view-license/1.1.0/",
+      "references": [
+        "10.13026/m92s-0z95",
+        "10.1109/TBME.2025.3576688",
+        "10.1038/s44360-026-00096-z"
+      ]
+    },
+    "status": "CLEAR",
+    "folds": 5,
+    "activeGroups": 283,
+    "neverTestedGroups": 0,
+    "repeatedGroups": 0,
+    "neverTestedFiles": 0,
+    "repeatedFiles": 0,
+    "unstableExclusions": 0,
+    "reasons": [],
+    "perFold": [
+      {
+        "index": 1,
+        "status": "CLEAR",
+        "testFiles": 134,
+        "testGroups": 57
+      },
+      {
+        "index": 2,
+        "status": "CLEAR",
+        "testFiles": 160,
+        "testGroups": 57
+      },
+      {
+        "index": 3,
+        "status": "CLEAR",
+        "testFiles": 162,
+        "testGroups": 57
+      },
+      {
+        "index": 4,
+        "status": "CLEAR",
+        "testFiles": 135,
+        "testGroups": 56
+      },
+      {
+        "index": 5,
+        "status": "CLEAR",
+        "testFiles": 146,
+        "testGroups": 56
+      }
+    ]
+  },
+  "scope": "Student project only. Reconstructed seed-42 split. Lexical file selection holds that split fixed. All 1024 selections are conditional scenarios. v6 is a separate five-fold design: train denotes the full complement of the held-out fold, including inner validation. No performance effect estimated.",
+  "attribution": {
+    "database": "Contains information from Hillel Yaffe Glaucoma Dataset v1.1.0, available under ODC Attribution License v1.0.",
+    "datasetURL": "https://physionet.org/content/hillel-yaffe-glaucoma-dataset/1.1.0/",
+    "licenseURL": "https://physionet.org/content/hillel-yaffe-glaucoma-dataset/view-license/1.1.0/",
+    "references": [
+      "10.13026/m92s-0z95",
+      "10.1109/TBME.2025.3576688",
+      "10.1038/s44360-026-00096-z"
+    ]
+  }
+}

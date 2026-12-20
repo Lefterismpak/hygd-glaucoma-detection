@@ -84,3 +84,28 @@ docs/superpowers/
 
 # Reviewed dataset-free synthetic counterexample, safe aggregate illustration
 !figures/shortcut_counterexample.png
+
+# Split QC. Store operational inputs and outputs outside this repository.
+**/PRIVATE-*
+**/Split-QC-local-*
+**/HYGD-local-student-replay*
+/tools/split-qc/local/
+/tools/split-qc/output/
+/tools/split-qc/**/Images/*
+/tools/split-qc/**/*.csv
+!/tools/split-qc/code/examples/study/decisions.csv
+!/tools/split-qc/code/examples/study/judgment.csv
+!/tools/split-qc/code/examples/study/seconds.csv
+!/tools/split-qc/code/examples/tiny/01-direct.csv
+!/tools/split-qc/code/examples/tiny/02-excluded.csv
+!/tools/split-qc/code/examples/tiny/03-grouped.csv
+!/tools/split-qc/code/examples/tiny/04-complement.csv
+!/tools/split-qc/code/examples/tiny/Images/a.png
+!/tools/split-qc/code/examples/tiny/Images/b.png
+!/tools/split-qc/code/examples/tiny/Images/c.png
+!/tools/split-qc/code/examples/tiny/Images/d.png
+!/tools/split-qc/code/examples/tiny/Labels.csv
+!/tools/split-qc/code/examples/tiny/reference-misfiled.csv
+!/tools/split-qc/code/examples/tiny/reference-outside.csv
+!/tools/split-qc/code/examples/tiny/reference-shared.csv
+!/tools/split-qc/code/examples/tiny/reference-unknown.csv

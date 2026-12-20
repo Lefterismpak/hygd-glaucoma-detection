@@ -1,5 +1,15 @@
 # HYGD: Failure-First Glaucoma AI Evaluation
 
+## Try the offline split audit
+
+[**HYGD Split QC 2.0**](tools/split-qc/README.md) checks an existing train, validation and test assignment against the original image inventory. [Download the standalone Greek-language demo](https://raw.githubusercontent.com/Lefterismpak/hygd-glaucoma-detection/main/tools/split-qc/HYGD-Split-QC.html) and open it locally, or use the English command line with Node.js 22. The synthetic example runs without any patient data.
+
+In a reconstruction of this student project's early split, **2 of 99 test files had identical counterparts in training under different supplied identifiers**. An extended rule would flag 14 training files for review, compared with five under a one-hop check. Whether the nine additional flags warrant exclusion is unresolved. The separate v6 outer split passes the joint coverage check. These are structural checks on the student project. They do not establish person-level identity, improved model performance or clinical validity.
+
+[Methods and limits](tools/split-qc/METHODS.md) · [Aggregate replay](tools/split-qc/code/evidence.json) · [Proposed independent pilot](tools/split-qc/PILOT.md)
+
+## Evaluation history
+
 > **Broader audit / v6 — 2026-09-06:** The [remainder audit](HYGD_REMAINDER_AUDIT_2026_09.md) repairs weighted-loss aggregation, clinical-label parsing, 0/255 segmentation targets and a temperature-optimizer trap. A complete v6 run retained the same selected epochs and **byte-identical OOF predictions** as v5: AUROC **0.9908 [0.9790–0.9990]**, confusion **97/3/4/179**. This is a correctness improvement with **no measured performance gain**. [v6 aggregate receipt](results/v6_complete_run_20260906.json). Use `--protocol v6` for corrected aggregation; the default v5 remains an explicit historical replay path.
 
 > **New evidence — 2026-09-06:** A complete run of the unchanged v5 evaluator now reproduces mean outer-fold linked-group AUROC **0.9908 [0.9790–0.9990]** over 283 groups, with **97 TN / 3 FP / 4 FN / 179 TP** at inner-selected thresholds. New probability diagnostics, an exchangeability audit and a frozen representation diagnostic add evidence about what the score does and does not establish. [September reassessment](HYGD_REASSESSMENT_2026_09.md) · [Fresh aggregate receipt](results/v5_complete_run_20260906.json). **Internal post-development evidence; transportability remains unproved.**
